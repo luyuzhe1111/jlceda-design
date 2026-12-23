@@ -1,0 +1,7 @@
+ref,pin,net
+J1,1,VCC_3V3
+J1,2,GND
+R1,1,VCC_3V3
+R1,2,LED_A
+D1,1,GND
+D1,2,GND

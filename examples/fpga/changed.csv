@@ -1,0 +1,6 @@
+port,pin,bank,standard
+sys_clk,A1,12,LVCMOS18
+rx_p,B2,12,DEMO_DIFF
+rx_n,B1,12,DEMO_DIFF
+led[0],D3,13,LVCMOS33
+led[1],D4,13,LVCMOS33

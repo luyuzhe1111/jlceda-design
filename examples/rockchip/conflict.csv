@@ -1,0 +1,4 @@
+profile,resource,mode,consumer
+normal,PIPE0,PCIE2,Ethernet
+normal,PIPE2,SATA,SSD
+normal,PIPE2,USB3_HOST,USB_A

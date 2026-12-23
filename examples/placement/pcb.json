@@ -1,0 +1,14 @@
+{
+  "kind": "pcb",
+  "unit": "mm",
+  "area": [1, 1, 49, 29],
+  "items": [
+    {"id": "J1", "side": "top", "box": [2, 10, 10, 20]},
+    {"id": "U1", "side": "top", "box": [18, 9, 30, 21]},
+    {"id": "C1", "side": "bottom", "box": [22, 12, 25, 14]},
+    {"id": "R1", "side": "bottom", "box": [39, 23, 43, 25]}
+  ],
+  "keepouts": [
+    {"id": "H1_TOOL", "side": "both", "box": [42, 22, 48, 28]}
+  ]
+}

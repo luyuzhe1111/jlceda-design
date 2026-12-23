@@ -1,0 +1,25 @@
+{
+  "components": {
+    "demo_connector": {
+      "props": {"Designator": "J1", "Footprint": "CONN_1x02_SMD"},
+      "pinInfoMap": {
+        "1": {"number": "1", "net": "VCC_3V3"},
+        "2": {"number": "2", "net": "GND"}
+      }
+    },
+    "demo_resistor": {
+      "props": {"Designator": "R1", "Footprint": "R_0603", "Value": "680R"},
+      "pinInfoMap": {
+        "1": {"number": "1", "net": "VCC_3V3"},
+        "2": {"number": "2", "net": "LED_A"}
+      }
+    },
+    "demo_led": {
+      "props": {"Designator": "D1", "Footprint": "LED_0603", "Value": "RED"},
+      "pinInfoMap": {
+        "1": {"number": "1", "name": "K", "net": "GND"},
+        "2": {"number": "2", "name": "A", "net": "LED_A"}
+      }
+    }
+  }
+}

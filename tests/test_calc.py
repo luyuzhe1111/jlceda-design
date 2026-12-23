@@ -1,0 +1,77 @@
+import json
+from pathlib import Path
+import subprocess
+import sys
+import unittest
+
+
+SCRIPT = Path(__file__).resolve().parents[1] / "jlceda-design" / "scripts" / "calc.py"
+
+
+class TestCalc(unittest.TestCase):
+    def run_cli(self, *args, fail=False):
+        result = subprocess.run([sys.executable, "-I", str(SCRIPT), *args],
+                                capture_output=True, encoding="utf-8", timeout=10)
+        if fail:
+            self.assertEqual(result.returncode, 2, result)
+            self.assertEqual(result.stdout, "")
+            self.assertNotIn("Traceback", result.stderr)
+            return
+        self.assertEqual(result.returncode, 0, result.stderr)
+        return json.loads(result.stdout)
+
+    def test_copper_series(self):
+        data = self.run_cli("copper", "--amps", "2", "--temp-c", "20",
+                            "--section", "50,2,50", "--section", "25,1,50",
+                            "--section", "50,2,25")
+        self.assertAlmostEqual(data["mOhm"], 34.482)
+        self.assertAlmostEqual(data["mV"], 68.964)
+        self.assertAlmostEqual(data["W"], 0.137928)
+        self.assertEqual(data["min_area_mm2"], 0.05)
+        self.assertEqual(data["bottleneck_sections"], [2, 3])
+
+    def test_temperature_and_open_load(self):
+        for temp in (-55, -20, 100, 200):
+            with self.subTest(temp=temp):
+                r = self.run_cli("copper", "--amps", "0", "--temp-c", str(temp), "--section", "35,1,35")
+                self.assertAlmostEqual(r["mOhm"], 17.241 * (1 + (temp - 20) * 0.00393))
+                self.assertEqual((r["mV"], r["W"]), (0, 0))
+
+    def test_escape_boundaries(self):
+        # 0.4 mm land, two 0.1 mm keepouts, 0.1 mm traces and gaps.
+        for pitch, count in (("0.4", 0), ("0.6999", 0), ("0.7", 1),
+                             ("0.899999999999999999999", 1), ("0.9", 2), ("1.1", 3)):
+            with self.subTest(pitch=pitch):
+                r = self.run_cli("escape", "--pitch", pitch, "--land", "0.4",
+                                 "--width", ".1", "--clearance", ".1", "--gap", ".1")
+                self.assertEqual(r["traces"], count)
+        r = self.run_cli("escape", "--pitch", "1", "--land", "0.4",
+                         "--width", ".2", "--clearance", "0", "--gap", "0")
+        self.assertEqual(r["traces"], 3)
+
+    def test_delay(self):
+        r = self.run_cli("delay", "--a", "10,6", "--a", "5,7", "--fixed-a", "5",
+                         "--b", "5,5", "--b", "10,7", "--fixed-b", "12.5")
+        self.assertEqual((r["a_ps"], r["b_ps"], r["skew_ps"]), (100, 107.5, 7.5))
+        r = self.run_cli("delay", "--a", "3,0.1", "--b", "1,0.3")
+        self.assertEqual(r["skew_ps"], 0)
+
+    def test_invalid(self):
+        for text in ("copper --amps -1 --temp-c 20 --section 1,1,35",
+                     "copper --amps 1 --temp-c -56 --section 1,1,35",
+                     "copper --amps 1 --temp-c 201 --section 1,1,35",
+                     "copper --amps 1 --temp-c NaN --section 1,1,35",
+                     "copper --amps 1 --temp-c 20 --section 1,1,0",
+                     "copper --amps 1 --temp-c 20 --section 1,1",
+                     "delay --a 1,6 --b 2,Inf",
+                     "delay --a 1,6 --b 2,6 --fixed-a -1",
+                     "delay --a 1,0 --b 2,6",
+                     "delay --a 1,7 --b 2,7 --fixed-b 1e10000",
+                     "escape --pitch 1 --land .4 --width 0 --clearance .1 --gap .1",
+                     "escape --pitch 1 --land .4 --width .1 --clearance .1 --gap -1"):
+            with self.subTest(text=text):
+                self.run_cli(*text.split(), fail=True)
+
+
+if __name__ == "__main__":
+    unittest.main()

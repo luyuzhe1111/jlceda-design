@@ -1,0 +1,32 @@
+---
+name: jlceda-design
+description: 嘉立创 EDA 专业版（EasyEDA Pro）原理图与 PCB 设计、改版、审查。含 FPGA、RK3566/RK3588、6/8/10 层、HDI、DDR、电源、高速与制造核对。
+---
+
+# 嘉立创电路设计
+
+按用户要求止于方案、原理图、PCB 或生产资料。审查只读，续画从现状开始，要求实作就写入可编辑工程并核验。保留原网名、位号和单位，默认中文。
+
+**只读当前步骤需要的文件**。组合板按区域追加专题，切换阶段再读下一份。路径相对本技能。随附脚本直接运行，排错时再看源码。
+
+| 遇到的任务 | 选读 |
+|---|---|
+| 新板、需求变更、选型 | [需求与规则](references/intent.md) |
+| 操作客户端、保存、恢复 | [官方 CLI](references/cli.md) |
+| 画图、改图、逐脚审查 | [原理图](references/schematic.md) |
+| 转板、摆件、布线、覆铜 | [PCB](references/layout.md) |
+| 高层板、BGA、HDI | [叠层与逃逸](references/stackup.md) |
+| 6/8/10 层选型 | [层分配](references/layers.md) |
+| FPGA、Bank、约束 | [FPGA](references/fpga.md) · [四表核对](references/fpga-check.md) |
+| 瑞芯微、核心板、底板 | [RK 系列](references/rockchip.md) |
+| 变换器、大电流、PDN、隔离 | [电源](references/power.md) |
+| 差分、高速、内存 | [高速](references/speed.md) · [DDR](references/ddr.md) |
+| 晶振、精密模拟、射频 | [敏感电路](references/sensitive.md) |
+| 查外框碰撞、接线、网表、转板三方核对、BOM、坐标 | [离线检查](references/checks.md) |
+| 投板、贴装、制造包 | [制造](references/release.md) |
+| 空片首烧、首板上电、软硬件联查、返修 | [首板与回归](references/bringup.md) |
+
+- 从项目约定或已有 `pcb-rules.md` 提取适用条件。区分硬约束、偏好、明确不限和未知。只追问会改变关键决策的缺项。安全、器件和工艺条件须同时满足，冲突只暂停相关动作。
+- 写前核版本、对象和范围，留恢复点。先验证一个功能块，按差异修改。超时先回读，未核实不重放。不得靠删网、放宽规则或批量 NC 消错。
+- 只把摘要与少量反例送回模型，明细存项目。长任务只维护一份短记录，含版本、约束、改动、证据、待查与下一步。依赖改变才重验，发布核最终同版。
+- 交付说明实际改动、位置、检查覆盖与剩余风险。区分计算、仿真、保存重开、DRC、制造和实测。按授权范围处理外发、下单。

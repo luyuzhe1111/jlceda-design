@@ -1,0 +1,15 @@
+{
+  "terminals": [
+    {"id": "J1.1", "net": "VCC_3V3", "at": [10, 40]},
+    {"id": "J1.2", "net": "GND",     "at": [10, 10]},
+    {"id": "R1.1", "net": "VCC_3V3", "at": [30, 40]},
+    {"id": "R1.2", "net": "LED_A",   "at": [50, 40]},
+    {"id": "D1.1", "net": "GND",     "at": [70, 10]},
+    {"id": "D1.2", "net": "LED_A",   "at": [70, 40]}
+  ],
+  "wires": [
+    {"id": "supply", "net": "VCC_3V3", "points": [[10, 40], [30, 40]]},
+    {"id": "anode",  "net": "LED_A",   "points": [[50, 40], [70, 40]]},
+    {"id": "return", "net": "GND",     "points": [[70, 10], [10, 10]]}
+  ]
+}

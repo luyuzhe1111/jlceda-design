@@ -1,0 +1,4 @@
+Designator,Quantity,Value,Footprint,Supplier Part
+J1,1,2-pin,CONN_1x02_SMD,DEMO-J2
+R1,1,680R,R_0603,DEMO-R680
+D1,1,RED,LED_0603,DEMO-RED

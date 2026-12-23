@@ -1,0 +1,4 @@
+interface:
+  display_name: "嘉立创 EDA 原理图与 PCB 设计"
+  short_description: "绘制与审查原理图和 PCB，核对转板网表、布局布线、供电与高速时序"
+  default_prompt: "用 $jlceda-design 继续这个嘉立创专业版工程，保留已完成的布局，按风险检查并完成剩余设计。"

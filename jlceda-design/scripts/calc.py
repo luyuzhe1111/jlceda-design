@@ -1,0 +1,100 @@
+"""PCB estimates from supplied geometry and conditions. No pass limits or simulation."""
+import argparse
+import json
+from decimal import Decimal as D, DecimalException, localcontext
+
+
+def number(text):
+    try:
+        x = D(text)
+    except (DecimalException, ValueError):
+        raise argparse.ArgumentTypeError("expected a number") from None
+    if not x.is_finite() or "_" in text:
+        raise argparse.ArgumentTypeError("expected a finite decimal")
+    # Bound input precision and scale so exact-fit geometry and JSON numbers are reliable.
+    if x and (abs(x.adjusted()) > 30 or len(x.as_tuple().digits) > 40):
+        raise argparse.ArgumentTypeError("number outside supported precision or scale")
+    return x or D(0)
+
+
+def nonnegative(text):
+    x = number(text)
+    if x < 0:
+        raise argparse.ArgumentTypeError("must be nonnegative")
+    return x
+
+
+def positive(text):
+    x = nonnegative(text)
+    if not x:
+        raise argparse.ArgumentTypeError("must be positive")
+    return x
+
+
+def fields(*types):
+    def parse(text):
+        values = text.split(",")
+        if len(values) != len(types):
+            raise argparse.ArgumentTypeError(f"expected {len(types)} comma-separated values")
+        return tuple(parse_one(v) for parse_one, v in zip(types, values))
+    return parse
+
+
+def copper(args):
+    # Annealed Cu, rho20 = 1.7241e-8 ohm m, alpha20 = 0.00393 / K.
+    # L(mm) / [w(mm) * t(um)] times 1e9*rho gives milliohms.
+    if not -55 <= args.temp_c <= 200:
+        raise ValueError("copper temperature outside this estimate's -55..200 C range")
+    k = D("17.241") * (1 + D("0.00393") * (args.temp_c - 20))
+    areas = [w * t / 1000 for _, w, t in args.section]
+    smallest = min(areas)
+    r = sum(k * length / (w * t) for length, w, t in args.section)
+    return dict(mOhm=r, mV=r * args.amps, W=r * args.amps**2 / 1000,
+                min_area_mm2=smallest, bottleneck_sections=[
+                    i for i, a in enumerate(areas, 1) if a == smallest],
+                scope="DC estimate only, uniform copper temperature, series traces only")
+
+
+def escape(args):
+    # N traces need N widths, N-1 gaps and two pad clearances.
+    free = args.pitch - args.land - 2 * args.clearance
+    count = max(0, int((free + args.gap) // (args.width + args.gap)))
+    return dict(traces=count, usable_mm=free,
+                scope="geometric upper bound only, ignores mask, vias and fanout")
+
+
+def delay(args):
+    a = sum(length * rate for length, rate in args.a) + args.fixed_a
+    b = sum(length * rate for length, rate in args.b) + args.fixed_b
+    return dict(a_ps=a, b_ps=b, skew_ps=abs(a - b), scope="flight time estimate only, no SI simulation")
+
+
+def main():
+    p = argparse.ArgumentParser(description=__doc__, allow_abbrev=False)
+    sub = p.add_subparsers(dest="command", required=True)
+    c = sub.add_parser("copper", allow_abbrev=False, help="DC, repeat sections for supply and return")
+    c.add_argument("--amps", type=nonnegative, required=True)
+    c.add_argument("--temp-c", type=number, required=True, help="copper, -55..200 C")
+    c.add_argument("--section", type=fields(positive, positive, positive), action="append",
+                   required=True, metavar="length_mm,width_mm,finished_um")
+    e = sub.add_parser("escape", allow_abbrev=False, help="traces between equal lands, all dimensions in mm")
+    for name in ("pitch", "land", "width", "clearance", "gap"):
+        e.add_argument("--" + name, required=True,
+                       type=nonnegative if name in ("clearance", "gap") else positive)
+    d = sub.add_parser("delay", allow_abbrev=False, help="repeat segments, add via/package delays in ps")
+    for path in ("a", "b"):
+        d.add_argument("--" + path, type=fields(nonnegative, positive), required=True,
+                       action="append", metavar="length_mm,ps_per_mm")
+        d.add_argument("--fixed-" + path, type=nonnegative, default=D(0), metavar="ps")
+    args = p.parse_args()
+    try:
+        with localcontext() as ctx:
+            ctx.prec = 220
+            result = {"copper": copper, "escape": escape, "delay": delay}[args.command](args)
+        print(json.dumps(result, default=float, allow_nan=False, separators=(",", ":")))
+    except (ValueError, DecimalException, OverflowError) as exc:
+        p.error(str(exc))
+
+
+if __name__ == "__main__":
+    main()

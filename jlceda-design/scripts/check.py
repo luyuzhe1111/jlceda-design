@@ -412,7 +412,7 @@ def run(args):
 def brief(report, limit):
     result = {}
     for key, value in report.items():
-        if key in ("inputs", "link_members", "mapped_pads", "core_checks"):
+        if key in ("inputs", "link_members", "mapped_pads", "core_checks", "mount_checks"):
             continue
         if isinstance(value, (list, dict)):
             result[key + "_count"] = len(value)
@@ -441,7 +441,7 @@ def main():
     wire.add_argument("plan", type=Path)
     boxes = sub.add_parser("bounds", parents=[options], help="原理图或 PCB 外框、越界与禁布预检")
     boxes.add_argument("plan", type=Path)
-    harness = sub.add_parser("harness", parents=[options], help="按两端图板快照及独立导通表核对双板线束")
+    harness = sub.add_parser("harness", parents=[options], help="按两端图板快照及独立导通表核对双板线束及固定、屏蔽脚")
     harness.add_argument("plan", type=Path, help="经确认的一对一线束定义 JSON")
     harness.add_argument("continuity", type=Path, help="独立导通记录 a_pin,b_pin")
     for side in ("a", "b"):

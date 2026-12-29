@@ -16,7 +16,8 @@ UART = ["uart-expected.csv", "uart-sch.json", "uart-pads.json"]
 SPI = ["spi-expected.csv", "spi-sch.json", "spi-pads.json", "spi-fixed-sch.json", "spi-fixed-pads.json"]
 USB = ["usb-expected.csv", "usb-sch.json", "usb-pads.json", "usb-fixed-sch.json", "usb-fixed-pads.json"]
 HARNESS = ("harness.json harness-cross.csv harness-ok.csv main-sch.json main-pads.json "
-           "panel-sch.json panel-pads.json panel-pads-bad.json").split()
+           "panel-sch.json panel-pads.json panel-pads-bad.json "
+           "harness-mounts.json mounts-sch.json mounts-pads.json mounts-bad.json").split()
 MODULES = ("bounds calc check dc_path design_fields eda fpga harness handoff_html mux native pad_snapshot pcb_corner pin_map "
            "preview route schematic_snapshot selftest trace_bends trace_spacing wire_contacts wire_groups vendor/__init__ "
            "vendor/check_exports vendor/check_wires").split()

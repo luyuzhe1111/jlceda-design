@@ -139,6 +139,83 @@ class HarnessTests(unittest.TestCase):
         self.assertEqual(self.cli("--report", target)[0], 2)
         self.assertEqual(target.read_bytes(), saved)
 
+    def with_mounts(self):
+        self.plan = json.loads((DATA / "harness-mounts.json").read_bytes())
+        self.pcb = json.loads((DATA / "mounts-pads.json").read_bytes())
+        self.pads = self.pcb["components"][0]["pads"]
+        self.paths[4].write_bytes((DATA / "mounts-sch.json").read_bytes())
+        return self.plan["mounts"]
+
+    def test_only_declared_footprint_contact_can_omit_symbol_pin(self):
+        shell, tab = self.with_mounts()
+        r = self.compare()
+        self.assertEqual(r["differences"], [])
+        self.assertEqual([m["actual_count"] for m in r["mount_checks"]], [2, 1])
+        self.assertIsNone(r["mount_checks"][1]["actual_pin_net"])
+        shell["schematic"], tab["schematic"] = False, True
+        self.assertEqual([m["issues"] for m in self.compare()["differences"]],
+                         [["unexpected_pin"], ["missing_pin"]])
+
+    def test_empty_net_requires_a_physical_pad(self):
+        self.with_mounts()
+        self.pads.pop()
+        self.pcb["padCount"] -= 1
+        self.assertEqual(self.compare()["differences"][0]["issues"], ["pad_count"])
+
+    def test_shield_errors_and_mount_errors_are_independent_of_core_count(self):
+        shell, tab = self.with_mounts()
+        shell["net"] = "GND"
+        self.pads[-1]["net"] = "CHASSIS"
+        r = self.compare()
+        self.assertEqual([m["issues"] for m in r["differences"]], [["pin_net", "pad_net"], ["pad_net"]])
+        self.assertEqual((r["matching_cores"], r["board_endpoint_errors"], r["mount_errors"]), (4, 0, 2))
+
+    def test_undeclared_extra_pad_and_duplicate_count(self):
+        self.with_mounts()
+        self.pads.extend([dict(self.pads[-2], id="third"), dict(id="new", pin="FIX", net="")])
+        self.pcb["padCount"] += 2
+        r = self.compare()
+        self.assertEqual((r["unlisted_contacts"], r["mount_errors"]), (1, 1))
+        self.assertEqual(r["differences"][0]["issues"], ["pad_count"])
+
+    def test_same_label_on_different_sides_allowed_but_not_implicitly_covered(self):
+        mounts = self.with_mounts()
+        mounts.append(dict(mounts[0], side="a"))
+        issue, = self.compare()["differences"]
+        self.assertEqual((issue["side"], issue["ref"], issue["issues"]), ("a", "J1", ["missing_pin", "pad_count"]))
+
+    def test_mounts_never_satisfy_or_hide_continuity_records(self):
+        self.with_mounts()
+        self.observe("01,04\n02,03\n03,02\n04,01\nextra,SH")
+        r = self.compare()
+        self.assertEqual(r["mount_errors"], 0)
+        self.assertEqual(r["differences"], [dict(type="unexpected_pair", a_pin="extra", b_pin="SH")])
+
+    def test_reject_invalid_or_overlapping_mounts(self):
+        shell, tab = self.with_mounts()
+        for field, bad in (("role", "nc"), ("pin", "02"), ("pin", "MP"), ("source", " "), ("net", None),
+                           ("side", "B"), ("count", 0), ("count", True), ("schematic", 0), ("skip", True)):
+            self.plan["mounts"] = [dict(shell, **{field: bad}), tab]
+            with self.subTest(field=field, bad=bad), self.assertRaises(ValueError):
+                self.compare()
+        for invalid in ([], None, [None], {}):
+            self.plan["mounts"] = invalid
+            with self.assertRaises(ValueError):
+                self.compare()
+
+    def test_full_mount_report_and_bounded_summary(self):
+        self.with_mounts()
+        self.pads[-2]["net"] = "GND"
+        self.compare()
+        target = self.work / "mount-report.json"
+        code, r = self.cli("--report", target, "--limit", "0")
+        self.assertEqual((code, r["mount_errors"]), (1, 1))
+        self.assertNotIn("differences_sample", r)
+        self.assertNotIn("mount_checks", r)
+        full = json.loads(target.read_bytes())
+        self.assertEqual(full["mount_checks"][0]["pads"], self.pads[-3:-1])
+        self.assertEqual(full["differences"][0]["wrong_pads"], [self.pads[-2]])
+
     def test_duplicate_input(self):
         self.paths[5] = self.paths[3]
         self.assertEqual(self.cli()[0], 2)

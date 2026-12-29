@@ -1,5 +1,5 @@
 {
-  "started": "2026-12-29T19:02:22.135445+00:00",
+  "started": "2026-12-29T19:58:05.075961+00:00",
   "python": "3.13.9",
   "platform": "Windows",
   "cli": null,
@@ -881,7 +881,7 @@
         "status": "passed",
         "scope": "offline_samples_only",
         "package": {
-          "files": 100
+          "files": 104
         },
         "schematic": {
           "length": 36,
@@ -3340,6 +3340,164 @@
       "actual_exit": 0,
       "passed": true,
       "result": {
+        "source": "教学线束 H1 / Rev A / 两端均按插合面编号",
+        "connector_a": "J1",
+        "connector_b": "J2",
+        "project_a": "harness-demo",
+        "pcb_a": "main-board",
+        "project_b": "harness-demo",
+        "pcb_b": "panel-board",
+        "cores": 4,
+        "observed_pairs": 4,
+        "missing_pairs": 0,
+        "unexpected_pairs": 0,
+        "cable_affected_cores": 0,
+        "board_endpoint_errors": 0,
+        "unlisted_contacts": 0,
+        "matching_cores": 4,
+        "differences_count": 0,
+        "match": true,
+        "mode": "harness"
+      }
+    },
+    {
+      "case": "A48.unlisted",
+      "command": [
+        "python",
+        "-B",
+        "jlceda-design/scripts/check.py",
+        "harness",
+        "jlceda-design/assets/selftest/harness.json",
+        "jlceda-design/assets/selftest/harness-ok.csv",
+        "jlceda-design/assets/selftest/main-sch.json",
+        "jlceda-design/assets/selftest/main-pads.json",
+        "jlceda-design/assets/selftest/mounts-sch.json",
+        "jlceda-design/assets/selftest/mounts-pads.json"
+      ],
+      "expected_exit": 1,
+      "actual_exit": 1,
+      "passed": true,
+      "result": {
+        "source": "教学线束 H1 / Rev A / 两端均按插合面编号",
+        "connector_a": "J1",
+        "connector_b": "J2",
+        "project_a": "harness-demo",
+        "pcb_a": "main-board",
+        "project_b": "harness-demo",
+        "pcb_b": "panel-board",
+        "cores": 4,
+        "observed_pairs": 4,
+        "missing_pairs": 0,
+        "unexpected_pairs": 0,
+        "cable_affected_cores": 0,
+        "board_endpoint_errors": 0,
+        "unlisted_contacts": 2,
+        "matching_cores": 4,
+        "differences_count": 2,
+        "differences_sample": [
+          {
+            "type": "unlisted_contact",
+            "side": "b",
+            "pin": "MP",
+            "ref": "J2"
+          },
+          {
+            "type": "unlisted_contact",
+            "side": "b",
+            "pin": "SH",
+            "ref": "J2"
+          }
+        ],
+        "match": false,
+        "mode": "harness"
+      }
+    },
+    {
+      "case": "A48.wrong",
+      "command": [
+        "python",
+        "-B",
+        "jlceda-design/scripts/check.py",
+        "harness",
+        "jlceda-design/assets/selftest/harness-mounts.json",
+        "jlceda-design/assets/selftest/harness-ok.csv",
+        "jlceda-design/assets/selftest/main-sch.json",
+        "jlceda-design/assets/selftest/main-pads.json",
+        "jlceda-design/assets/selftest/mounts-sch.json",
+        "jlceda-design/assets/selftest/mounts-bad.json"
+      ],
+      "expected_exit": 1,
+      "actual_exit": 1,
+      "passed": true,
+      "result": {
+        "mount_groups": 2,
+        "mount_errors": 1,
+        "source": "教学线束 H1 / Rev A / 两端均按插合面编号",
+        "connector_a": "J1",
+        "connector_b": "J2",
+        "project_a": "harness-demo",
+        "pcb_a": "main-board",
+        "project_b": "harness-demo",
+        "pcb_b": "panel-board",
+        "cores": 4,
+        "observed_pairs": 4,
+        "missing_pairs": 0,
+        "unexpected_pairs": 0,
+        "cable_affected_cores": 0,
+        "board_endpoint_errors": 0,
+        "unlisted_contacts": 0,
+        "matching_cores": 4,
+        "differences_count": 1,
+        "differences_sample": [
+          {
+            "side": "b",
+            "pin": "SH",
+            "role": "shield",
+            "net": "CHASSIS",
+            "schematic": true,
+            "count": 2,
+            "source": "教学面板 Rev B / J2 外壳两焊脚接机壳地",
+            "ref": "J2",
+            "actual_pin_net": "CHASSIS",
+            "actual_count": 2,
+            "issues": [
+              "pad_net"
+            ],
+            "type": "mount",
+            "wrong_pads": [
+              {
+                "id": "shell-right",
+                "pin": "SH",
+                "net": "GND"
+              }
+            ],
+            "wrong_count": 1
+          }
+        ],
+        "match": false,
+        "mode": "harness"
+      }
+    },
+    {
+      "case": "A48.ok",
+      "command": [
+        "python",
+        "-B",
+        "jlceda-design/scripts/check.py",
+        "harness",
+        "jlceda-design/assets/selftest/harness-mounts.json",
+        "jlceda-design/assets/selftest/harness-ok.csv",
+        "jlceda-design/assets/selftest/main-sch.json",
+        "jlceda-design/assets/selftest/main-pads.json",
+        "jlceda-design/assets/selftest/mounts-sch.json",
+        "jlceda-design/assets/selftest/mounts-pads.json"
+      ],
+      "expected_exit": 0,
+      "actual_exit": 0,
+      "passed": true,
+      "result": {
+        "mount_groups": 2,
+        "mount_errors": 0,
         "source": "教学线束 H1 / Rev A / 两端均按插合面编号",
         "connector_a": "J1",
         "connector_b": "J2",

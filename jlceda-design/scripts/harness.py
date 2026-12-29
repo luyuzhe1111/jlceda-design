@@ -19,7 +19,7 @@ def strings(row, fields):
 
 def design(path):
     plan = load(path)
-    require(isinstance(plan, dict) and set(plan) == {"version", "source", "a", "b", "cores"}
+    require(isinstance(plan, dict) and set(plan) - {"mounts"} == {"version", "source", "a", "b", "cores"}
             and type(plan["version"]) is int and plan["version"] == 1
             and schematic_snapshot.text(plan["source"])
             and isinstance(plan["cores"], list) and plan["cores"], "需要版本 1 的非空线束定义及来源")
@@ -33,6 +33,18 @@ def design(path):
         for field, seen in (("id", ids), ("a_pin", left), ("b_pin", right)):
             require(core[field] not in seen, "一对一线束定义重复 " + field)
             seen.add(core[field])
+    if "mounts" in plan:
+        require(isinstance(plan["mounts"], list) and plan["mounts"], "mounts 应为非空数组")
+        for m in plan["mounts"]:
+            require(isinstance(m, dict) and set(m) == {"side", "pin", "role", "net", "schematic", "count", "source"}
+                    and m["side"] in ("a", "b") and m["role"] in ("mount", "shield")
+                    and schematic_snapshot.text(m["pin"]) and schematic_snapshot.text(m["source"])
+                    and (schematic_snapshot.text(m["net"]) or m["net"] == "")
+                    and type(m["schematic"]) is bool and type(m["count"]) is int and m["count"] > 0,
+                    "固定或屏蔽脚须声明端别、脚号、用途、预期网络、符号有无此脚、实体盘数和依据")
+            used = left if m["side"] == "a" else right
+            require(m["pin"] not in used, "同端固定或屏蔽脚不能重复或与线芯共用脚号")
+            used.add(m["pin"])
     return plan
 
 
@@ -45,6 +57,25 @@ def connector(meta, schematic, pads):
     ref = meta["ref"]
     return ({pin: net for (r, pin), net in pins.items() if r == ref},
             {pin: rows for (r, pin), rows in grouped.items() if r == ref})
+
+
+def check_mount(m, endpoint, ref):
+    pins, pads = endpoint
+    pin, net = m["pin"], m["net"]
+    rows = pads.get(pin, [])
+    flags = []
+    if m["schematic"] != (pin in pins):
+        flags.append("missing_pin" if m["schematic"] else "unexpected_pin")
+    elif m["schematic"] and pins[pin] != net:
+        flags.append("pin_net")
+    if len(rows) != m["count"]:
+        flags.append("pad_count")
+    wrong = [p for p in rows if p["net"] != net]
+    if wrong:
+        flags.append("pad_net")
+    result = dict(m, ref=ref, actual_pin_net=pins.get(pin), actual_count=len(rows), issues=flags)
+    summary = dict(result, type="mount", wrong_pads=wrong[:4], wrong_count=len(wrong))
+    return dict(result, pads=rows), summary
 
 
 def compare(plan_path, continuity, sch_a, pads_a, sch_b, pads_b):
@@ -92,16 +123,28 @@ def compare(plan_path, continuity, sch_a, pads_a, sch_b, pads_b):
         if flags:
             issues.append(dict(type="core", id=core["id"], a_pin=a, b_pin=b, issues=flags,
                                observed_b=sorted(from_a[a])[:4], observed_a=sorted(from_b[b])[:4], **faults))
+    mount_checks = []
+    for m in plan.get("mounts", []):
+        side = m["side"]
+        detail, summary = check_mount(m, endpoints[side], plan[side]["ref"])
+        mount_checks.append(detail)
+        if summary["issues"]:
+            issues.append(summary)
     outside = 0
     for side, (pins, pads) in endpoints.items():
         listed = {c[side+"_pin"] for c in plan["cores"]}
+        listed.update(m["pin"] for m in mount_checks if m["side"] == side)
         for pin in sorted((pins.keys() | pads.keys()) - listed):
             issues.append(dict(type="unlisted_contact", side=side, pin=pin, ref=plan[side]["ref"]))
             outside += 1
     # A pair with neither end on a planned core would otherwise escape the loop above.
     for a, b in sorted(seen-expected):
         issues.append(dict(type="unexpected_pair", a_pin=a, b_pin=b))
-    return dict(source=plan["source"], connector_a=plan["a"]["ref"], connector_b=plan["b"]["ref"],
+    extras = {}
+    if mount_checks:
+        extras = dict(mount_checks=mount_checks, mount_groups=len(mount_checks),
+                      mount_errors=sum(bool(m["issues"]) for m in mount_checks))
+    return dict(**extras, source=plan["source"], connector_a=plan["a"]["ref"], connector_b=plan["b"]["ref"],
                 project_a=plan["a"]["project"], pcb_a=plan["a"]["pcb"],
                 project_b=plan["b"]["project"], pcb_b=plan["b"]["pcb"],
                 cores=len(expected), observed_pairs=len(seen), missing_pairs=len(expected-seen),

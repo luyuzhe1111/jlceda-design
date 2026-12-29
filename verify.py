@@ -134,7 +134,7 @@ def verify(cli, log, extended=False):
              and all(r["differences_sample"][0][k] is None for k in ("expected", "schematic", "pcb")))
         case("A24.install", [S+"selftest.py", "--json"], 0,
              lambda r: r["status"] == "passed" and r["scope"] == "offline_samples_only"
-             and r["package"]["files"] >= 100
+             and r["package"]["files"] >= 104
              and r["schematic"] == dict(length=36, bends=4, crossings=0)
              and r["handoff"] == dict(ref="D1", pin="2", type="shared_deviation",
                                        expected="LED_A", schematic="GND", pcb="GND")
@@ -457,6 +457,32 @@ def verify(cli, log, extended=False):
                 return True
 
             case("A47."+label, [S+"check.py", "harness", *inputs], code, wiring)
+        for label, plan, pcb, code in [("unlisted", "harness.json", "mounts-pads.json", 1),
+                                       ("wrong", "harness-mounts.json", "mounts-bad.json", 1),
+                                       ("ok", "harness-mounts.json", "mounts-pads.json", 0)]:
+            inputs = [data + f for f in (plan, "harness-ok.csv", "main-sch.json", "main-pads.json",
+                                         "mounts-sch.json", pcb)]
+            saved = [(ROOT / f).read_bytes() for f in inputs]
+
+            def fixtures(r):
+                if not (r["match"] == (code == 0) and r["matching_cores"] == r["observed_pairs"] == 4
+                        and r["board_endpoint_errors"] == r["cable_affected_cores"] == 0
+                        and saved == [(ROOT / f).read_bytes() for f in inputs]):
+                    return False
+                if label == "unlisted":
+                    return (r["unlisted_contacts"] == r["differences_count"] == 2
+                            and [x["pin"] for x in r["differences_sample"]] == ["MP", "SH"])
+                if not (r["mount_groups"] == 2 and r["unlisted_contacts"] == 0
+                        and r["mount_errors"] == r["differences_count"] == code):
+                    return False
+                if not code:
+                    return True
+                row = r["differences_sample"][0]
+                return (row["issues"] == ["pad_net"] and row["actual_count"] == 2
+                        and row["net"] == row["actual_pin_net"] == "CHASSIS"
+                        and row["wrong_pads"] == [dict(id="shell-right", pin="SH", net="GND")])
+
+            case("A48."+label, [S+"check.py", "harness", *inputs], code, fixtures)
     if not cli:
         print("SKIP native CLI cases (add --cli or --extended to run JLCEDA Pro)")
         return

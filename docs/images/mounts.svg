@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="520" viewBox="0 0 1200 520" role="img" aria-labelledby="title desc">
+<title id="title">同号屏蔽焊盘逐盘复核</title>
+<desc id="desc">连接器四根线芯匹配，SH 左焊盘为机壳地，右焊盘为信号地。固定片 MP 仅出现在 PCB，按图纸应无网。</desc>
+<style>text{font-family:"Microsoft YaHei","Noto Sans CJK SC",sans-serif} .mono{font-family:Consolas,monospace;font-weight:700}</style>
+<rect width="1200" height="520" fill="#eff4f8"/>
+<text x="34" y="48" fill="#183650" font-size="30" text-anchor="start" font-weight="700">四芯都接对了，为什么还要查外壳？</text>
+<text x="1160" y="46" fill="#486481" font-size="19" text-anchor="end" class="mono">A48   /   J2   ·   PANEL REV B</text>
+<text x="36" y="82" fill="#465e72" font-size="18" text-anchor="start" >两个实体焊盘共用 SH 脚号。若外壳内部相连，装配后可能把机壳地 CHASSIS 与信号地 GND 连在一起。</text>
+<rect x="32" y="111" width="448" height="340" rx="10" fill="white"/>
+<rect x="498" y="111" width="670" height="340" rx="10" fill="white"/>
+<text x="56" y="152" fill="#183650" font-size="22" text-anchor="start" font-weight="700">J2   面板连接器</text>
+<text x="456" y="151" fill="#b83c25" font-size="17" text-anchor="end" >故障样例</text>
+<rect x="116" y="214" width="280" height="130" rx="10" fill="#e4ebf0"/>
+<rect x="141" y="248" width="38" height="62" rx="6" fill="#027565"/>
+<text x="160" y="285" fill="white" font-size="20" text-anchor="middle" class="mono">01</text>
+<rect x="205" y="248" width="38" height="62" rx="6" fill="#027565"/>
+<text x="224" y="285" fill="white" font-size="20" text-anchor="middle" class="mono">02</text>
+<rect x="269" y="248" width="38" height="62" rx="6" fill="#027565"/>
+<text x="288" y="285" fill="white" font-size="20" text-anchor="middle" class="mono">03</text>
+<rect x="333" y="248" width="38" height="62" rx="6" fill="#027565"/>
+<text x="352" y="285" fill="white" font-size="20" text-anchor="middle" class="mono">04</text>
+<rect x="67" y="231" width="50" height="96" rx="6" fill="#027565"/>
+<text x="92" y="285" fill="white" font-size="20" text-anchor="middle" class="mono">SH</text>
+<text x="92" y="201" fill="#027565" font-size="17" text-anchor="middle" class="mono">shell-left</text>
+<rect x="395" y="231" width="50" height="96" rx="6" fill="#b83c25"/>
+<text x="420" y="285" fill="white" font-size="20" text-anchor="middle" class="mono">SH</text>
+<text x="420" y="201" fill="#b83c25" font-size="17" text-anchor="middle" class="mono">shell-right</text>
+<rect x="217" y="342" width="78" height="40" rx="6" fill="#486481"/>
+<text x="256" y="369" fill="white" font-size="20" text-anchor="middle" class="mono">MP</text>
+<text x="256" y="420" fill="#486481" font-size="17" text-anchor="middle" >01 至 04 线芯匹配，MP 为固定片</text>
+<text x="526" y="152" fill="#183650" font-size="19" text-anchor="start" font-weight="700">实体焊盘</text>
+<text x="697" y="152" fill="#183650" font-size="19" text-anchor="start" font-weight="700">原理图</text>
+<text x="850" y="152" fill="#183650" font-size="19" text-anchor="start" font-weight="700">故障 PCB</text>
+<text x="1008" y="152" fill="#183650" font-size="19" text-anchor="start" font-weight="700">修正 PCB</text>
+<rect x="517" y="182" width="630" height="52" rx="6" fill="#f1f6fa"/>
+<text x="528" y="215" fill="#486481" font-size="18" text-anchor="start" class="mono">shell-left</text>
+<text x="697" y="215" fill="#486481" font-size="18" text-anchor="start" class="mono">CHASSIS</text>
+<text x="850" y="215" fill="#027565" font-size="18" text-anchor="start" class="mono">CHASSIS</text>
+<text x="1008" y="215" fill="#027565" font-size="18" text-anchor="start" class="mono">CHASSIS</text>
+<rect x="517" y="249" width="630" height="52" rx="6" fill="#fff1e8"/>
+<text x="528" y="282" fill="#b83c25" font-size="18" text-anchor="start" class="mono">shell-right</text>
+<text x="697" y="282" fill="#486481" font-size="18" text-anchor="start" class="mono">CHASSIS</text>
+<text x="850" y="282" fill="#b83c25" font-size="18" text-anchor="start" class="mono">GND</text>
+<text x="1008" y="282" fill="#027565" font-size="18" text-anchor="start" class="mono">CHASSIS</text>
+<rect x="517" y="316" width="630" height="52" rx="6" fill="#f1f6fa"/>
+<text x="528" y="349" fill="#486481" font-size="18" text-anchor="start" class="mono">tab</text>
+<text x="697" y="349" fill="#486481" font-size="18" text-anchor="start" class="mono">无此脚</text>
+<text x="850" y="349" fill="#027565" font-size="18" text-anchor="start" class="mono">无网络</text>
+<text x="1008" y="349" fill="#027565" font-size="18" text-anchor="start" class="mono">无网络</text>
+<text x="526" y="420" fill="#b83c25" font-size="18" text-anchor="start" >右侧 SH 焊盘错网，MP 的空网符合本例图纸。</text>
+<text x="36" y="493" fill="#486481" font-size="18" text-anchor="start" >示意图不代表实际尺寸或安装方向。外壳内部连接和接地方案需按器件手册与实物复核。</text>
+</svg>

@@ -325,7 +325,34 @@ python -B scripts/check.py harness assets/selftest/harness.json assets/selftest/
 
 追加 `--report local-harness.json` 保存到新文件，查看 `core_checks` 里的预期网、原理图网、实体盘 ID 和导通对端。`observed_b` 由 A 端查 B 端，`observed_a` 为反向查询。差异列表按异常芯、未列触点和额外导通对分别记录，条数可能多于异常芯数。即使计划内全部匹配，也要看 `match`。输入无效或图板不配对时退出 2。
 
-仅覆盖一对一线束，每端逻辑脚号与单个实体盘同号。未列出的固定脚、屏蔽脚和备用脚也提示人工复核。遇到分支、同号多盘或异号映射，分开用[逐盘映射](#逻辑脚与异号焊盘映射)和接线图审查。脚本不会测量线束、推断 TX/RX 方向、检测同端绝缘或验证整板 DRC。报告含工程标识和文件路径，公开前脱敏。
+线芯仅覆盖一对一接线，每端逻辑脚号与单个实体盘同号。未列出的固定脚、屏蔽脚和备用脚也提示人工复核。遇到分支、同号多盘或异号映射，分开用[逐盘映射](#逻辑脚与异号焊盘映射)和接线图审查。脚本不会测量线束、推断 TX/RX 方向、检测同端绝缘或验证整板 DRC。报告含工程标识和文件路径，公开前脱敏。
+
+### 连接器固定脚与屏蔽脚
+
+线芯全部匹配时，还要按连接器图纸核对壳体和固定片。若两个焊脚在金属外壳内相连，把其中一个从机壳地换到信号地，装配后可能跨接两个地网。先核实壳体内部连接和设计的接地点，不能默认外壳一定接 GND。
+
+在线束定义顶层添加可选的 [`mounts` 数组](../assets/selftest/harness-mounts.json)。每行描述一侧连接器上一个盘号的全部实体盘。每一项都需要独立依据，禁止把未知脚填为空网来消除差异。
+
+| 字段 | 填写依据 |
+|---|---|
+| `side`、`pin` | 端别 `a` 或 `b`，盘号按字符串保留。相同端别与盘号只声明一次，不与线芯共用 |
+| `role`、`source` | 固定脚用 `mount`，屏蔽脚用 `shield`。写明连接器手册、版本或经确认的接地设计 |
+| `schematic` | 布尔值。填写 `true` 时必须有同号原理图引脚并核对网名。填写 `false` 时只允许 PCB 有此盘，若符号也有此脚则报差异 |
+| `net`、`count` | 板内预期网名和正整数实体盘数。空字符串仅用于有依据的无网络焊盘。盘数与每个盘的网名都要核对 |
+
+在技能目录运行。三组样例的四根线芯都匹配，观察 J2 的两个 SH 盘和一个 MP 盘。
+
+```powershell
+python -B scripts/check.py harness assets/selftest/harness.json assets/selftest/harness-ok.csv assets/selftest/main-sch.json assets/selftest/main-pads.json assets/selftest/mounts-sch.json assets/selftest/mounts-pads.json
+python -B scripts/check.py harness assets/selftest/harness-mounts.json assets/selftest/harness-ok.csv assets/selftest/main-sch.json assets/selftest/main-pads.json assets/selftest/mounts-sch.json assets/selftest/mounts-bad.json
+python -B scripts/check.py harness assets/selftest/harness-mounts.json assets/selftest/harness-ok.csv assets/selftest/main-sch.json assets/selftest/main-pads.json assets/selftest/mounts-sch.json assets/selftest/mounts-pads.json
+```
+
+1. 未声明时退出 1，`unlisted_contacts=2`。MP 与 SH 分别按盘号提示。
+2. 声明后用错网样例，退出 1，`mount_errors=1`。SH 在原理图上为 CHASSIS，实体盘 `shell-left` 一致，`shell-right` 为 GND。MP 只在封装出现，网名为空，符合本例图纸。
+3. 修正快照后退出 0，`mount_groups=2`、`mount_errors=0`。给命令加 `--report local-mounts.json` 可查看 `mount_checks` 的全部实体盘。每次须换新文件名。
+
+固定与屏蔽脚不计入线芯数，导通表中涉及它们的额外连接仍会提示。若电缆屏蔽层需要端到端导通，请另查屏蔽层接法和实测结果。此检查仅比对导出的符号与焊盘记录，无法确认外壳内部导通、铺铜、接地阻抗或工作时的抗干扰效果。
 
 ## 按清单核实悬空脚
 

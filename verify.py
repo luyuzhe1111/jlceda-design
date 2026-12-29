@@ -134,7 +134,7 @@ def verify(cli, log, extended=False):
              and all(r["differences_sample"][0][k] is None for k in ("expected", "schematic", "pcb")))
         case("A24.install", [S+"selftest.py", "--json"], 0,
              lambda r: r["status"] == "passed" and r["scope"] == "offline_samples_only"
-             and r["package"]["files"] >= 104
+             and r["package"]["files"] >= 109
              and r["schematic"] == dict(length=36, bends=4, crossings=0)
              and r["handoff"] == dict(ref="D1", pin="2", type="shared_deviation",
                                        expected="LED_A", schematic="GND", pcb="GND")
@@ -483,6 +483,29 @@ def verify(cli, log, extended=False):
                         and row["wrong_pads"] == [dict(id="shell-right", pin="SH", net="GND")])
 
             case("A48."+label, [S+"check.py", "harness", *inputs], code, fixtures)
+        clock = [data + "clock-" + name for name in ("expected.csv", "sch.json", "pads.json",
+                                                     "fixed-sch.json", "fixed-pads.json")]
+        saved = [(ROOT / f).read_bytes() for f in clock]
+        screen = [S+"check.py", "endpoints"]
+        case("A49.base", screen+[clock[1], "--device-peers"], 0,
+             lambda r: not r["review_needed"] and r["named_nets"] == 1 and "same_net_pairs_count" not in r)
+        pair = dict(ref="R7", pins=["1", "2"], net="SPI_CLK", external_pins=2)
+        case("A49.sch", screen+[clock[1], "--two-pin"], 1,
+             lambda r: r["review_needed"] and r["two_pin_refs"] == r["two_pin_comparable"] == 1
+             and r["same_net_pairs_sample"] == [pair] and r["singletons_count"] == 0)
+        case("A49.pcb", screen+[clock[2], "--two-pin", "--physical"], 1,
+             lambda r: r["physical_pads"] == r["logical_pins"] == 4
+             and r["same_net_pairs_sample"] == [dict(pair, pad_counts=[1, 1])])
+        compare_clock = [S+"check.py", "handoff", clock[0]]
+        paired = ["--physical", "--require-pair"]
+        case("A49.shared", compare_clock+clock[1:3]+paired, 1,
+             lambda r: r["pairing"] == "matched" and r["shared_deviation"] == r["differences_count"] == 2
+             and [(x["ref"], x["pin"]) for x in r["differences_sample"]] == [("R7", "2"), ("U2", "5")])
+        case("A49.fixed", screen+[clock[3], "--two-pin"], 0,
+             lambda r: r["named_nets"] == 2 and r["two_pin_comparable"] == 1 and not r["same_net_pairs_count"])
+        case("A49.paired", compare_clock+clock[3:]+paired, 0,
+             lambda r: r["pairing"] == "matched" and r["matching_pins"] == 4 and r["match"]
+             and saved == [(ROOT / f).read_bytes() for f in clock])
     if not cli:
         print("SKIP native CLI cases (add --cli or --extended to run JLCEDA Pro)")
         return

@@ -1,0 +1,5 @@
+ref,pin,net
+U1,12,SPI_CLK
+R7,1,SPI_CLK
+R7,2,SCLK_OUT
+U2,5,SCLK_OUT

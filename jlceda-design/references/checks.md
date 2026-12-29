@@ -123,6 +123,32 @@ python -B scripts/check.py endpoints assets/selftest/uart-sch.json
 - `case_variants` 按 ASCII 字母大小写分组，每种拼写给出脚数和一个定位样本，跳过以 $ 开头的网名。保留不同拼写独立统计，两类提示可能重叠。
 - `blank_pins` 单列空网，不推断 NC。默认模式下，三类中有任何记录时 `review_needed=true`，退出 1。均无记录时退出 0。没有任何已命名引脚、格式错误或同号异网时退出 2。检查不能确认实铜连通、ERC、DRC 或硬件功能。
 
+## 两脚器件两端同网
+
+时钟线上串联 R7，预期 U1.12 与 R7.1 接 SPI_CLK，R7.2 与 U2.5 接 SCLK_OUT。若两段都贴上 SPI_CLK，即使网络里还有其他器件，R7 两脚也会属于同一网络。转板可能把错误一并带过去。
+
+在技能目录执行以下六条命令。样例只保留时钟通道，实际审查用完整导出，避免截断多脚器件。
+
+```powershell
+python -B scripts/check.py endpoints assets/selftest/clock-sch.json --device-peers
+python -B scripts/check.py endpoints assets/selftest/clock-sch.json --two-pin
+python -B scripts/check.py endpoints assets/selftest/clock-pads.json --two-pin --physical
+python -B scripts/check.py handoff assets/selftest/clock-expected.csv assets/selftest/clock-sch.json assets/selftest/clock-pads.json --physical --require-pair
+python -B scripts/check.py endpoints assets/selftest/clock-fixed-sch.json --two-pin
+python -B scripts/check.py handoff assets/selftest/clock-expected.csv assets/selftest/clock-fixed-sch.json assets/selftest/clock-fixed-pads.json --physical --require-pair
+```
+
+| 步骤 | 退出码 | 观察与操作 |
+|---|---|---|
+| 1 | 0 | `--device-peers` 按网络查是否只有一个位号。这里同网有 U1、R7、U2，未触发 |
+| 2、3 | 1、1 | `--two-pin` 按位号查两端是否同网。原理图和焊盘均给出 R7 的 1、2 脚，`external_pins=2` 表示同网上另有两个脚 |
+| 4 | 1 | 比对[独立接线要求](../assets/selftest/clock-expected.csv)，图板共同偏离的是 R7.2 和 U2.5。回查跨页标签、导线结点和自动转板记录 |
+| 5、6 | 0、0 | 修正后两脚分属不同网络，关联图板的四个脚都符合预期。实际改版还要回查原有铜线、覆铜和 DRC |
+
+- `two_pin_refs` 按位号统计恰有两个不同脚号的器件，计算脚数时保留空网脚。`two_pin_comparable` 只计两端都有网名的器件。`same_net_pairs_count` 给出网名完全相同的候选数，区分大小写。追加 `--report local-pairs.json` 查看全部 `same_net_pairs`。普通单脚网、空网和大小写检查仍生效。
+- `--physical` 按盘号归并同号同网焊盘，`pad_counts` 与报告中的脚号顺序对应。同号异网拒绝合并。异号分盘和附加固定盘可能改变脚数，先对照[脚盘映射](#逻辑脚与异号焊盘映射)。
+- 本项依据脚号与网名筛查，无法单凭位号判断器件类别。逐项查 BOM、装配变体和设计意图，特别是跳线、0 Ω 电阻、连接器和并联测试触点。两脚同网不证明实物短路，两脚异网也不证明串联路径正确。未经核实不要拆线、改名或豁免。
+
 ## 查找只涉及一个位号的多脚网
 
 端点数量正常，也可能只是一个连接器的两个脚连在一起。对整板导出的逻辑网表或实体焊盘表使用 `endpoints --device-peers`。在技能目录用以下五条命令复现 USB-C 教学案例，无需客户端。

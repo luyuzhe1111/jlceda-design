@@ -25,6 +25,61 @@ class EndpointTests(unittest.TestCase):
         path.write_text("ref,pin,net\n" + rows, encoding="utf8")
         return check.endpoint_review(path, physical, **kwargs)
 
+    def test_two_pin_opt_in_even_with_other_devices_on_the_net(self):
+        for name, physical in [("sch", False), ("pads", True)]:
+            path = DATA / f"clock-{name}.json"
+            base = check.endpoint_review(path, physical, device_peers=True)
+            self.assertFalse(base["review_needed"])
+            self.assertNotIn("same_net_pairs", base)
+            r = check.endpoint_review(path, physical, device_peers=True, two_pin=True)
+            self.assertEqual(r["single_device_nets"], [])
+            item, = r["same_net_pairs"]
+            self.assertEqual((item["ref"], item["net"], item["external_pins"]), ("R7", "SPI_CLK", 2))
+            self.assertEqual(item.get("pad_counts"), [1, 1] if physical else None)
+            fixed = check.endpoint_review(DATA / f"clock-fixed-{name}.json", physical, two_pin=True)
+            self.assertFalse(fixed["review_needed"])
+            self.assertEqual(fixed["same_net_pairs"], [])
+
+    def test_count_all_distinct_pins_including_blanks(self):
+        rows = "R1,1,X\nR1,2,X\nR1,3,\nR2,1,\nR2,2,\nR3,1,X\nR3,2,\n"
+        r = self.review(rows, two_pin=True)
+        self.assertEqual((r["two_pin_refs"], r["two_pin_comparable"]), (2, 0))
+        self.assertEqual(r["same_net_pairs"], [])
+        self.assertEqual(len(r["blank_pins"]), 4)
+
+    def test_split_pads_do_not_create_extra_terminals(self):
+        rows = "R1,02,N\nR1,01,N\nR1,01,N\nTP,1,N\nTP,1,N\n"
+        r = self.review(rows, True, two_pin=True)
+        self.assertEqual(r["two_pin_refs"], 1)
+        self.assertEqual(r["same_net_pairs"], [dict(ref="R1", net="N", pins=["01", "02"],
+                                                   external_pins=1, pad_counts=[2, 1])])
+        with self.assertRaises(ValueError):
+            self.review(rows+"R1,01,n\n", True, two_pin=True)
+
+    def test_case_variants_are_distinct_and_anonymous_nets_are_exact(self):
+        r = self.review("R1,1,CLK\nR1,2,clk\nX,1,$N1\nX,2,$N1\n", two_pin=True)
+        self.assertEqual(r["two_pin_comparable"], 2)
+        self.assertEqual(r["same_net_pairs"], [dict(ref="X", pins=["1", "2"], net="$N1", external_pins=0)])
+        self.assertEqual(len(r["case_variants"]), 1)
+
+    def test_pair_and_peer_flags_can_both_apply(self):
+        r = self.review("J1,2,GND\nJ1,1,GND\n", two_pin=True, device_peers=True)
+        self.assertEqual(r["single_device_nets"][0]["ref"], "J1")
+        self.assertEqual(r["same_net_pairs"][0]["ref"], "J1")
+
+    def test_two_pin_summary_limit_and_full_report(self):
+        path = self.dir / "pins.csv"
+        path.write_bytes(b"ref,pin,net\nR2,2,A\nR1,1,A\nR2,1,A\nR1,2,A\n")
+        report = self.dir / "all.json"
+        proc = subprocess.run([sys.executable, "-B", SCRIPTS / "check.py", "endpoints", path,
+                               "--two-pin", "--limit", "1", "--report", report], capture_output=True, timeout=20)
+        self.assertEqual(proc.returncode, 1)
+        result = json.loads(proc.stdout)
+        self.assertEqual(result["same_net_pairs_count"], 2)
+        self.assertEqual([x["ref"] for x in result["same_net_pairs_sample"]], ["R1"])
+        full = json.loads(report.read_bytes())
+        self.assertEqual([x["ref"] for x in full["same_net_pairs"]], ["R1", "R2"])
+
     def test_peer_review_opt_in_and_corrected_export(self):
         for suffix, physical in [("sch", False), ("pads", True)]:
             path = DATA / f"usb-{suffix}.json"

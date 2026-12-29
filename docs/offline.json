@@ -1,5 +1,5 @@
 {
-  "started": "2026-12-29T19:58:05.075961+00:00",
+  "started": "2026-12-29T20:55:03.564172+00:00",
   "python": "3.13.9",
   "platform": "Windows",
   "cli": null,
@@ -881,7 +881,7 @@
         "status": "passed",
         "scope": "offline_samples_only",
         "package": {
-          "files": 104
+          "files": 109
         },
         "schematic": {
           "length": 36,
@@ -3516,6 +3516,252 @@
         "differences_count": 0,
         "match": true,
         "mode": "harness"
+      }
+    },
+    {
+      "case": "A49.base",
+      "command": [
+        "python",
+        "-B",
+        "jlceda-design/scripts/check.py",
+        "endpoints",
+        "jlceda-design/assets/selftest/clock-sch.json",
+        "--device-peers"
+      ],
+      "expected_exit": 0,
+      "actual_exit": 0,
+      "passed": true,
+      "result": {
+        "logical_pins": 4,
+        "named_nets": 1,
+        "singletons_count": 0,
+        "case_variants_count": 0,
+        "blank_pins_count": 0,
+        "review_needed": false,
+        "single_device_nets_count": 0,
+        "mode": "endpoints"
+      }
+    },
+    {
+      "case": "A49.sch",
+      "command": [
+        "python",
+        "-B",
+        "jlceda-design/scripts/check.py",
+        "endpoints",
+        "jlceda-design/assets/selftest/clock-sch.json",
+        "--two-pin"
+      ],
+      "expected_exit": 1,
+      "actual_exit": 1,
+      "passed": true,
+      "result": {
+        "logical_pins": 4,
+        "named_nets": 1,
+        "singletons_count": 0,
+        "case_variants_count": 0,
+        "blank_pins_count": 0,
+        "review_needed": true,
+        "two_pin_refs": 1,
+        "two_pin_comparable": 1,
+        "same_net_pairs_count": 1,
+        "same_net_pairs_sample": [
+          {
+            "ref": "R7",
+            "pins": [
+              "1",
+              "2"
+            ],
+            "net": "SPI_CLK",
+            "external_pins": 2
+          }
+        ],
+        "mode": "endpoints"
+      }
+    },
+    {
+      "case": "A49.pcb",
+      "command": [
+        "python",
+        "-B",
+        "jlceda-design/scripts/check.py",
+        "endpoints",
+        "jlceda-design/assets/selftest/clock-pads.json",
+        "--two-pin",
+        "--physical"
+      ],
+      "expected_exit": 1,
+      "actual_exit": 1,
+      "passed": true,
+      "result": {
+        "logical_pins": 4,
+        "named_nets": 1,
+        "singletons_count": 0,
+        "case_variants_count": 0,
+        "blank_pins_count": 0,
+        "review_needed": true,
+        "two_pin_refs": 1,
+        "two_pin_comparable": 1,
+        "same_net_pairs_count": 1,
+        "same_net_pairs_sample": [
+          {
+            "ref": "R7",
+            "pins": [
+              "1",
+              "2"
+            ],
+            "net": "SPI_CLK",
+            "external_pins": 2,
+            "pad_counts": [
+              1,
+              1
+            ]
+          }
+        ],
+        "physical_pads": 4,
+        "mode": "endpoints"
+      }
+    },
+    {
+      "case": "A49.shared",
+      "command": [
+        "python",
+        "-B",
+        "jlceda-design/scripts/check.py",
+        "handoff",
+        "jlceda-design/assets/selftest/clock-expected.csv",
+        "jlceda-design/assets/selftest/clock-sch.json",
+        "jlceda-design/assets/selftest/clock-pads.json",
+        "--physical",
+        "--require-pair"
+      ],
+      "expected_exit": 1,
+      "actual_exit": 1,
+      "passed": true,
+      "result": {
+        "expected_pins": 4,
+        "schematic_pins": 4,
+        "pcb_pins": 4,
+        "union_pins": 4,
+        "matching_pins": 2,
+        "blank_pins_count": 0,
+        "differences_count": 2,
+        "differences_sample": [
+          {
+            "ref": "R7",
+            "pin": "2",
+            "expected": "SCLK_OUT",
+            "schematic": "SPI_CLK",
+            "pcb": "SPI_CLK",
+            "type": "shared_deviation",
+            "expected_pads": 1,
+            "actual_pads": 1,
+            "pad_sample": [
+              {
+                "id": "R7-2",
+                "net": "SPI_CLK"
+              }
+            ]
+          },
+          {
+            "ref": "U2",
+            "pin": "5",
+            "expected": "SCLK_OUT",
+            "schematic": "SPI_CLK",
+            "pcb": "SPI_CLK",
+            "type": "shared_deviation",
+            "expected_pads": 1,
+            "actual_pads": 1,
+            "pad_sample": [
+              {
+                "id": "U2-5",
+                "net": "SPI_CLK"
+              }
+            ]
+          }
+        ],
+        "swap_candidates_count": 0,
+        "cycle_candidates_count": 0,
+        "pcb_only": 0,
+        "schematic_only": 0,
+        "shared_deviation": 2,
+        "all_different": 0,
+        "pairing": "matched",
+        "expected_pads": 4,
+        "actual_pads": 4,
+        "pad_count_mismatches": 0,
+        "pad_net_conflicts": 0,
+        "matching_logical_pins": 2,
+        "blank_pads": 0,
+        "match": false,
+        "mode": "handoff"
+      }
+    },
+    {
+      "case": "A49.fixed",
+      "command": [
+        "python",
+        "-B",
+        "jlceda-design/scripts/check.py",
+        "endpoints",
+        "jlceda-design/assets/selftest/clock-fixed-sch.json",
+        "--two-pin"
+      ],
+      "expected_exit": 0,
+      "actual_exit": 0,
+      "passed": true,
+      "result": {
+        "logical_pins": 4,
+        "named_nets": 2,
+        "singletons_count": 0,
+        "case_variants_count": 0,
+        "blank_pins_count": 0,
+        "review_needed": false,
+        "two_pin_refs": 1,
+        "two_pin_comparable": 1,
+        "same_net_pairs_count": 0,
+        "mode": "endpoints"
+      }
+    },
+    {
+      "case": "A49.paired",
+      "command": [
+        "python",
+        "-B",
+        "jlceda-design/scripts/check.py",
+        "handoff",
+        "jlceda-design/assets/selftest/clock-expected.csv",
+        "jlceda-design/assets/selftest/clock-fixed-sch.json",
+        "jlceda-design/assets/selftest/clock-fixed-pads.json",
+        "--physical",
+        "--require-pair"
+      ],
+      "expected_exit": 0,
+      "actual_exit": 0,
+      "passed": true,
+      "result": {
+        "expected_pins": 4,
+        "schematic_pins": 4,
+        "pcb_pins": 4,
+        "union_pins": 4,
+        "matching_pins": 4,
+        "blank_pins_count": 0,
+        "differences_count": 0,
+        "swap_candidates_count": 0,
+        "cycle_candidates_count": 0,
+        "pcb_only": 0,
+        "schematic_only": 0,
+        "shared_deviation": 0,
+        "all_different": 0,
+        "pairing": "matched",
+        "expected_pads": 4,
+        "actual_pads": 4,
+        "pad_count_mismatches": 0,
+        "pad_net_conflicts": 0,
+        "matching_logical_pins": 4,
+        "blank_pads": 0,
+        "match": true,
+        "mode": "handoff"
       }
     }
   ]

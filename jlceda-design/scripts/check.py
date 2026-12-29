@@ -315,7 +315,32 @@ def check_links(plan, path, physical):
                 gained_pairs=sum(x["affected_pairs"] for x in merges))
 
 
-def endpoint_review(path, physical, *, device_peers=False):
+def review_two_pin(pin_nets, counts, members):
+    """Group by designator, independent of the number of other devices on a net."""
+    by_ref = defaultdict(list)
+    for key in sorted(pin_nets):
+        by_ref[key[0]].append(key)
+    candidates = []
+    total = comparable = 0
+    for ref, keys in by_ref.items():
+        # Keep blank pins when determining the number of terminals.
+        if len(keys) != 2:
+            continue
+        total += 1
+        a, b = (pin_nets[k] for k in keys)
+        if not a or not b:
+            continue
+        comparable += 1
+        if a == b:
+            item = dict(ref=ref, pins=[pin for _, pin in keys], net=a,
+                        external_pins=len(members[a]) - 2)
+            if counts is not None:
+                item["pad_counts"] = [counts[k] for k in keys]
+            candidates.append(item)
+    return dict(two_pin_refs=total, two_pin_comparable=comparable, same_net_pairs=candidates)
+
+
+def endpoint_review(path, physical, *, device_peers=False, two_pin=False):
     """Count logical endpoints by exact net label in one export. Never infer copper continuity."""
     pin_nets, counts = read_endpoints(path, physical)
     members = defaultdict(list)
@@ -350,6 +375,10 @@ def endpoint_review(path, physical, *, device_peers=False):
     result = dict(logical_pins=len(pin_nets), named_nets=len(members), singletons=singletons,
                   case_variants=variants, blank_pins=blanks,
                   review_needed=bool(singletons or variants or blanks or local))
+    if two_pin:
+        result.update(review_two_pin(pin_nets, counts if physical else None, members))
+        if result["same_net_pairs"]:
+            result["review_needed"] = True
     if device_peers:
         result["single_device_nets"] = local
     if physical:
@@ -360,7 +389,8 @@ def endpoint_review(path, physical, *, device_peers=False):
 def run(args):
     if args.mode == "endpoints":
         paths = [args.export]
-        report = endpoint_review(args.export, args.physical, device_peers=getattr(args, "device_peers", False))
+        report = endpoint_review(args.export, args.physical, device_peers=getattr(args, "device_peers", False),
+                                 two_pin=getattr(args, "two_pin", False))
         failed = report["review_needed"]
     elif args.mode in ("wires", "bounds"):
         paths = [args.plan]
@@ -448,6 +478,7 @@ def main():
         harness.add_argument("sch_"+side, type=Path, help=side.upper()+" 端关联原理图快照")
         harness.add_argument("pads_"+side, type=Path, help=side.upper()+" 端 PCB 焊盘快照")
     endpoints = sub.add_parser("endpoints", parents=[options], help="单份网表排查单脚网、大小写变体及空网")
+    endpoints.add_argument("--two-pin", action="store_true", help="列出恰有两个脚号且两端同网的位号，需人工确认用途")
     endpoints.add_argument("--device-peers", action="store_true", help="另查多个逻辑脚都属于同一位号的网络")
     endpoints.add_argument("export", type=Path, help="原理图网表、逻辑脚表或实体焊盘表")
     endpoints.add_argument("--physical", action="store_true", help="读取 pads 快照或每实体盘一行的 CSV/TSV")

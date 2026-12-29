@@ -1,0 +1,48 @@
+{
+  "jlcedaDesign": {
+    "version": 1,
+    "project": "clock-demo",
+    "document": "clock-page",
+    "schematic": "clock-sch",
+    "pcb": "clock-board"
+  },
+  "components": {
+    "U1": {
+      "props": {
+        "Designator": "U1"
+      },
+      "pinInfoMap": {
+        "12": {
+          "number": "12",
+          "net": "SPI_CLK"
+        }
+      }
+    },
+    "R7": {
+      "props": {
+        "Designator": "R7"
+      },
+      "pinInfoMap": {
+        "1": {
+          "number": "1",
+          "net": "SPI_CLK"
+        },
+        "2": {
+          "number": "2",
+          "net": "SCLK_OUT"
+        }
+      }
+    },
+    "U2": {
+      "props": {
+        "Designator": "U2"
+      },
+      "pinInfoMap": {
+        "5": {
+          "number": "5",
+          "net": "SCLK_OUT"
+        }
+      }
+    }
+  }
+}

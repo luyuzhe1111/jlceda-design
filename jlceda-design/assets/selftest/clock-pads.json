@@ -1,0 +1,47 @@
+{
+  "version": 1,
+  "kind": "pads",
+  "project": "clock-demo",
+  "document": "clock-board",
+  "padCount": 4,
+  "components": [
+    {
+      "id": "part-U1",
+      "ref": "U1",
+      "pads": [
+        {
+          "id": "U1-12",
+          "pin": "12",
+          "net": "SPI_CLK"
+        }
+      ]
+    },
+    {
+      "id": "part-R7",
+      "ref": "R7",
+      "pads": [
+        {
+          "id": "R7-1",
+          "pin": "1",
+          "net": "SPI_CLK"
+        },
+        {
+          "id": "R7-2",
+          "pin": "2",
+          "net": "SPI_CLK"
+        }
+      ]
+    },
+    {
+      "id": "part-U2",
+      "ref": "U2",
+      "pads": [
+        {
+          "id": "U2-5",
+          "pin": "5",
+          "net": "SPI_CLK"
+        }
+      ]
+    }
+  ]
+}

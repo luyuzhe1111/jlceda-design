@@ -117,3 +117,104 @@ class PolarityTests(unittest.TestCase):
         self.assertEqual(json.loads(report)["pair_checks"][0]["endpoints"][2]["pads"], self.pads[:1])
         self.assertEqual(subprocess.run(cmd, capture_output=True, timeout=15).returncode, 2)
         self.assertEqual(target.read_bytes(), report)
+
+
+class SeriesTests(unittest.TestCase):
+    def setUp(self):
+        temp = tempfile.TemporaryDirectory()
+        self.addCleanup(temp.cleanup)
+        self.paths = [Path(temp.name) / n for n in ("pair.csv", "sch.json", "pcb.json", "series.csv")]
+        self.plan = (DATA / "pair.csv").read_text(encoding="utf8")
+        self.parts = (DATA / "series.csv").read_text(encoding="utf8")
+        self.sch = json.loads((DATA / "series-sch.json").read_bytes())
+        self.pcb = json.loads((DATA / "series-ok.json").read_bytes())
+        self.c7 = self.sch["components"]["C7"]["pinInfoMap"]
+        self.pads = self.pcb["components"][1]["pads"]
+
+    def compare(self):
+        for path, value in zip(self.paths, (self.plan, json.dumps(self.sch), json.dumps(self.pcb), self.parts)):
+            path.write_bytes(value.encode())
+        return polarity.compare(*self.paths)
+
+    def test_preserves_eight_endpoints_and_explicit_orientation(self):
+        row, = self.compare()["pair_checks"]
+        self.assertFalse(row["issues"])
+        self.assertIn("Rev A", row["series_source"])
+        self.assertEqual([(p["role"], p["pin"]) for p in row["endpoints"] if p["ref"] == "C8"],
+                         [("n_in", "2"), ("n_out", "1")])
+        self.assertEqual(row["pcb_segments"], dict(before="straight", after="straight", shared_nets=[]))
+
+    def test_both_snapshots_cross_at_input(self):
+        self.c7["1"]["net"], self.pads[0]["net"] = "TX_N", "TX_N"
+        self.sch["components"]["C8"]["pinInfoMap"]["2"]["net"] = "TX_P"
+        self.pcb["components"][2]["pads"][0]["net"] = "TX_P"
+        row, = self.compare()["differences"]
+        self.assertEqual(row["issues"], ["schematic_crossed", "pcb_crossed"])
+        self.assertEqual(row["pcb_segments"]["before"], "crossed")
+        self.assertEqual(row["pcb_segments"]["after"], "straight")
+
+    def test_double_crossing_is_not_a_pass(self):
+        self.pcb = json.loads((DATA / "series-double.json").read_bytes())
+        row, = self.compare()["differences"]
+        self.assertEqual(row["pcb"], "double_crossed")
+        self.assertEqual(row["pcb_segments"], dict(before="crossed", after="crossed", shared_nets=[]))
+
+    def test_shared_net_even_when_both_segments_straight(self):
+        self.c7["2"]["net"] = self.sch["components"]["U2"]["pinInfoMap"]["12"]["net"] = "TX_P"
+        row, = self.compare()["differences"]
+        self.assertEqual(row["schematic"], "shared_net")
+        self.assertEqual(row["schematic_segments"], dict(before="straight", after="straight", shared_nets=["TX_P"]))
+
+    def test_blank_and_missing_are_not_classified_as_crossings(self):
+        del self.c7["1"]
+        self.pads[1]["net"] = ""
+        row, = self.compare()["differences"]
+        self.assertIn("p_part_pin_count", row["issues"])
+        self.assertEqual(row["schematic_segments"]["before"], "missing")
+        self.assertEqual(row["pcb_segments"]["after"], "blank")
+        self.assertEqual((row["schematic"], row["pcb"]), ("unresolved", "unresolved"))
+
+    def test_part_with_extra_unused_pin(self):
+        self.c7["3"] = dict(net="")
+        row, = self.compare()["differences"]
+        self.assertEqual(row["issues"], ["p_part_pin_count"])
+
+    def test_multiple_pads_and_additional_contact(self):
+        self.pads.append(dict(self.pads[1], id="extra"))
+        self.pcb["padCount"] += 1
+        self.sch["components"]["U1"]["pinInfoMap"]["13"] = dict(net="RX_P")
+        row, = self.compare()["differences"]
+        self.assertEqual(row["pcb_segments"]["after"], "multiple_pads")
+        self.assertEqual(row["schematic_extra"], {"RX_P": 1})
+        self.assertEqual(row["pcb_extra"], {})
+
+    def test_mixed_direct_and_coupled_pairs(self):
+        self.plan += "D1,U1,09,10,U2,13,14,Demo direct\n"
+        for i, ref, numbers in [(0, "U1", ["09", "10"]), (3, "U2", ["13", "14"])]:
+            for num, net in zip(numbers, ["D1_P", "D1_N"]):
+                self.sch["components"][ref]["pinInfoMap"][num] = dict(net=net)
+                self.pcb["components"][i]["pads"].append(dict(id=ref+"-"+num, pin=num, net=net))
+                self.pcb["padCount"] += 1
+        r = self.compare()
+        self.assertEqual((r["pairs"], r["series_pairs"], r["matching_pairs"]), (2, 1, 2))
+        self.assertNotIn("series_source", r["pair_checks"][1])
+
+    def test_bad_part_map(self):
+        header, entry = self.parts.splitlines()
+        for bad in (entry.replace("D0", "D9"), entry.replace("C7", "C8"), entry.replace("C7", "U2"),
+                    entry.replace("1,2", "1,1"), entry+"\n"+entry, entry.rsplit(",", 1)[0]+",", ""):
+            self.parts = header + "\n" + bad
+            with self.subTest(bad=bad), self.assertRaises(ValueError):
+                self.compare()
+
+    def test_cli_exclusive_output_and_full_evidence(self):
+        self.compare()
+        target = self.paths[0].parent / "full.json"
+        cmd = [sys.executable, "-B", SKILL / "scripts/check.py", "polarity", *self.paths[:3],
+               "--series", self.paths[3], "--report", target, "--limit", "0"]
+        proc = subprocess.run(cmd, capture_output=True, timeout=15)
+        self.assertEqual(proc.returncode, 0)
+        report = json.loads(target.read_bytes())
+        self.assertEqual(len(report["inputs"]), 4)
+        self.assertEqual(len(report["pair_checks"][0]["endpoints"]), 8)
+        self.assertEqual(subprocess.run(cmd, capture_output=True, timeout=15).returncode, 2)

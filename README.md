@@ -41,6 +41,7 @@ python jlceda-design/scripts/preview.py via examples/native/vias.epcb2 examples/
 | 加一个测试点，怎样保证支线接到主线？ | 避开文字与保留区，主线在 (56, 46) 拆段，三条折线共端点 | [接线图](docs/images/route-tee.svg) · [离线复现](examples/led/README.md#12-为-led-增加测试点) |
 | 如何区分 T 形接触与十字交叉？ | 端点停在线段中部时提示复核，两线中部相交只记位置 | [对照图](docs/images/wire-contacts.svg) · [命令](examples/native/README.md#10-端点接触与中部交叉) |
 | 工程改了网名，还能单独核对 SPI 的三组引脚吗？ | 按连接关系核对 6 脚，发现 3 对应同网却分开、3 对应分开却同网。修正后 3 组均匹配 | [连接对照图](docs/images/spi-links.svg) · [报告截图](docs/images/links-report.png) · [离线生成](jlceda-design/references/checks.md#按接口分组生成离线报告) |
+| 差分对经过耦合电容，收发端极性一致就够了吗？ | 分段核对 C7、C8，找出前后各反接一次或电容两端同网的情况 | [分段图解](docs/images/series.svg) · [复验步骤](jlceda-design/references/checks.md#差分对经过串联器件) |
 | 差分对 P 和 N 都有网名，收发脚就接对了吗？ | 按独立脚序检查 D0，区分图板同时反接、仅 PCB 反接和两端同极性直连 | [极性图解](docs/images/polarity.svg) · [复验步骤](jlceda-design/references/checks.md#直连差分对极性) |
 | 原理图和 PCB 一致，串联电阻为什么仍可能被旁路？ | 按位号查出 R7 两脚都接 SPI_CLK，再用独立定义定位 R7.2 和 U2.5 | [时钟网络图](docs/images/two-pin.svg) · [离线复验](jlceda-design/references/checks.md#两脚器件两端同网) |
 | 四芯都接对了，屏蔽壳还有风险吗？ | J2 两个同号屏蔽焊盘中，右侧被分配到 GND，设计要求是 CHASSIS。另一个仅在封装上的固定片按空网核对 | [逐盘图解](docs/images/mounts.svg) · [离线复验](jlceda-design/references/checks.md#连接器固定脚与屏蔽脚) |
@@ -71,13 +72,13 @@ python jlceda-design/scripts/preview.py via examples/native/vias.epcb2 examples/
 python -B verify.py --offline
 ```
 
-预期 **PASS 77/77**。验收器会核对每次退出码及关键字段。故障案例要准确报出预置问题才算通过。打开[离线日志](docs/offline.json)或[逐项复验命令](docs/commands.md)查看证据。
+预期 **PASS 81/81**。验收器会核对每次退出码及关键字段。故障案例要准确报出预置问题才算通过。打开[离线日志](docs/offline.json)或[逐项复验命令](docs/commands.md)查看证据。
 
 | 想验证什么 | 运行命令 | 预期结果 |
 |---|---|---|
 | 快速检查 4 个基础目标 | `python -B verify.py` | PASS 5/5 |
 | 复现原演示视频，含官方校验 | `python -B verify.py --cli` | PASS 10/10 |
-| 运行全部 50 个目标，含官方校验 | `python -B verify.py --extended` | PASS 125/125 |
+| 运行全部 51 个目标，含官方校验 | `python -B verify.py --extended` | PASS 129/129 |
 
 后两项需安装[嘉立创 EDA 专业版](https://pro.lceda.cn/)，将 `lceda-pro` 或 `easyeda-pro` 所在目录加入 PATH。用 `lceda-pro format validate --help` 检查支持情况。验收只用教学输入，无需打开私人项目。可追加 `--report local-review.json` 另存日志。
 
@@ -180,7 +181,7 @@ python jlceda-design/scripts/check.py nets examples/led/expected.csv examples/le
 | [preview.py](jlceda-design/scripts/preview.py) | `wire`、`route`、`tee`、`line`、`via`、`smd`、`chamfer` | 离线生成 SVG，比较端点、原线、绕行和 T 接方案，或比较加宽与倒角后的邻线、过孔和独立贴片焊盘净距 |
 | [native.py](jlceda-design/scripts/native.py) | `validate`、`wire-groups`、`repair-wire`、`audit-wire`、`reroute-wire`、`audit-route`、`bends`、`spacing`、`chamfer-options`、`chamfer`、`audit-chamfer`、`audit`、`widen`、`width-options` | 官方 CLI 校验、图页组内端点与同页导线接触检查、端点修复、同页避障与三脚 T 接副本、PCB 转角、中心线接触与铜边净距复查、局部倒角及单线改版差异、新副本与可选的异网直线、过孔外环、独立贴片焊盘净距预检，供电和回流路径压降估算与线宽比较 |
 | [route.py](jlceda-design/scripts/route.py) | `route.json plan.json` | 单页两脚正交避障，另可用 `--tee` 规划三脚 T 接，输出 JSON 供复核 |
-| [check.py](jlceda-design/scripts/check.py) | `bounds`、`wires`、`endpoints`、`links`、`nets`、`topology`、`handoff`、`pin-map`、`polarity`、`harness`、`assembly` | 外框与禁区、接线端点、单网对端、两脚同网与接口分组、逐脚网名、改名与拆并网分析、图板三方核对、异号焊盘映射、差分对极性、双板线束与连接器固定脚、悬空清单、实体盘数量、离线 HTML 报告、BOM 与坐标 |
+| [check.py](jlceda-design/scripts/check.py) | `bounds`、`wires`、`endpoints`、`links`、`nets`、`topology`、`handoff`、`pin-map`、`polarity`、`harness`、`assembly` | 外框与禁区、接线端点、单网对端、两脚同网与接口分组、逐脚网名、改名与拆并网分析、图板三方核对、异号焊盘映射、直连与串联差分对极性、双板线束与连接器固定脚、悬空清单、实体盘数量、离线 HTML 报告、BOM 与坐标 |
 | [calc.py](jlceda-design/scripts/calc.py) | `escape`、`delay`、`copper`、`i2c`、`alias-band`、`adc-settle` | ADC 首样建立与混叠频带、I²C 并联上拉和上升时间、等径焊盘之间可过线数的几何上界、两路径分段时延、串联铜线直流损耗 |
 | [fpga.py](jlceda-design/scripts/fpga.py) | `plan fitted rails board --ref U1` | 按端口核球位、Bank、标准、供电表与板网，列未覆盖球位。输入须从独立来源整理 |
 | [mux.py](jlceda-design/scripts/mux.py) | `inventory allocation` | 按同时工作组合核对独占资源、模式及重复占用。可用于 PHY、复用脚或功能互斥 |

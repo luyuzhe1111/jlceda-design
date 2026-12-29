@@ -145,7 +145,33 @@ python -B scripts/check.py polarity assets/selftest/pair.csv assets/selftest/pai
 
 `missing` 表示缺脚或盘，`blank` 为空网，`merged` 表示某一端 P、N 同网，`split` 表示两端网络无法完整对应。`multiple_pads` 需另查[脚盘映射](#逻辑脚与异号焊盘映射)。多个问题可能并存，追加 `--report local-polarity.json` 在新文件的 `pair_checks` 中逐端查看网名、实体盘 ID 和依据。图板逐脚结果不同会提示 `snapshot_difference`。同网上有第三个逻辑端点时，`schematic_extra` 或 `pcb_extra` 按网名列出额外端点数，检查测试点、端接或误并入的另一通道。结果按通道计数。
 
-此命令只核对表内端点间的极性关系及图板一致性。双方同时换名仍可能通过，规定网名另用[三方核对](#转板三方核对)。串阻、AC 耦合、连接器换脚、多接收端及可编程翻转需按设计逐段核实。不要仅据反接提示自动换线。继续核对真实铜连接、回流、阻抗和[时延偏斜](speed.md)。
+此命令只核对表内端点间的极性关系及图板一致性。双方同时换名仍可能通过，规定网名另用[三方核对](#转板三方核对)。带一个串联级的差分对可按下节核对。连接器换脚、多接收端和可编程翻转需另核。不要仅据反接提示自动换线。继续核对真实铜连接、回流、阻抗和[时延偏斜](speed.md)。
+
+## 差分对经过串联器件
+
+当 P、N 两路各串一个独立的两脚电阻或交流耦合电容时，把原理图和 PCB 各分成两段核对。先从发送脚追到器件输入侧，再从输出侧追到接收脚。两段的网名允许不同，前后不应共用同一网络。每段分别保留正负脚序。
+
+1. 沿用[收发端定义](../assets/selftest/pair.csv)及同版的关联原理图与 PCB 焊盘快照。按接线要求独立填写[串联器件表](../assets/selftest/series.csv)，列名为 `pair,p_ref,p_in,p_out,n_ref,n_in,n_out,source`。每行给出已有通道名、正路位号与两侧脚号、负路位号与两侧脚号、图纸依据。不要从待查网表倒推。
+2. `in` 指靠近发送端的脚，`out` 指靠近接收端的脚。本例正路 C7 从 1 到 2，负路 C8 从 2 到 1。方向表示接线路径，不表示元件本体极性。位号不得与收发端或其他串联器件重复。收发表中没有配置串联器件的通道按直连检查。
+3. 在技能目录运行以下四组对照。原理图固定，脚号表固定，只换 PCB 快照。实际项目请先确认版本、BOM、装配变体和脚盘映射。
+
+```powershell
+python -B scripts/check.py polarity assets/selftest/pair.csv assets/selftest/series-sch.json assets/selftest/series-cross.json --series assets/selftest/series.csv
+python -B scripts/check.py polarity assets/selftest/pair.csv assets/selftest/series-sch.json assets/selftest/series-double.json --series assets/selftest/series.csv
+python -B scripts/check.py polarity assets/selftest/pair.csv assets/selftest/series-sch.json assets/selftest/series-bypass.json --series assets/selftest/series.csv
+python -B scripts/check.py polarity assets/selftest/pair.csv assets/selftest/series-sch.json assets/selftest/series-ok.json --series assets/selftest/series.csv
+```
+
+| PCB 样例 | 前段 | 后段 | 判读 |
+|---|---|---|---|
+| cross | straight | crossed | 退出 1。先查 C7.2、C8.1 到 U2 的两个接收脚 |
+| double | crossed | crossed | 退出 1。两次反接使收发端表面同极性，器件分配与独立要求不符。确认是否有意互换相同器件 |
+| bypass | straight | straight | 退出 1。C7.1 与 C7.2 都属于 TX_P，`shared_nets` 提示可能绕过 C7 |
+| ok | straight | straight | 退出 0。八个端点的网络分配一致，前后网络独立 |
+
+在命令后加 `--report local-series.json`，用新文件保存每个通道的 `schematic_segments`、`pcb_segments` 和八个端点。查看 `before`、`after` 与 `shared_nets`。跨段同网优先报 `shared_net`。若有缺脚、空网、并网或同号多盘等，查看分段状态及图板明细。多出的测试点、端接等需要人工判断。
+
+仅适用于每路一个独立两脚器件且每脚对应一个同号盘的拓扑。多级网络、共模电感和电阻阵列需另行建表分析。此检查不会推断电容直流导通，也不验证是否实装、阻容值、铜连接、阻抗或时延。发现异常时先按手册和板卡版本复核，再决定是否修改。
 
 ## 两脚器件两端同网
 

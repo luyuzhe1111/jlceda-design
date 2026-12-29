@@ -1,0 +1,71 @@
+{
+  "jlcedaDesign": {
+    "version": 1,
+    "project": "series-demo",
+    "document": "series-page",
+    "schematic": "series-sch",
+    "pcb": "series-board"
+  },
+  "components": {
+    "U1": {
+      "props": {
+        "Designator": "U1"
+      },
+      "pinInfoMap": {
+        "07": {
+          "number": "07",
+          "net": "TX_P"
+        },
+        "08": {
+          "number": "08",
+          "net": "TX_N"
+        }
+      }
+    },
+    "C7": {
+      "props": {
+        "Designator": "C7"
+      },
+      "pinInfoMap": {
+        "1": {
+          "number": "1",
+          "net": "TX_P"
+        },
+        "2": {
+          "number": "2",
+          "net": "RX_P"
+        }
+      }
+    },
+    "C8": {
+      "props": {
+        "Designator": "C8"
+      },
+      "pinInfoMap": {
+        "2": {
+          "number": "2",
+          "net": "TX_N"
+        },
+        "1": {
+          "number": "1",
+          "net": "RX_N"
+        }
+      }
+    },
+    "U2": {
+      "props": {
+        "Designator": "U2"
+      },
+      "pinInfoMap": {
+        "12": {
+          "number": "12",
+          "net": "RX_P"
+        },
+        "11": {
+          "number": "11",
+          "net": "RX_N"
+        }
+      }
+    }
+  }
+}

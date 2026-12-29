@@ -15,6 +15,7 @@ SAMPLES = ("neighbor.esch2 reroute.json expected.csv wrong.csv pcb-wrong.csv "
 UART = ["uart-expected.csv", "uart-sch.json", "uart-pads.json"]
 SPI = ["spi-expected.csv", "spi-sch.json", "spi-pads.json", "spi-fixed-sch.json", "spi-fixed-pads.json"]
 USB = ["usb-expected.csv", "usb-sch.json", "usb-pads.json", "usb-fixed-sch.json", "usb-fixed-pads.json"]
+SERIES = "series.csv series-sch.json series-ok.json series-cross.json series-double.json series-bypass.json".split()
 PAIRS = "pair.csv pair-sch.json pair-pads.json pair-cross-sch.json pair-cross-pads.json".split()
 CLOCK = "clock-expected.csv clock-sch.json clock-pads.json clock-fixed-sch.json clock-fixed-pads.json".split()
 HARNESS = ("harness.json harness-cross.csv harness-ok.csv main-sch.json main-pads.json "
@@ -32,7 +33,7 @@ def resources():
              "scripts/probe.js", "scripts/vendor/LICENSE"]
             + ["scripts/" + name + ".py" for name in MODULES]
             + ["references/" + name + ".md" for name in TOPICS]
-            + ["assets/selftest/" + name for name in SAMPLES + UART + SPI + USB + HARNESS + CLOCK + PAIRS + [
+            + ["assets/selftest/" + name for name in SAMPLES + UART + SPI + USB + HARNESS + CLOCK + PAIRS + SERIES + [
                 "uart-case.json", "tee.json", "usb-links.csv", "spi-links.csv",
                 "usb-map.csv", "usb-map-sch.json", "usb-map-swap.json"]])
 

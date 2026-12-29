@@ -1,5 +1,5 @@
 {
-  "started": "2026-12-29T21:59:50.088981+00:00",
+  "started": "2026-12-29T23:00:08.056642+00:00",
   "python": "3.13.9",
   "platform": "Windows",
   "cli": "JLCEDA Pro 4.1.140.8cc86230",
@@ -881,7 +881,7 @@
         "status": "passed",
         "scope": "offline_samples_only",
         "package": {
-          "files": 115
+          "files": 121
         },
         "schematic": {
           "length": 36,
@@ -3942,6 +3942,438 @@
         "pairing": "matched",
         "project": "pair-demo",
         "pcb_document": "pair-board",
+        "pairs": 1,
+        "matching_pairs": 1,
+        "differences_count": 0,
+        "match": true,
+        "mode": "polarity"
+      }
+    },
+    {
+      "case": "A51.cross",
+      "command": [
+        "python",
+        "-B",
+        "jlceda-design/scripts/check.py",
+        "polarity",
+        "jlceda-design/assets/selftest/pair.csv",
+        "jlceda-design/assets/selftest/series-sch.json",
+        "jlceda-design/assets/selftest/series-cross.json",
+        "--series",
+        "jlceda-design/assets/selftest/series.csv"
+      ],
+      "expected_exit": 1,
+      "actual_exit": 1,
+      "passed": true,
+      "result": {
+        "series_pairs": 1,
+        "pairing": "matched",
+        "project": "series-demo",
+        "pcb_document": "series-board",
+        "pairs": 1,
+        "matching_pairs": 0,
+        "differences_count": 1,
+        "differences_sample": [
+          {
+            "pair": "D0",
+            "schematic": "straight",
+            "pcb": "crossed",
+            "issues": [
+              "pcb_crossed",
+              "snapshot_difference"
+            ],
+            "schematic_extra": {},
+            "pcb_extra": {},
+            "series_source": "Demo coupling Rev A",
+            "schematic_segments": {
+              "before": "straight",
+              "after": "straight",
+              "shared_nets": []
+            },
+            "pcb_segments": {
+              "before": "straight",
+              "after": "crossed",
+              "shared_nets": []
+            },
+            "endpoints": [
+              {
+                "role": "tx_p",
+                "ref": "U1",
+                "pin": "07",
+                "schematic": "TX_P",
+                "pad_count": 1,
+                "pad_nets": [
+                  "TX_P"
+                ]
+              },
+              {
+                "role": "tx_n",
+                "ref": "U1",
+                "pin": "08",
+                "schematic": "TX_N",
+                "pad_count": 1,
+                "pad_nets": [
+                  "TX_N"
+                ]
+              },
+              {
+                "role": "p_in",
+                "ref": "C7",
+                "pin": "1",
+                "schematic": "TX_P",
+                "pad_count": 1,
+                "pad_nets": [
+                  "TX_P"
+                ]
+              },
+              {
+                "role": "n_in",
+                "ref": "C8",
+                "pin": "2",
+                "schematic": "TX_N",
+                "pad_count": 1,
+                "pad_nets": [
+                  "TX_N"
+                ]
+              },
+              {
+                "role": "p_out",
+                "ref": "C7",
+                "pin": "2",
+                "schematic": "RX_P",
+                "pad_count": 1,
+                "pad_nets": [
+                  "RX_P"
+                ]
+              },
+              {
+                "role": "n_out",
+                "ref": "C8",
+                "pin": "1",
+                "schematic": "RX_N",
+                "pad_count": 1,
+                "pad_nets": [
+                  "RX_N"
+                ]
+              },
+              {
+                "role": "rx_p",
+                "ref": "U2",
+                "pin": "12",
+                "schematic": "RX_P",
+                "pad_count": 1,
+                "pad_nets": [
+                  "RX_N"
+                ]
+              },
+              {
+                "role": "rx_n",
+                "ref": "U2",
+                "pin": "11",
+                "schematic": "RX_N",
+                "pad_count": 1,
+                "pad_nets": [
+                  "RX_P"
+                ]
+              }
+            ]
+          }
+        ],
+        "match": false,
+        "mode": "polarity"
+      }
+    },
+    {
+      "case": "A51.double",
+      "command": [
+        "python",
+        "-B",
+        "jlceda-design/scripts/check.py",
+        "polarity",
+        "jlceda-design/assets/selftest/pair.csv",
+        "jlceda-design/assets/selftest/series-sch.json",
+        "jlceda-design/assets/selftest/series-double.json",
+        "--series",
+        "jlceda-design/assets/selftest/series.csv"
+      ],
+      "expected_exit": 1,
+      "actual_exit": 1,
+      "passed": true,
+      "result": {
+        "series_pairs": 1,
+        "pairing": "matched",
+        "project": "series-demo",
+        "pcb_document": "series-board",
+        "pairs": 1,
+        "matching_pairs": 0,
+        "differences_count": 1,
+        "differences_sample": [
+          {
+            "pair": "D0",
+            "schematic": "straight",
+            "pcb": "double_crossed",
+            "issues": [
+              "pcb_double_crossed",
+              "snapshot_difference"
+            ],
+            "schematic_extra": {},
+            "pcb_extra": {},
+            "series_source": "Demo coupling Rev A",
+            "schematic_segments": {
+              "before": "straight",
+              "after": "straight",
+              "shared_nets": []
+            },
+            "pcb_segments": {
+              "before": "crossed",
+              "after": "crossed",
+              "shared_nets": []
+            },
+            "endpoints": [
+              {
+                "role": "tx_p",
+                "ref": "U1",
+                "pin": "07",
+                "schematic": "TX_P",
+                "pad_count": 1,
+                "pad_nets": [
+                  "TX_P"
+                ]
+              },
+              {
+                "role": "tx_n",
+                "ref": "U1",
+                "pin": "08",
+                "schematic": "TX_N",
+                "pad_count": 1,
+                "pad_nets": [
+                  "TX_N"
+                ]
+              },
+              {
+                "role": "p_in",
+                "ref": "C7",
+                "pin": "1",
+                "schematic": "TX_P",
+                "pad_count": 1,
+                "pad_nets": [
+                  "TX_N"
+                ]
+              },
+              {
+                "role": "n_in",
+                "ref": "C8",
+                "pin": "2",
+                "schematic": "TX_N",
+                "pad_count": 1,
+                "pad_nets": [
+                  "TX_P"
+                ]
+              },
+              {
+                "role": "p_out",
+                "ref": "C7",
+                "pin": "2",
+                "schematic": "RX_P",
+                "pad_count": 1,
+                "pad_nets": [
+                  "RX_P"
+                ]
+              },
+              {
+                "role": "n_out",
+                "ref": "C8",
+                "pin": "1",
+                "schematic": "RX_N",
+                "pad_count": 1,
+                "pad_nets": [
+                  "RX_N"
+                ]
+              },
+              {
+                "role": "rx_p",
+                "ref": "U2",
+                "pin": "12",
+                "schematic": "RX_P",
+                "pad_count": 1,
+                "pad_nets": [
+                  "RX_N"
+                ]
+              },
+              {
+                "role": "rx_n",
+                "ref": "U2",
+                "pin": "11",
+                "schematic": "RX_N",
+                "pad_count": 1,
+                "pad_nets": [
+                  "RX_P"
+                ]
+              }
+            ]
+          }
+        ],
+        "match": false,
+        "mode": "polarity"
+      }
+    },
+    {
+      "case": "A51.bypass",
+      "command": [
+        "python",
+        "-B",
+        "jlceda-design/scripts/check.py",
+        "polarity",
+        "jlceda-design/assets/selftest/pair.csv",
+        "jlceda-design/assets/selftest/series-sch.json",
+        "jlceda-design/assets/selftest/series-bypass.json",
+        "--series",
+        "jlceda-design/assets/selftest/series.csv"
+      ],
+      "expected_exit": 1,
+      "actual_exit": 1,
+      "passed": true,
+      "result": {
+        "series_pairs": 1,
+        "pairing": "matched",
+        "project": "series-demo",
+        "pcb_document": "series-board",
+        "pairs": 1,
+        "matching_pairs": 0,
+        "differences_count": 1,
+        "differences_sample": [
+          {
+            "pair": "D0",
+            "schematic": "straight",
+            "pcb": "shared_net",
+            "issues": [
+              "pcb_shared_net",
+              "snapshot_difference"
+            ],
+            "schematic_extra": {},
+            "pcb_extra": {},
+            "series_source": "Demo coupling Rev A",
+            "schematic_segments": {
+              "before": "straight",
+              "after": "straight",
+              "shared_nets": []
+            },
+            "pcb_segments": {
+              "before": "straight",
+              "after": "straight",
+              "shared_nets": [
+                "TX_P"
+              ]
+            },
+            "endpoints": [
+              {
+                "role": "tx_p",
+                "ref": "U1",
+                "pin": "07",
+                "schematic": "TX_P",
+                "pad_count": 1,
+                "pad_nets": [
+                  "TX_P"
+                ]
+              },
+              {
+                "role": "tx_n",
+                "ref": "U1",
+                "pin": "08",
+                "schematic": "TX_N",
+                "pad_count": 1,
+                "pad_nets": [
+                  "TX_N"
+                ]
+              },
+              {
+                "role": "p_in",
+                "ref": "C7",
+                "pin": "1",
+                "schematic": "TX_P",
+                "pad_count": 1,
+                "pad_nets": [
+                  "TX_P"
+                ]
+              },
+              {
+                "role": "n_in",
+                "ref": "C8",
+                "pin": "2",
+                "schematic": "TX_N",
+                "pad_count": 1,
+                "pad_nets": [
+                  "TX_N"
+                ]
+              },
+              {
+                "role": "p_out",
+                "ref": "C7",
+                "pin": "2",
+                "schematic": "RX_P",
+                "pad_count": 1,
+                "pad_nets": [
+                  "TX_P"
+                ]
+              },
+              {
+                "role": "n_out",
+                "ref": "C8",
+                "pin": "1",
+                "schematic": "RX_N",
+                "pad_count": 1,
+                "pad_nets": [
+                  "RX_N"
+                ]
+              },
+              {
+                "role": "rx_p",
+                "ref": "U2",
+                "pin": "12",
+                "schematic": "RX_P",
+                "pad_count": 1,
+                "pad_nets": [
+                  "TX_P"
+                ]
+              },
+              {
+                "role": "rx_n",
+                "ref": "U2",
+                "pin": "11",
+                "schematic": "RX_N",
+                "pad_count": 1,
+                "pad_nets": [
+                  "RX_N"
+                ]
+              }
+            ]
+          }
+        ],
+        "match": false,
+        "mode": "polarity"
+      }
+    },
+    {
+      "case": "A51.ok",
+      "command": [
+        "python",
+        "-B",
+        "jlceda-design/scripts/check.py",
+        "polarity",
+        "jlceda-design/assets/selftest/pair.csv",
+        "jlceda-design/assets/selftest/series-sch.json",
+        "jlceda-design/assets/selftest/series-ok.json",
+        "--series",
+        "jlceda-design/assets/selftest/series.csv"
+      ],
+      "expected_exit": 0,
+      "actual_exit": 0,
+      "passed": true,
+      "result": {
+        "series_pairs": 1,
+        "pairing": "matched",
+        "project": "series-demo",
+        "pcb_document": "series-board",
         "pairs": 1,
         "matching_pairs": 1,
         "differences_count": 0,

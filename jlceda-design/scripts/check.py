@@ -404,6 +404,8 @@ def run(args):
             paths = [args.plan, args.continuity, args.sch_a, args.pads_a, args.sch_b, args.pads_b]
         elif args.mode in ("handoff", "pin-map", "polarity"):
             paths = [args.expected, args.schematic, args.pcb]
+            if args.mode == "polarity" and getattr(args, "series", None):
+                paths.append(args.series)
             nc_list = getattr(args, "nc_list", None)
             if nc_list:
                 paths.append(nc_list)
@@ -474,7 +476,8 @@ def main():
     wire.add_argument("plan", type=Path)
     boxes = sub.add_parser("bounds", parents=[options], help="原理图或 PCB 外框、越界与禁布预检")
     boxes.add_argument("plan", type=Path)
-    pair = sub.add_parser("polarity", parents=[options], help="按独立脚序核对直连差分对的图板极性")
+    pair = sub.add_parser("polarity", parents=[options], help="按独立脚序核对直连或串联差分对的图板极性")
+    pair.add_argument("--series", type=Path, help="每条腿各一个两脚串联器件的独立脚号表 CSV/TSV")
     pair.add_argument("expected", type=Path, help="差分收发脚号与来源 CSV/TSV")
     pair.add_argument("schematic", type=Path, help="带图板关联的 enet 快照")
     pair.add_argument("pcb", type=Path, help="同版 PCB 焊盘快照")

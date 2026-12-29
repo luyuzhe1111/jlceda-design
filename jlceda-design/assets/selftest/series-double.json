@@ -1,0 +1,73 @@
+{
+  "version": 1,
+  "kind": "pads",
+  "project": "series-demo",
+  "document": "series-board",
+  "padCount": 8,
+  "components": [
+    {
+      "id": "part-U1",
+      "ref": "U1",
+      "pads": [
+        {
+          "id": "U1-07",
+          "pin": "07",
+          "net": "TX_P"
+        },
+        {
+          "id": "U1-08",
+          "pin": "08",
+          "net": "TX_N"
+        }
+      ]
+    },
+    {
+      "id": "part-C7",
+      "ref": "C7",
+      "pads": [
+        {
+          "id": "C7-1",
+          "pin": "1",
+          "net": "TX_N"
+        },
+        {
+          "id": "C7-2",
+          "pin": "2",
+          "net": "RX_P"
+        }
+      ]
+    },
+    {
+      "id": "part-C8",
+      "ref": "C8",
+      "pads": [
+        {
+          "id": "C8-2",
+          "pin": "2",
+          "net": "TX_P"
+        },
+        {
+          "id": "C8-1",
+          "pin": "1",
+          "net": "RX_N"
+        }
+      ]
+    },
+    {
+      "id": "part-U2",
+      "ref": "U2",
+      "pads": [
+        {
+          "id": "U2-12",
+          "pin": "12",
+          "net": "RX_N"
+        },
+        {
+          "id": "U2-11",
+          "pin": "11",
+          "net": "RX_P"
+        }
+      ]
+    }
+  ]
+}

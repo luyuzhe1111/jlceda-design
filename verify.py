@@ -134,7 +134,7 @@ def verify(cli, log, extended=False):
              and all(r["differences_sample"][0][k] is None for k in ("expected", "schematic", "pcb")))
         case("A24.install", [S+"selftest.py", "--json"], 0,
              lambda r: r["status"] == "passed" and r["scope"] == "offline_samples_only"
-             and r["package"]["files"] >= 115
+             and r["package"]["files"] >= 121
              and r["schematic"] == dict(length=36, bends=4, crossings=0)
              and r["handoff"] == dict(ref="D1", pin="2", type="shared_deviation",
                                        expected="LED_A", schematic="GND", pcb="GND")
@@ -526,6 +526,31 @@ def verify(cli, log, extended=False):
                         and row["endpoints"][2]["pad_nets"] == ["D0_N"])
 
             case("A50."+label, [S+"check.py", "polarity", *inputs], int(bool(expected)), polarity)
+        for label, state, before, after in [
+                ("cross", "crossed", "straight", "crossed"),
+                ("double", "double_crossed", "crossed", "crossed"),
+                ("bypass", "shared_net", "straight", "straight"),
+                ("ok", "straight", "straight", "straight")]:
+            inputs = [data + name for name in ("pair.csv", "series-sch.json", "series-"+label+".json", "series.csv")]
+            saved = [(ROOT / f).read_bytes() for f in inputs]
+
+            def coupled(r):
+                if not (r["pairing"] == "matched" and r["series_pairs"] == r["pairs"] == 1
+                        and r["match"] == (label == "ok") and r["matching_pairs"] == int(label == "ok")
+                        and r["differences_count"] == int(label != "ok")
+                        and saved == [(ROOT / f).read_bytes() for f in inputs]):
+                    return False
+                if label == "ok":
+                    return True
+                row = r["differences_sample"][0]
+                return (row["schematic"] == "straight" and row["pcb"] == state
+                        and row["issues"] == ["pcb_"+state, "snapshot_difference"]
+                        and row["pcb_segments"] == dict(before=before, after=after,
+                                                       shared_nets=["TX_P"] if label == "bypass" else [])
+                        and [e["pin"] for e in row["endpoints"]] == ["07", "08", "1", "2", "2", "1", "12", "11"])
+
+            case("A51."+label, [S+"check.py", "polarity", *inputs[:3], "--series", inputs[3]],
+                 int(label != "ok"), coupled)
     if not cli:
         print("SKIP native CLI cases (add --cli or --extended to run JLCEDA Pro)")
         return

@@ -15,7 +15,7 @@
 | A6 装配核对 | `python jlceda-design/scripts/check.py assembly examples/led/bom.csv examples/led/cpl.csv --fitted examples/led/fitted.csv` | 退出 0，3 个应装位号，无差异 |
 | A7 单段铜压降 | `python jlceda-design/scripts/calc.py copper --amps 1 --temp-c 60 --section 10.16,0.4064,35` | 退出 0，约 14.25 mV，改前约 22.80 mV |
 
-## 扩展验收 A8–A50
+## 扩展验收 A8–A51
 
 **A8 导线组内断点**　下方第一条命令中，官方校验报告 0 错误，组内检查仍应退出 1。第 5、6 行的端点相差 0.01 英寸。第二条命令复验基准图页，应退出 0。[看坐标与判读方法](../examples/native/README.md)。
 
@@ -340,6 +340,15 @@ python -B jlceda-design/scripts/check.py handoff jlceda-design/assets/selftest/c
 python -B jlceda-design/scripts/check.py polarity jlceda-design/assets/selftest/pair.csv jlceda-design/assets/selftest/pair-cross-sch.json jlceda-design/assets/selftest/pair-cross-pads.json
 python -B jlceda-design/scripts/check.py polarity jlceda-design/assets/selftest/pair.csv jlceda-design/assets/selftest/pair-sch.json jlceda-design/assets/selftest/pair-cross-pads.json
 python -B jlceda-design/scripts/check.py polarity jlceda-design/assets/selftest/pair.csv jlceda-design/assets/selftest/pair-sch.json jlceda-design/assets/selftest/pair-pads.json
+```
+
+**A51 差分对经过串联器件**　使用同一份原理图和两张独立脚号表，只更换 PCB 焊盘快照。依次复现后段反接、两段反接、跨段同网和正常接线，预期退出码 1、1、1、0。见[分段图解](images/series.svg)和[结果说明](../jlceda-design/references/checks.md#差分对经过串联器件)。
+
+```powershell
+python -B jlceda-design/scripts/check.py polarity jlceda-design/assets/selftest/pair.csv jlceda-design/assets/selftest/series-sch.json jlceda-design/assets/selftest/series-cross.json --series jlceda-design/assets/selftest/series.csv
+python -B jlceda-design/scripts/check.py polarity jlceda-design/assets/selftest/pair.csv jlceda-design/assets/selftest/series-sch.json jlceda-design/assets/selftest/series-double.json --series jlceda-design/assets/selftest/series.csv
+python -B jlceda-design/scripts/check.py polarity jlceda-design/assets/selftest/pair.csv jlceda-design/assets/selftest/series-sch.json jlceda-design/assets/selftest/series-bypass.json --series jlceda-design/assets/selftest/series.csv
+python -B jlceda-design/scripts/check.py polarity jlceda-design/assets/selftest/pair.csv jlceda-design/assets/selftest/series-sch.json jlceda-design/assets/selftest/series-ok.json --series jlceda-design/assets/selftest/series.csv
 ```
 
 A1–A3 使用独立构造的 .esch2 和 .epcb2 源文件。脚本仅在新文件里生成候选，不回写已打开的工程。电气连通、净距、温升和制造状态需进一步验证。

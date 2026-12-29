@@ -1,0 +1,5 @@
+ref,pin,pad,net,count,source
+J1,D+,A6,USB_DP,1,教学连接器触点表 Rev A
+J1,D+,B6,USB_DP,1,教学连接器触点表 Rev A
+J1,D-,A7,USB_DM,1,教学连接器触点表 Rev A
+J1,D-,B7,USB_DM,1,教学连接器触点表 Rev A

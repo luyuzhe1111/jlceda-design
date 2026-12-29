@@ -255,9 +255,38 @@ python -B scripts/check.py handoff assets/selftest/spi-expected.csv assets/selft
 python scripts/check.py handoff expected-pads.csv schematic.enet local-pads.json --physical --report compare.json
 ```
 
-1. 用独立的封装图和接线要求建立 `ref,pin,net` 的 CSV 或 TSV，每个实体焊盘一行。同号同网重复保留，不能把一个插件孔正反面算作两个盘。第二份为每个逻辑脚一行的原理图表或 .enet。第三份为 [eda.py pads 快照](cli.md#导出器件焊盘快照)。先核实项目、PCB、版本和板卡范围。仅适用于两侧位号及脚号直接对应的情况，异号映射、非 PCB 件及机械脚先另核。
+1. 用独立的封装图和接线要求建立 `ref,pin,net` 的 CSV 或 TSV，每个实体焊盘一行。同号同网重复保留，不能把一个插件孔正反面算作两个盘。第二份为每个逻辑脚一行的原理图表或 .enet。第三份为 [eda.py pads 快照](cli.md#导出器件焊盘快照)。先核实项目、PCB、版本和板卡范围。仅适用于两侧位号及脚号直接对应的情况。异号焊盘可用[独立映射表](#逻辑脚与异号焊盘映射)复核，非 PCB 件及机械脚另核。
 2. `matching_logical_pins` 只看网名，`matching_pins` 同时要求每脚盘数符合预期。`pad_count_mismatches` 按脚统计数量差异。单纯数量不符报 `pad_count`，同号盘网名不一报 `pad_net_conflicts`，两种问题可同时计数。其他网名差异沿用上节分类。每脚最多展示 3 个盘 ID 与网名，全部盘查原快照。
 3. `blank_pads` 提示空网焊盘，三方都留空时仍需核实 NC 依据。未启用清单时，退出 0 仅表示所列脚的网名和数量吻合，1 表示差异，2 表示输入异常。核实库版本、焊盘摘要是否完整、目标脚独立电气连接和整板 DRC。结果无法证明焊盘位置、形状、净距、铜连通或实际焊接。
+
+## 逻辑脚与异号焊盘映射
+
+当原理图脚号和封装盘号不同，或同一个逻辑脚对应多种盘号时，先用 `pin-map`。按封装图、插合面和产品接线要求建立独立映射。保留原始网表和焊盘快照，不在导出文件里改脚号消除差异。
+
+**教学例**　这里的简化符号只展示 J1 的 USB 2.0 数据脚。D+ 和 D- 是本例的逻辑脚号。实际文件取 `pinInfoMap` 中的脚号，不能用显示名称代替。示例只演示数据触点，真实插座还要核对电源、地、CC 和固定脚等。
+
+```csv
+ref,pin,pad,net,count,source
+J1,D+,A6,USB_DP,1,教学连接器触点表 Rev A
+J1,D+,B6,USB_DP,1,教学连接器触点表 Rev A
+J1,D-,A7,USB_DM,1,教学连接器触点表 Rev A
+J1,D-,B7,USB_DM,1,教学连接器触点表 Rev A
+```
+
+1. CSV 或 TSV 使用上面的六列表头。位号与盘号组合唯一。一个脚对应多个盘号时分行写，预期网名必须一致。同号多个实体盘用 `count` 标正整数，最多 999999。每行 `source` 写明资料版本及位置。保留脚号大小写与前导零。表格首尾空白会去掉。
+2. 映射表选中的每个位号都要完整列出。所选器件多出来的脚或盘会报错。范围外按 `outside_pins` 和 `outside_pads` 计数。无逻辑脚的机械盘应保留为待复核差异，勿虚构映射。不同逻辑脚共用同一盘号时不能用这张表自动判定。
+3. 第二、三份输入为[关联原理图与焊盘快照](cli.md#按关联板采集原理图网表)。强制核对工程和关联 PCB 标识。标识不包含修订时间，仍需人工确认装配版本和采集范围。在技能目录离线试跑以下命令。
+
+```powershell
+python -B scripts/check.py pin-map assets/selftest/usb-map.csv assets/selftest/usb-map-sch.json assets/selftest/usb-map-swap.json
+python -B scripts/check.py pin-map assets/selftest/usb-map.csv assets/selftest/usb-map-sch.json assets/selftest/usb-fixed-pads.json
+```
+
+第一条退出 1。原理图两个逻辑脚均符合预期，四个实体盘总数也一致。按盘号核对发现 B6 为 USB_DM、B7 为 USB_DP。第二条用独立对照快照，退出 0。两条都只核 J1，另有四个原理图脚和四个实体盘在范围外。
+
+- `pin_errors` 按原理图逻辑脚计数，`pad_number_errors` 按 PCB 盘号计数。两侧各自和独立预期对照。一个盘号有多种问题时查看 `pad_issues` 全部标签，例如数量不足和同号异网。
+- 加 `--report local-pin-map.json` 输出到新文件。终端按 `--limit` 取差异样本，每个盘号最多列三个实体盘。完整 JSON 的 `mapped_pads` 保留每个盘号对应的逻辑脚、预期、来源和所有实体盘。对外分享前清理路径和器件信息。
+- 只在三方按表一致时退出 0，存在差异退出 1，表格冲突、重复输入、快照无关联或格式异常退出 2。缺行和空网分开处理。空网匹配仍需独立核实悬空依据。网名相同不能证明物理位置、铜连接或内部库映射正确，尤其是同网触点。对照封装方向逐层高亮实铜、核对飞线并运行 DRC。
 
 ## 按清单核实悬空脚
 

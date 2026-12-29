@@ -134,7 +134,7 @@ def verify(cli, log, extended=False):
              and all(r["differences_sample"][0][k] is None for k in ("expected", "schematic", "pcb")))
         case("A24.install", [S+"selftest.py", "--json"], 0,
              lambda r: r["status"] == "passed" and r["scope"] == "offline_samples_only"
-             and r["package"]["files"] >= 87
+             and r["package"]["files"] >= 91
              and r["schematic"] == dict(length=36, bends=4, crossings=0)
              and r["handoff"] == dict(ref="D1", pin="2", type="shared_deviation",
                                        expected="LED_A", schematic="GND", pcb="GND")
@@ -399,6 +399,22 @@ def verify(cli, log, extended=False):
                  and r["selected"]["cycles"] == float(cycles)
                  and r["selected"]["meets_budget"] == (code == 0)
                  and abs(r["selected"]["residual_lsb"]-residual) < 1e-6)
+        mapping = [data+"usb-map.csv", data+"usb-map-sch.json"]
+        for label, source, code in [("swap", data+"usb-map-swap.json", 1), ("ok", usb[4], 0)]:
+            inputs = mapping+[source]
+            saved = [(ROOT / f).read_bytes() for f in inputs]
+
+            def mapped(r):
+                return (r["pairing"] == "matched" and r["match"] == (not code)
+                        and r["expected_pins"] == r["actual_pins"] == 2 and not r["pin_errors"]
+                        and r["expected_pads"] == r["actual_pads"] == 4
+                        and r["outside_pins"] == r["outside_pads"] == 4
+                        and r["pad_number_errors"] == r["differences_count"] == 2*code
+                        and [(x["pin"], x["pad"], x["type"]) for x in r.get("differences_sample", [])]
+                        == ([("D+", "B6", "pad_net"), ("D-", "B7", "pad_net")] if code else [])
+                        and saved == [(ROOT / f).read_bytes() for f in inputs])
+
+            case("A45."+label, [S+"check.py", "pin-map", *inputs], code, mapped)
     if not cli:
         print("SKIP native CLI cases (add --cli or --extended to run JLCEDA Pro)")
         return

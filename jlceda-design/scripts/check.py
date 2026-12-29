@@ -370,7 +370,7 @@ def run(args):
         report = bounds.analyze(plan) if args.mode == "bounds" else wires.analyze(plan)
         failed = not report["geometry_ok"]
     else:
-        if args.mode == "handoff":
+        if args.mode in ("handoff", "pin-map"):
             paths = [args.expected, args.schematic, args.pcb]
             nc_list = getattr(args, "nc_list", None)
             if nc_list:
@@ -384,6 +384,9 @@ def run(args):
                 exports.require(not f.samefile(other), "需要独立输入，不能重复使用同一文件")
         if args.mode == "nets":
             report = exports.check_nets(args)
+        elif args.mode == "pin-map":
+            import pin_map
+            report = pin_map.compare(*paths)
         elif args.mode == "links":
             report = check_links(args.expected, args.actual, args.physical)
         elif args.mode == "topology":
@@ -404,7 +407,7 @@ def run(args):
 def brief(report, limit):
     result = {}
     for key, value in report.items():
-        if key in ("inputs", "link_members"):
+        if key in ("inputs", "link_members", "mapped_pads"):
             continue
         if isinstance(value, (list, dict)):
             result[key + "_count"] = len(value)
@@ -449,6 +452,10 @@ def main():
     topology = sub.add_parser("topology", parents=[options], help="按逻辑脚区分整网改名、拆网和并网")
     topology.add_argument("expected", type=Path, help="独立连接预期或已核准的旧版网表")
     topology.add_argument("actual", type=Path, help="同范围的原理图或 PCB 逻辑针网表")
+    mapping = sub.add_parser("pin-map", parents=[options], help="按独立映射逐项核对逻辑脚和异号焊盘")
+    mapping.add_argument("expected", type=Path, help="所选位号的完整 ref,pin,pad,net,count,source 映射表")
+    mapping.add_argument("schematic", type=Path, help="带图板关联标记的原理图快照")
+    mapping.add_argument("pcb", type=Path, help="同工程关联 PCB 的实体焊盘快照")
     handoff = sub.add_parser("handoff", parents=[options], help="转板时逐脚核对预期、原理图和 PCB")
     handoff.add_argument("expected", type=Path, help="独立预期表")
     handoff.add_argument("--nc-list", type=Path, help="按独立 JSON 清单核对三方空网及已声明的悬空脚")

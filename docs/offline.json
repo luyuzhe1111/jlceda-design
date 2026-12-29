@@ -1,5 +1,5 @@
 {
-  "started": "2026-12-29T16:07:56.363255+00:00",
+  "started": "2026-12-29T17:07:34.328797+00:00",
   "python": "3.13.9",
   "platform": "Windows",
   "cli": null,
@@ -881,7 +881,7 @@
         "status": "passed",
         "scope": "offline_samples_only",
         "package": {
-          "files": 87
+          "files": 91
         },
         "schematic": {
           "length": 36,
@@ -2971,6 +2971,116 @@
         "shortest_passing_cycles": 47.5,
         "status": "within_budget",
         "scope": "single sampling capacitor, resistive drive, acquisition error only"
+      }
+    },
+    {
+      "case": "A45.swap",
+      "command": [
+        "python",
+        "-B",
+        "jlceda-design/scripts/check.py",
+        "pin-map",
+        "jlceda-design/assets/selftest/usb-map.csv",
+        "jlceda-design/assets/selftest/usb-map-sch.json",
+        "jlceda-design/assets/selftest/usb-map-swap.json"
+      ],
+      "expected_exit": 1,
+      "actual_exit": 1,
+      "passed": true,
+      "result": {
+        "pairing": "matched",
+        "selected_refs": 1,
+        "expected_pins": 2,
+        "actual_pins": 2,
+        "expected_pad_numbers": 4,
+        "actual_pad_numbers": 4,
+        "expected_pads": 4,
+        "actual_pads": 4,
+        "outside_pins": 4,
+        "outside_pads": 4,
+        "expected_blank_pins": 0,
+        "pin_errors": 0,
+        "pad_number_errors": 2,
+        "differences_count": 2,
+        "differences_sample": [
+          {
+            "ref": "J1",
+            "pin": "D+",
+            "pad": "B6",
+            "source": "教学连接器触点表 Rev A",
+            "expected": "USB_DP",
+            "schematic": "USB_DP",
+            "expected_count": 1,
+            "actual_count": 1,
+            "pad_issues": [
+              "pad_net"
+            ],
+            "type": "pad_net",
+            "pad_sample": [
+              {
+                "id": "J1-B6",
+                "pin": "B6",
+                "net": "USB_DM"
+              }
+            ]
+          },
+          {
+            "ref": "J1",
+            "pin": "D-",
+            "pad": "B7",
+            "source": "教学连接器触点表 Rev A",
+            "expected": "USB_DM",
+            "schematic": "USB_DM",
+            "expected_count": 1,
+            "actual_count": 1,
+            "pad_issues": [
+              "pad_net"
+            ],
+            "type": "pad_net",
+            "pad_sample": [
+              {
+                "id": "J1-B7",
+                "pin": "B7",
+                "net": "USB_DP"
+              }
+            ]
+          }
+        ],
+        "match": false,
+        "mode": "pin-map"
+      }
+    },
+    {
+      "case": "A45.ok",
+      "command": [
+        "python",
+        "-B",
+        "jlceda-design/scripts/check.py",
+        "pin-map",
+        "jlceda-design/assets/selftest/usb-map.csv",
+        "jlceda-design/assets/selftest/usb-map-sch.json",
+        "jlceda-design/assets/selftest/usb-fixed-pads.json"
+      ],
+      "expected_exit": 0,
+      "actual_exit": 0,
+      "passed": true,
+      "result": {
+        "pairing": "matched",
+        "selected_refs": 1,
+        "expected_pins": 2,
+        "actual_pins": 2,
+        "expected_pad_numbers": 4,
+        "actual_pad_numbers": 4,
+        "expected_pads": 4,
+        "actual_pads": 4,
+        "outside_pins": 4,
+        "outside_pads": 4,
+        "expected_blank_pins": 0,
+        "pin_errors": 0,
+        "pad_number_errors": 0,
+        "differences_count": 0,
+        "match": true,
+        "mode": "pin-map"
       }
     }
   ]

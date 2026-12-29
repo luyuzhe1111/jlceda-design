@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="550" viewBox="0 0 1120 550" role="img" aria-labelledby="title desc">
+<title id="title">四个焊盘都在，为什么反插时数据线会接反？</title>
+<desc id="desc">教学符号 J1 的两个逻辑脚各对应两个焊盘。B6 和 B7 在故障快照中网络互换，另外两盘正确。</desc>
+<style>text{font-family:"Microsoft YaHei","Noto Sans CJK SC",sans-serif;fill:#163248;font-size:17px}.title{font-weight:bold;font-size:30px}.hint{fill:#466278}.net{font:700 20px Consolas,monospace}.heading{font-size:18px;font-weight:bold}</style>
+<rect width="1120" height="550" rx="18" fill="#eef4f8"/>
+<text x="36" y="50" class="title">四个焊盘都在，为什么反插时数据线会接反？</text>
+<text x="37" y="88" class="hint">USB-C 数据触点示例　 /　 J1 两个逻辑脚　 /　 四个独立盘号　 /　 故障快照与对照快照</text>
+<rect x="32" y="114" width="1056" height="352" rx="14" fill="white"/>
+<g class="heading"><text x="62" y="155">原理图逻辑脚</text><text x="312" y="155">封装盘号</text><text x="470" y="155">独立预期</text><text x="659" y="155">故障快照</text><text x="907" y="155">对照快照</text></g>
+<path d="M55 173H1064 M55 311H1064" stroke="#dce5ed"/>
+<path d="M622 137V440 M864 137V440" stroke="#dce5ed" stroke-dasharray="3 5"/>
+<rect x="61" y="217" width="124" height="52" rx="9" fill="#2356b3"/>
+<text x="123" y="250" class="net" text-anchor="middle" style="fill:#fff">J1.D+</text>
+<path d="M185 243h61m0 0v-34h64m-64 34v34h64" stroke="#2356b3" stroke-width="3" fill="none"/>
+<circle cx="246" cy="243" r="4.5" fill="#2356b3"/>
+<rect x="310" y="189" width="80" height="40" rx="6" fill="#f4f8fb" stroke="#2356b3"/>
+<text x="350" y="216" class="net" text-anchor="middle" style="fill:#2356b3">A6</text>
+<text x="470" y="216" class="net">USB_DP</text>
+<rect x="643" y="187" width="197" height="44" rx="7" fill="#e8f5f0"/>
+<text x="659" y="216" class="net" style="fill:#007567">USB_DP</text>
+<text x="782" y="215" style="fill:#007567">一致</text>
+<text x="907" y="216" class="net" style="fill:#007567">USB_DP</text>
+<rect x="310" y="257" width="80" height="40" rx="6" fill="#f4f8fb" stroke="#2356b3"/>
+<text x="350" y="284" class="net" text-anchor="middle" style="fill:#2356b3">B6</text>
+<text x="470" y="284" class="net">USB_DP</text>
+<rect x="643" y="255" width="197" height="44" rx="7" fill="#ffede6"/>
+<text x="659" y="284" class="net" style="fill:#ad3322">USB_DM</text>
+<text x="782" y="283" style="fill:#ad3322">错网</text>
+<text x="907" y="284" class="net" style="fill:#007567">USB_DP</text>
+<rect x="61" y="353" width="124" height="52" rx="9" fill="#007767"/>
+<text x="123" y="386" class="net" text-anchor="middle" style="fill:#fff">J1.D-</text>
+<path d="M185 379h61m0 0v-34h64m-64 34v34h64" stroke="#007767" stroke-width="3" fill="none"/>
+<circle cx="246" cy="379" r="4.5" fill="#007767"/>
+<rect x="310" y="325" width="80" height="40" rx="6" fill="#f4f8fb" stroke="#007767"/>
+<text x="350" y="352" class="net" text-anchor="middle" style="fill:#007767">A7</text>
+<text x="470" y="352" class="net">USB_DM</text>
+<rect x="643" y="323" width="197" height="44" rx="7" fill="#e8f5f0"/>
+<text x="659" y="352" class="net" style="fill:#007567">USB_DM</text>
+<text x="782" y="351" style="fill:#007567">一致</text>
+<text x="907" y="352" class="net" style="fill:#007567">USB_DM</text>
+<rect x="310" y="393" width="80" height="40" rx="6" fill="#f4f8fb" stroke="#007767"/>
+<text x="350" y="420" class="net" text-anchor="middle" style="fill:#007767">B7</text>
+<text x="470" y="420" class="net">USB_DM</text>
+<rect x="643" y="391" width="197" height="44" rx="7" fill="#ffede6"/>
+<text x="659" y="420" class="net" style="fill:#ad3322">USB_DP</text>
+<text x="782" y="419" style="fill:#ad3322">错网</text>
+<text x="907" y="420" class="net" style="fill:#007567">USB_DM</text>
+<text x="36" y="510" class="hint">连线表示脚号映射。图中省略其他触点，实际设计须核对连接器插合面、封装方向和板上铜连接。</text>
+</svg>

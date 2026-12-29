@@ -1,0 +1,65 @@
+{
+  "jlcedaDesign": {
+    "version": 1,
+    "project": "spi-demo",
+    "document": "page-1",
+    "schematic": "spi-sch",
+    "pcb": "spi-board"
+  },
+  "components": {
+    "J3": {
+      "props": {
+        "Designator": "J3"
+      },
+      "pinInfoMap": {
+        "1": {
+          "number": "1",
+          "net": "GND"
+        },
+        "2": {
+          "number": "2",
+          "net": "MOSI"
+        },
+        "3": {
+          "number": "3",
+          "net": "MISO"
+        },
+        "4": {
+          "number": "4",
+          "net": "SCK"
+        },
+        "5": {
+          "number": "5",
+          "net": "CS_N"
+        }
+      }
+    },
+    "U1": {
+      "props": {
+        "Designator": "U1"
+      },
+      "pinInfoMap": {
+        "11": {
+          "number": "11",
+          "net": "GND"
+        },
+        "12": {
+          "number": "12",
+          "net": "SCK"
+        },
+        "13": {
+          "number": "13",
+          "net": "MOSI"
+        },
+        "14": {
+          "number": "14",
+          "net": "MISO"
+        },
+        "15": {
+          "number": "15",
+          "net": "CS_N"
+        }
+      }
+    }
+  }
+}

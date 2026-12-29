@@ -1,0 +1,24 @@
+{
+  "jlcedaDesign": {
+    "version": 1, "project": "uart-demo", "document": "page-1",
+    "schematic": "uart-sch", "pcb": "uart-board"
+  },
+  "components": {
+    "J2": {
+      "props": {"Designator": "J2"},
+      "pinInfoMap": {
+        "1": {"number": "1", "net": "GND"},
+        "2": {"number": "2", "net": "MCU_RX"},
+        "3": {"number": "3", "net": "MCU_TX"}
+      }
+    },
+    "U1": {
+      "props": {"Designator": "U1"},
+      "pinInfoMap": {
+        "4": {"number": "4", "net": "GND"},
+        "5": {"number": "5", "net": "MCU_TX"},
+        "6": {"number": "6", "net": "MCU_RX"}
+      }
+    }
+  }
+}

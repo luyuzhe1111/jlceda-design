@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 546" width="1200" height="546" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" role="img">
+<title>原理图导线端点</title><desc>第 5 行与第 6 行  ·  坐标单位 0.01 英寸  ·  Y 向上</desc>
+<rect width="1200" height="546" rx="20" fill="#071926"/>
+<defs><pattern id="grid" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.1" fill="#244254"/></pattern></defs>
+<text x="38" y="54" fill="#f3f9fb" font-size="31" text-anchor="start" font-weight="700">原理图导线端点</text>
+<text x="38" y="92" fill="#b5cbda" font-size="19" text-anchor="start" font-weight="400">第 5 行与第 6 行  ·  坐标单位 0.01 英寸  ·  Y 向上</text>
+<text x="1160" y="52" fill="#5de3ba" font-size="19" text-anchor="end" font-weight="700">JLCEDA  /  改版预览</text>
+<text x="1160" y="92" fill="#b5cbda" font-size="18" text-anchor="end" font-weight="400">蓝色为待延长线段，黄色为对接线段</text>
+<g transform="translate(36 119)"><rect width="554" height="344" rx="15" fill="#0f2a3b"/><clipPath id="p0"><rect x="18" y="61" width="518" height="214"/></clipPath>
+<text x="24" y="39" fill="#f3f9fb" font-size="20" text-anchor="start" font-weight="700">原图页</text>
+<text x="530" y="39" fill="#ff9184" font-size="22" text-anchor="end" font-weight="700">端点分离</text>
+<text x="24" y="319" fill="#b5cbda" font-size="18" text-anchor="start" font-weight="400">终点坐标  ( 139, 100 )</text>
+<g clip-path="url(#p0)"><rect width="554" height="344" fill="url(#grid)"/>
+<line x1="315.00000" y1="168.00000" x2="315.00000" y2="-4392.00000" stroke="#ffca6b" stroke-width="6.00000" stroke-linecap="round"/>
+<line x1="-2725.00000" y1="168.00000" x2="239.00000" y2="168.00000" stroke="#64c9ff" stroke-width="6.00000" stroke-linecap="round"/>
+<line x1="239.00000" y1="205.00000" x2="315.00000" y2="205.00000" stroke="#ff9184" stroke-width="2.00000" stroke-linecap="butt"/>
+<line x1="239.00000" y1="198.00000" x2="239.00000" y2="212.00000" stroke="#ff9184" stroke-width="2.00000" stroke-linecap="butt"/>
+<line x1="315.00000" y1="198.00000" x2="315.00000" y2="212.00000" stroke="#ff9184" stroke-width="2.00000" stroke-linecap="butt"/>
+<text x="277" y="231" fill="#ff9184" font-size="18" text-anchor="middle" font-weight="400">10 mil</text>
+<circle cx="239.00000" cy="168.00000" r="8.00000" fill="#64c9ff"/>
+<circle cx="239.00000" cy="168.00000" r="4.00000" fill="#0f2a3b"/>
+<circle cx="315.00000" cy="168.00000" r="8.00000" fill="#ffca6b"/>
+<circle cx="315.00000" cy="168.00000" r="4.00000" fill="#0f2a3b"/>
+</g></g>
+<g transform="translate(610 119)"><rect width="554" height="344" rx="15" fill="#0f2a3b"/><clipPath id="p1"><rect x="18" y="61" width="518" height="214"/></clipPath>
+<text x="24" y="39" fill="#f3f9fb" font-size="20" text-anchor="start" font-weight="700">拟修复</text>
+<text x="530" y="39" fill="#5de3ba" font-size="22" text-anchor="end" font-weight="700">共端点</text>
+<text x="24" y="319" fill="#b5cbda" font-size="18" text-anchor="start" font-weight="400">终点坐标  ( 140, 100 )</text>
+<g clip-path="url(#p1)"><rect width="554" height="344" fill="url(#grid)"/>
+<line x1="315.00000" y1="168.00000" x2="315.00000" y2="-4392.00000" stroke="#ffca6b" stroke-width="6.00000" stroke-linecap="round"/>
+<line x1="-2725.00000" y1="168.00000" x2="315.00000" y2="168.00000" stroke="#64c9ff" stroke-width="6.00000" stroke-linecap="round"/>
+<line x1="239.00000" y1="168.00000" x2="315.00000" y2="168.00000" stroke="#5de3ba" stroke-width="7.00000" stroke-linecap="butt"/>
+<circle cx="315.00000" cy="168.00000" r="10.00000" fill="#5de3ba"/>
+</g></g>
+<text x="38" y="512" fill="#b5cbda" font-size="18" text-anchor="start" font-weight="400">端点间隔 10 mil → 0 mil   ·   仅显示两段线的局部几何。请另核引脚、网标和实际网表。</text>
+</svg>

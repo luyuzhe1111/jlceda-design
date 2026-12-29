@@ -1,0 +1,16 @@
+{
+  "kind": "pads", "version": 1, "project": "case-demo", "document": "uart-case",
+  "padCount": 7, "components": [
+    {"id": "header", "ref": "J2", "pads": [
+      {"id": "j-1", "pin": "1", "net": "GND"},
+      {"id": "j-2a", "pin": "2", "net": "MCU_Tx"},
+      {"id": "j-2b", "pin": "2", "net": "MCU_Tx"},
+      {"id": "j-3", "pin": "3", "net": "MCU_RX"}
+    ]},
+    {"id": "controller", "ref": "U1", "pads": [
+      {"id": "u-4", "pin": "4", "net": "GND"},
+      {"id": "u-5", "pin": "5", "net": "MCU_TX"},
+      {"id": "u-6", "pin": "6", "net": "MCU_RX"}
+    ]}
+  ]
+}

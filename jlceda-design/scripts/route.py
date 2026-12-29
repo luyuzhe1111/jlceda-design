@@ -1,0 +1,237 @@
+"""Plan a point-to-point wire or three-pin T on an integer grid. No editor or project writes."""
+import argparse
+from decimal import Decimal
+from functools import lru_cache
+import heapq
+import json
+from pathlib import Path
+import sys
+
+sys.dont_write_bytecode = True
+from vendor import check_wires
+from vendor.check_wires import require
+
+
+def fields(obj, keys):
+    require(isinstance(obj, dict) and set(obj) == set(keys.split()), "字段应为 " + keys)
+
+
+def coordinate(value):
+    # The editor receives JavaScript Numbers. Do not round an endpoint during transfer.
+    return type(value) is int and abs(value) <= 2**53-1
+
+
+def box(values):
+    require(isinstance(values, list) and len(values) == 4 and all(coordinate(n) for n in values),
+            "窗口和障碍必须是四个整数 [xmin,ymin,xmax,ymax]")
+    a, b, c, d = values
+    require(a <= c and b <= d, "矩形坐标顺序错误")
+    return a, b, c, d
+
+
+def parse(job, *, tee=False):
+    fields(job, "bounds grid margin y_axis pins avoid")
+    x0, y0, x1, y1 = box(job["bounds"])
+    step, margin = job["grid"], job["margin"]
+    require(type(step) is int and step > 0 and type(margin) is int and margin >= 0,
+            "grid 须为正整数，margin 须为非负整数")
+    require(job["y_axis"] in ("up", "down"), "需明确坐标 Y 轴方向")
+    count = 3 if tee else 2
+    require(isinstance(job["pins"], list) and len(job["pins"]) == count, f"该模式需要 {count} 个引脚")
+    require(isinstance(job["avoid"], list), "avoid 应为数组")
+    nodes = ((x1-x0)//step+1)*((y1-y0)//step+1)
+    require(nodes <= 50000 and nodes*len(job["avoid"]) <= 4000000, "请缩小局部窗口或拆分任务")
+    up = 1 if job["y_axis"] == "up" else -1
+    sides = {"right": (1, 0), "left": (-1, 0), "top": (0, up), "bottom": (0, -up)}
+    seen = set()
+
+    def identifier(item):
+        name = item["id"]
+        require(isinstance(name, str) and name.strip() and name not in seen, "对象编号为空或重复")
+        seen.add(name)
+        return name
+
+    terminals, directions, blocks = [], [], []
+    for pin in job["pins"]:
+        fields(pin, "id net x y side")
+        x, y, side, net = pin["x"], pin["y"], pin["side"], pin["net"]
+        require(isinstance(side, str) and side in sides, "先核实实际引脚出线边")
+        require(isinstance(net, str) and net and net == net.strip(), "网名不明确")
+        require(coordinate(x) and coordinate(y) and x0 <= x <= x1 and y0 <= y <= y1,
+                "引脚须为窗口内的整数坐标")
+        require((x-x0) % step == (y-y0) % step == 0, "引脚未对齐栅格，不能自动移动端点")
+        terminals.append(dict(id=identifier(pin), net=net, at=[x, y]))
+        directions.append(sides[side])
+    require(len({p["net"] for p in terminals}) == 1, "拒绝连接不同网名的引脚")
+    require(len({tuple(p["at"]) for p in terminals}) == count, "端点重合")
+    for obstacle in job["avoid"]:
+        fields(obstacle, "id box")
+        identifier(obstacle)
+        a, b, c, d = box(obstacle["box"])
+        blocks.append((a-margin, b-margin, c+margin, d+margin))
+    return terminals, directions, blocks
+
+
+def search(bounds, step, blocks, start, goal, outward, finish, *, edge_clear=None, trunk=None):
+    """Use A* for a fixed goal and Dijkstra for first contact with a fixed trunk."""
+    x0, y0, x1, y1 = bounds
+    arrival = (-finish[0], -finish[1]) if trunk is None else None
+
+    @lru_cache(maxsize=200000)
+    def free(low, high):
+        if any(low[0] <= c and high[0] >= a and low[1] <= d and high[1] >= b
+               for a, b, c, d in blocks):
+            return False
+        return edge_clear is None or edge_clear(low, high)
+
+    initial = start, (0, 0)
+    best = {initial: (0, 0)}
+    previous = {}
+    queue = [(0, 0, 0, initial)]
+    while queue:
+        _, bends, length, state = heapq.heappop(queue)
+        if best[state] != (length, bends):
+            continue
+        point, last = state
+        reached = point == goal if trunk is None else point in trunk
+        if reached:
+            path = [point]
+            while state != initial:
+                point, direction = state
+                state = previous[state]
+                if direction != state[1]:
+                    path.append(state[0])
+            path.reverse()
+            return path, length, bends
+        for direction in ((1, 0), (0, 1), (-1, 0), (0, -1)):
+            dx, dy = direction
+            if state == initial and direction != outward:
+                continue
+            nxt = point[0]+dx*step, point[1]+dy*step
+            if not (x0 <= nxt[0] <= x1 and y0 <= nxt[1] <= y1) or nxt == start:
+                continue
+            if trunk is None:
+                if nxt == goal and direction != arrival:
+                    continue
+            elif nxt in trunk:
+                # Stop on first contact. Disallow pins, corners and parallel approaches.
+                target = trunk[nxt]
+                if target is None or direction[target[1]] != 0:
+                    continue
+            # Test the whole closed edge, including sub-grid obstacles and touches.
+            if not free(min(point, nxt), max(point, nxt)):
+                continue
+            key = nxt, direction
+            cost = length+step, bends + int(state != initial and direction != last)
+            if key in best and best[key] <= cost:
+                continue
+            best[key], previous[key] = cost, state
+            h = 0 if trunk is not None else abs(nxt[0]-goal[0]) + abs(nxt[1]-goal[1])
+            heapq.heappush(queue, (cost[0]+h, cost[1], cost[0], key))
+    return None
+
+
+def plan(job, *, edge_clear=None):
+    pins, directions, blocks = parse(job)
+    result = search(job["bounds"], job["grid"], blocks,
+                    tuple(pins[0]["at"]), tuple(pins[1]["at"]), *directions, edge_clear=edge_clear)
+    if result is None:
+        return None
+    points, length, bends = result
+    name = "planned-wire"
+    while name in (pins[0]["id"], pins[1]["id"]):
+        name += "-1"
+    wire = dict(id=name, net=pins[0]["net"], points=[list(p) for p in points])
+    draft = dict(terminals=pins, wires=[wire], source_line=[v for p in points for v in p],
+                 length=length, bends=bends, y_axis=job["y_axis"], grid=job["grid"],
+                 margin=job["margin"], obstacles=len(blocks))
+    return checked(draft)
+
+
+def checked(draft):
+    parsed = json.loads(json.dumps(draft), parse_int=Decimal)
+    check = check_wires.analyze(parsed)
+    require(check["geometry_ok"] and not check["crossings_without_junction"]
+            and not check["separate_groups_by_net"], "候选未通过独立几何预检")
+    return draft
+
+
+def plan_tee(job, *, edge_clear=None):
+    """Route pins 1 and 2 first, then split a straight span for pin 3."""
+    pins, directions, blocks = parse(job, tee=True)
+    a, b, c = (tuple(pin["at"]) for pin in pins)
+    bounds, step = job["bounds"], job["grid"]
+    # Reserve the third pin as a closed point obstacle during trunk selection.
+    main = search(bounds, step, blocks + [(*c, *c)], a, b, *directions[:2], edge_clear=edge_clear)
+    if main is None:
+        return None
+    points, length, bends = main
+    # A grid edge can meet another grid edge only at a grid node. Index all
+    # occupied nodes so the branch cannot run through a bend or across the trunk.
+    trunk = dict.fromkeys(points)
+    for i, (p, q) in enumerate(zip(points, points[1:])):
+        axis = 0 if p[0] != q[0] else 1
+        stride = step if q[axis] > p[axis] else -step
+        for n in range(p[axis]+stride, q[axis], stride):
+            xy = (n, p[1]) if axis == 0 else (p[0], n)
+            trunk[xy] = i, axis
+    if len(trunk) == len(points):
+        return None
+    branch = search(bounds, step, blocks, c, None, directions[2], None, trunk=trunk, edge_clear=edge_clear)
+    if branch is None:
+        return None
+    tail, extra, turns = branch
+    junction = tail[-1]
+    i, _ = trunk[junction]
+    paths = (points[:i+1]+[junction], [junction]+points[i+1:], tail)
+    require(bends+turns+3 <= 512, "T 接线段过多，请缩小规划范围")
+    used = {p["id"] for p in job["pins"] + job["avoid"]}
+    wires = []
+    for name, path in zip(("trunk-1", "trunk-2", "branch"), paths):
+        while name in used:
+            name += "-1"
+        used.add(name)
+        wires.append(dict(id=name, net=pins[0]["net"], points=[list(p) for p in path]))
+    return checked(dict(terminals=pins, wires=wires, junction=list(junction),
+                        source_lines=[[v for point in path for v in point] for path in paths],
+                        length=length+extra, trunk_length=length, branch_length=extra,
+                        bends=bends+turns, y_axis=job["y_axis"], grid=step,
+                        margin=job["margin"], obstacles=len(blocks)))
+
+
+def main():
+    p = argparse.ArgumentParser(description=__doc__)
+    p.add_argument("--tee", action="store_true", help="三脚同网 T 接，前两脚定主线，第三脚接入直段")
+    p.add_argument("job", type=Path, help="同一图页的引脚与避障窗口 JSON")
+    p.add_argument("output", type=Path, help="新的接线方案 JSON")
+    args = p.parse_args()
+    try:
+        require(args.output.suffix.lower() == ".json", "输出须为新的 JSON 文件")
+        data = args.job.read_bytes()
+        job = json.loads(data.decode("utf-8-sig"), object_pairs_hook=check_wires.unique)
+        draft = plan_tee(job) if args.tee else plan(job)
+        require(args.job.read_bytes() == data, "规划期间输入已变化")
+        if draft is None:
+            why = ("当前主线选择或窗口下未找到 T 接方案" if args.tee
+                   else "当前窗口、出线方向和避障条件下无路可走")
+            print(json.dumps(dict(status="no_path", reason=why),
+                             ensure_ascii=False))
+            return 1
+        encoded = (json.dumps(draft, ensure_ascii=False, indent=2)+"\n").encode("utf-8")
+        with args.output.open("xb") as out:
+            out.write(encoded)
+        summary = dict(status="planned", length=draft["length"], bends=draft["bends"],
+                       segments=sum(len(w["points"])-1 for w in draft["wires"]), obstacles=draft["obstacles"])
+        if args.tee:
+            summary.update(junction=draft["junction"], trunk_length=draft["trunk_length"],
+                           branch_length=draft["branch_length"])
+        print(json.dumps(summary))
+        return 0
+    except (ValueError, OSError, TypeError, ArithmeticError) as exc:
+        print(json.dumps(dict(status="error", error=str(exc)), ensure_ascii=False))
+        return 2
+
+
+if __name__ == "__main__":
+    sys.stdout.reconfigure(encoding="utf-8")
+    sys.exit(main())

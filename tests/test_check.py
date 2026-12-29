@@ -132,6 +132,61 @@ class CheckCLI(unittest.TestCase):
             self.check(2, "handoff", *inputs)
         self.check(2, "handoff", a, b, self.put("dup.csv", PINS + "U1,2,GND\n"))
 
+    def test_topology_rename_keeps_members_but_is_not_a_pass(self):
+        result = self.check(1, "topology", self.put("old.csv", PINS),
+                            self.put("new.csv", PINS.replace("VDD", "VDD_IO")))
+        self.assertEqual(result["rename_candidates_sample"], [
+            dict(expected="VDD", actual="VDD_IO", pins=2)])
+        self.assertEqual((result["lost_pairs"], result["gained_pairs"]), (0, 0))
+        self.assertEqual((result["comparable_pins"], result["excluded_count"]), (4, 1))
+        self.assertFalse(result["match"])
+
+    def test_topology_label_swap_is_flagged_separately(self):
+        swapped = PINS.replace("VDD", "TMP").replace("GND", "VDD").replace("TMP", "GND")
+        result = self.check(1, "topology", self.put("a.csv", PINS), self.put("b.csv", swapped))
+        self.assertEqual((result["rename_candidates_count"], result["reused_labels_count"]), (0, 2))
+        self.assertEqual(result["lost_pairs"] + result["gained_pairs"], 0)
+
+    def test_topology_excludes_missing_blank_and_extra_from_rename(self):
+        after = PINS.replace("R1,1,VDD\n", "").replace("VDD", "IO").replace("U1,2,GND", "U1,2,")
+        after += "C1,01,GND\n"
+        result = self.check(1, "topology", self.put("a.csv", PINS), self.put("b.csv", after),
+                            "--report", "full.json", "--limit", "0")
+        self.assertEqual((result["excluded_count"], result["comparable_pins"]), (4, 2))
+        self.assertEqual((result["rename_candidates_count"], result["reused_labels_count"]), (0, 0))
+        self.assertFalse(any(k.endswith("_sample") for k in result))
+        full = json.loads((self.root / "full.json").read_text(encoding="utf-8"))
+        lookup = {(r["ref"], r["pin"]): (r["expected"], r["actual"]) for r in full["excluded"]}
+        self.assertEqual(lookup[("C1", "01")], (None, "GND"))
+        self.assertEqual(lookup[("U1", "2")], ("GND", ""))
+        self.assertEqual(lookup[("R1", "1")], ("VDD", None))
+
+    def test_topology_many_way_split_and_merge_witnesses(self):
+        a = "ref,pin,net\nU1,1,A\nU1,2,A\nU1,3,A\nU1,4,A\nU1,5,B\nU1,6,C\n"
+        b = "ref,pin,net\nU1,6,X\nU1,5,X\nU1,4,Z\nU1,3,Y\nU1,2,X\nU1,1,X\n"
+        result = self.check(1, "topology", self.put("a.csv", a), self.put("b.csv", b))
+        self.assertEqual((result["lost_pairs"], result["gained_pairs"]), (5, 5))
+        for kind, name, peers in [("splits", "A", ["X", "Y"]), ("merges", "X", ["A", "B"])]:
+            item, = result[kind+"_sample"]
+            self.assertEqual((item["net"], item["partitions"], item["affected_pairs"]), (name, 3, 5))
+            self.assertEqual([p["other_net"] for p in item["witness"]], peers)
+
+    def test_topology_matches_enet_and_rejects_physical_duplicates(self):
+        led = CHECK.parents[2] / "examples" / "led"
+        result = self.check(0, "topology", str(led / "readback.enet"), str(led / "pcb.csv"))
+        self.assertTrue(result["match"])
+        self.assertEqual(result["comparable_pins"], 6)
+        a = self.put("a.csv", PINS)
+        self.check(2, "topology", a, a)
+        self.check(2, "topology", a, self.put("bad.csv", PINS+"R1,2,GND\n"))
+
+    def test_topology_blank_pin_is_not_a_spurious_common_net(self):
+        a = "ref,pin,net\nJ1,1,A\nJ1,2,\nJ1,3,\n"
+        b = "ref,pin,net\nJ1,1,\nJ1,2,B\nJ1,3,C\n"
+        result = self.check(1, "topology", self.put("a.csv", a), self.put("b.csv", b))
+        self.assertEqual((result["comparable_pins"], result["excluded_count"]), (0, 3))
+        self.assertEqual((result["lost_pairs"], result["gained_pairs"]), (0, 0))
+
     def test_assembly_grouped_refs_and_mismatches(self):
         bom = self.put("bom.csv", BOM)
         cpl = self.put("cpl.csv", CPL)

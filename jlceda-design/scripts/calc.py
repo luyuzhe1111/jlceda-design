@@ -1,6 +1,7 @@
-"""PCB estimates from supplied geometry and conditions. No pass limits or simulation."""
+"""Board and interface estimates from supplied parameters. No simulation."""
 import argparse
 import json
+from fractions import Fraction
 from decimal import Decimal as D, DecimalException, localcontext
 
 
@@ -69,6 +70,44 @@ def delay(args):
     return dict(a_ps=a, b_ps=b, skew_ps=abs(a - b), scope="flight time estimate only, no SI simulation")
 
 
+def i2c(args):
+    """One passive rail and one signal. Compare exact DC corners before serializing."""
+    if args.vol_v >= args.vmax_v:
+        raise ValueError("VOL must be below maximum pull-up voltage")
+    if any(t >= 100 for _, t in args.pullup):
+        raise ValueError("tolerance must be less than 100 percent")
+
+    def equivalent(sign):
+        conductance = sum(1/(Fraction(r)*(1+sign*Fraction(t)/100)) for r, t in args.pullup)
+        return 1/conductance
+
+    low, high = equivalent(-1), equivalent(1)
+    headroom = Fraction(args.vmax_v)-Fraction(args.vol_v)
+    rmin = headroom*1000/Fraction(args.sink_ma)
+    sink = headroom*1000/low
+    # 30% to 70% for a single pole, ohm * pF / 1000 -> ns.
+    k = (D(7)/D(3)).ln()*args.cap_pf/1000
+    rmax = args.rise_ns/k
+    rise = k*D(high.numerator)/D(high.denominator)
+    issues = []
+    if rmin > Fraction(rmax):
+        issues.append("no_window")
+    if low < rmin:
+        issues.append("sink")
+    elif low == rmin:
+        issues.append("sink_boundary")
+    if rise > args.rise_ns:
+        issues.append("rise")
+    elif rise == args.rise_ns:
+        issues.append("rise_boundary")
+    return dict(signal=args.signal, pullups=len(args.pullup), low_ohm=low, high_ohm=high,
+                allowed_min_ohm=rmin, allowed_max_ohm=rmax, sink_at_vol_ma=sink,
+                sink_margin_ma=Fraction(args.sink_ma)-sink, rise_ns=rise,
+                rise_margin_ns=args.rise_ns-rise, issues=issues,
+                status="review" if issues else "positive_margins",
+                scope="one passive rail, 30-70 percent RC, excludes leakage, buffers and logic thresholds")
+
+
 def main():
     p = argparse.ArgumentParser(description=__doc__, allow_abbrev=False)
     sub = p.add_subparsers(dest="command", required=True)
@@ -86,12 +125,20 @@ def main():
         d.add_argument("--" + path, type=fields(nonnegative, positive), required=True,
                        action="append", metavar="length_mm,ps_per_mm")
         d.add_argument("--fixed-" + path, type=nonnegative, default=D(0), metavar="ps")
+    bus = sub.add_parser("i2c", allow_abbrev=False, help="one open-drain signal with passive pull-ups")
+    bus.add_argument("--signal", required=True, choices=("SDA", "SCL"))
+    for name in ("vmax-v", "vol-v", "sink-ma", "cap-pf", "rise-ns"):
+        bus.add_argument("--"+name, required=True, type=positive)
+    bus.add_argument("--pullup", type=fields(positive, nonnegative), action="append",
+                     required=True, metavar="ohm,tolerance_percent")
     args = p.parse_args()
     try:
         with localcontext() as ctx:
             ctx.prec = 220
-            result = {"copper": copper, "escape": escape, "delay": delay}[args.command](args)
+            result = {"copper": copper, "escape": escape, "delay": delay, "i2c": i2c}[args.command](args)
         print(json.dumps(result, default=float, allow_nan=False, separators=(",", ":")))
+        if result.get("status") == "review":
+            raise SystemExit(1)
     except (ValueError, DecimalException, OverflowError) as exc:
         p.error(str(exc))
 

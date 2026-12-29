@@ -1,0 +1,9 @@
+{"type":"DOCHEAD","ticket":1}||{"docType":"SCH_PAGE","uuid":"abcdef0123456789","client":"0f0f0f0f0f0f0f0f"}|
+{"type":"META","id":"META","ticket":2}||{"title":"Revision Demo","source":"","zIndex":0,"schematic":"1234000012340000"}|
+{"type":"CANVAS","id":"CANVAS","ticket":3}||{"originX":0,"originY":0}|
+{"type":"WIRE","ticket":4,"id":"a000000000000001"}||{"zIndex":1}|
+{"type":"LINE","ticket":5,"id":"a000000000000003"}||{"lineGroup":"a000000000000001","startX":50,"startY":40,"endX":70,"endY":40,"strokeColor":null,"strokeStyle":null,"fillColor":null,"strokeWidth":null,"fillStyle":null,"yAxisDirection":"up"}|
+{"type":"ATTR","ticket":6,"id":"a000000000000006"}||{"zIndex":2,"parentId":"a000000000000001","key":"NET","value":"LED_A","keyVisible":false,"valueVisible":false,"x":null,"y":null,"rotation":0,"color":null,"fillColor":null,"fontFamily":null,"fontSize":null,"underline":null,"italic":null,"fontWeight":null,"align":"LEFT_BOTTOM","yAxisDirection":"up"}|
+{"type":"WIRE","ticket":7,"id":"b000000000000001"}||{"zIndex":3}|
+{"type":"LINE","ticket":8,"id":"b000000000000003"}||{"lineGroup":"b000000000000001","startX":60,"startY":30,"endX":60,"endY":50,"strokeColor":null,"strokeStyle":null,"fillColor":null,"strokeWidth":null,"fillStyle":null,"yAxisDirection":"up"}|
+{"type":"ATTR","ticket":9,"id":"b000000000000006"}||{"zIndex":4,"parentId":"b000000000000001","key":"NET","value":"GND","keyVisible":false,"valueVisible":false,"x":null,"y":null,"rotation":0,"color":null,"fillColor":null,"fontFamily":null,"fontSize":null,"underline":null,"italic":null,"fontWeight":null,"align":"LEFT_BOTTOM","yAxisDirection":"up"}|

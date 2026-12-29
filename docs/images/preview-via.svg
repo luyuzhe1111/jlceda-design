@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 546" width="1200" height="546" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" role="img">
+<title>PCB 走线与过孔外环净距</title><desc>顶层  ·  第 5 行走线与第 8 行过孔外环  ·  净距下限 7 mil</desc>
+<rect width="1200" height="546" rx="20" fill="#071926"/>
+<defs><pattern id="grid" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.1" fill="#244254"/></pattern></defs>
+<text x="38" y="54" fill="#f3f9fb" font-size="31" text-anchor="start" font-weight="700">PCB 走线与过孔外环净距</text>
+<text x="38" y="92" fill="#b5cbda" font-size="19" text-anchor="start" font-weight="400">顶层  ·  第 5 行走线与第 8 行过孔外环  ·  净距下限 7 mil</text>
+<text x="1160" y="52" fill="#5de3ba" font-size="19" text-anchor="end" font-weight="700">JLCEDA  /  改版预览</text>
+<text x="1160" y="92" fill="#b5cbda" font-size="18" text-anchor="end" font-weight="400">沿最短距离示意，非整板视图</text>
+<g transform="translate(36 119)"><rect width="554" height="344" rx="15" fill="#0f2a3b"/><clipPath id="p0"><rect x="18" y="61" width="518" height="214"/></clipPath>
+<text x="24" y="39" fill="#f3f9fb" font-size="20" text-anchor="start" font-weight="700">原走线  /  10 mil</text>
+<text x="530" y="39" fill="#5de3ba" font-size="22" text-anchor="end" font-weight="700">净距 9 mil  ·  达标</text>
+<text x="24" y="319" fill="#b5cbda" font-size="18" text-anchor="start" font-weight="400">中心距 24 mil    /    过孔外径 20 mil</text>
+<g clip-path="url(#p0)"><rect width="554" height="344" fill="url(#grid)"/>
+<circle cx="231.00000" cy="119.28571" r="44.28571" fill="#ffca6b"/>
+<circle cx="231.00000" cy="119.28571" r="22.14286" fill="#0f2a3b"/>
+<line x1="56.14286" y1="225.57143" x2="404.85714" y2="225.57143" stroke="#64c9ff" stroke-width="44.28571" stroke-linecap="round"/>
+<line x1="231.00000" y1="163.57143" x2="495.00000" y2="163.57143" stroke="#b5cbda" stroke-width="1.00000" stroke-linecap="butt"/>
+<line x1="464.00000" y1="163.57143" x2="490.00000" y2="163.57143" stroke="#5de3ba" stroke-width="3.00000" stroke-linecap="butt"/>
+<line x1="231.00000" y1="203.42857" x2="495.00000" y2="203.42857" stroke="#b5cbda" stroke-width="1.00000" stroke-linecap="butt"/>
+<line x1="464.00000" y1="203.42857" x2="490.00000" y2="203.42857" stroke="#5de3ba" stroke-width="3.00000" stroke-linecap="butt"/>
+<line x1="477.00000" y1="163.57143" x2="477.00000" y2="203.42857" stroke="#5de3ba" stroke-width="3.00000" stroke-linecap="butt"/>
+</g></g>
+<g transform="translate(610 119)"><rect width="554" height="344" rx="15" fill="#0f2a3b"/><clipPath id="p1"><rect x="18" y="61" width="518" height="214"/></clipPath>
+<text x="24" y="39" fill="#f3f9fb" font-size="20" text-anchor="start" font-weight="700">拟加宽  /  16 mil</text>
+<text x="530" y="39" fill="#ff9184" font-size="22" text-anchor="end" font-weight="700">净距 6 mil  ·  不足</text>
+<text x="24" y="319" fill="#b5cbda" font-size="18" text-anchor="start" font-weight="400">中心距 24 mil    /    过孔外径 20 mil</text>
+<g clip-path="url(#p1)"><rect width="554" height="344" fill="url(#grid)"/>
+<circle cx="231.00000" cy="119.28571" r="44.28571" fill="#ffca6b"/>
+<circle cx="231.00000" cy="119.28571" r="22.14286" fill="#0f2a3b"/>
+<line x1="69.42857" y1="225.57143" x2="391.57143" y2="225.57143" stroke="#64c9ff" stroke-width="70.85714" stroke-linecap="round"/>
+<line x1="231.00000" y1="163.57143" x2="495.00000" y2="163.57143" stroke="#b5cbda" stroke-width="1.00000" stroke-linecap="butt"/>
+<line x1="464.00000" y1="163.57143" x2="490.00000" y2="163.57143" stroke="#ff9184" stroke-width="3.00000" stroke-linecap="butt"/>
+<line x1="231.00000" y1="190.14286" x2="495.00000" y2="190.14286" stroke="#b5cbda" stroke-width="1.00000" stroke-linecap="butt"/>
+<line x1="464.00000" y1="190.14286" x2="490.00000" y2="190.14286" stroke="#ff9184" stroke-width="3.00000" stroke-linecap="butt"/>
+<line x1="477.00000" y1="163.57143" x2="477.00000" y2="190.14286" stroke="#ff9184" stroke-width="3.00000" stroke-linecap="butt"/>
+</g></g>
+<text x="38" y="512" fill="#b5cbda" font-size="18" text-anchor="start" font-weight="400">黄色为最近的异网对象，蓝色为目标走线。仅比较指定类别的净距，仍需核对项目规则及整板 DRC。</text>
+</svg>

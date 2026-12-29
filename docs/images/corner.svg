@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="652" viewBox="0 0 1080 652" role="img" aria-labelledby="title desc">
+<title id="title">同一个 PCB 直角，两种倒角退距</title>
+<desc id="desc">左侧各退 50 mil 后斜线过于靠近过孔，只剩 6.21 mil，阻止写入。右侧各退 30 mil 后，净距为 20.36 mil，可以生成教学副本。</desc>
+<style>
+text{font-family:"Microsoft YaHei","Noto Sans CJK SC",sans-serif;fill:#15364b;font-size:17px}
+.title{font-size:23px;font-weight:700}
+.mono{font-family:Consolas,monospace;font-weight:700}
+</style>
+<defs><pattern id="grid" width="36" height="36" patternUnits="userSpaceOnUse"><path d="M0 36V0H36" fill="none" stroke="#d8e4ec"/></pattern></defs>
+<rect width="1080" height="652" fill="#edf4f8"/>
+<rect width="1080" height="86" fill="#112e44"/>
+<text x="32" y="54" style="font-weight:700;font-size:28px;fill:white">PCB 倒角与过孔净距</text>
+<text x="1046" y="52" text-anchor="end" style="fill:#b8eee5;font-size:18px">顶层 VCC_3V3　·　线宽 10 mil　·　示例下限 7 mil</text>
+<rect x="30" y="107" width="500" height="481" rx="14" fill="#fff"/>
+<text class="title" x="54" y="150">两边各退 50 mil</text>
+<text x="500" y="149" text-anchor="end" style="fill:#b94b21;font-weight:700;font-size:20px">拦截写入</text>
+<rect x="51" y="174" width="458" height="330" rx="6" fill="url(#grid)"/>
+<path d="M80 449H405V206" stroke="#c7d5e0" stroke-width="36" fill="none" stroke-linejoin="round"/>
+<path d="M80 449H225.0L405.0 269.0V206" stroke="#b94b21" stroke-width="36" fill="none" stroke-linejoin="round"/>
+<path d="M80 449H225.0L405.0 269.0V206" stroke="white" stroke-dasharray="6 6" stroke-width="1.8" fill="none"/>
+<circle cx="261.0" cy="305.0" r="36" fill="#235077"/><circle cx="261.0" cy="305.0" r="18" fill="#edf4f8"/>
+<text class="mono" x="218.0" y="310.0" text-anchor="end">GND</text>
+<text x="218.0" y="333.0" text-anchor="end">过孔</text>
+<path d="M286.4558441227157 330.4558441227157L302.27207793864216 346.27207793864216" stroke="#122c41" stroke-width="3"/>
+<circle cx="286.4558441227157" cy="330.4558441227157" r="4" stroke="#fff" fill="#122c41"/>
+<circle cx="302.27207793864216" cy="346.27207793864216" r="4" stroke="#fff" fill="#122c41"/>
+<text x="60" y="554" style="font-size:21px">铜边净距</text>
+<text x="499" y="556" text-anchor="end" class="mono" style="fill:#b94b21;font-size:32px">6.21 mil</text>
+<rect x="550" y="107" width="500" height="481" rx="14" fill="#fff"/>
+<text class="title" x="574" y="150">两边各退 30 mil</text>
+<text x="1020" y="149" text-anchor="end" style="fill:#007e70;font-weight:700;font-size:20px">生成副本</text>
+<rect x="571" y="174" width="458" height="330" rx="6" fill="url(#grid)"/>
+<path d="M600 449H925V206" stroke="#c7d5e0" stroke-width="36" fill="none" stroke-linejoin="round"/>
+<path d="M600 449H817.0L925.0 341.0V206" stroke="#007e70" stroke-width="36" fill="none" stroke-linejoin="round"/>
+<path d="M600 449H817.0L925.0 341.0V206" stroke="white" stroke-dasharray="6 6" stroke-width="1.8" fill="none"/>
+<circle cx="781.0" cy="305.0" r="36" fill="#235077"/><circle cx="781.0" cy="305.0" r="18" fill="#edf4f8"/>
+<text class="mono" x="738.0" y="310.0" text-anchor="end">GND</text>
+<text x="738.0" y="333.0" text-anchor="end">过孔</text>
+<path d="M806.4558441227157 330.4558441227157L858.2720779386422 382.27207793864216" stroke="#122c41" stroke-width="3"/>
+<circle cx="806.4558441227157" cy="330.4558441227157" r="4" stroke="#fff" fill="#122c41"/>
+<circle cx="858.2720779386422" cy="382.27207793864216" r="4" stroke="#fff" fill="#122c41"/>
+<text x="580" y="554" style="font-size:21px">铜边净距</text>
+<text x="1019" y="556" text-anchor="end" class="mono" style="fill:#007e70;font-size:32px">20.36 mil</text>
+<text x="540" y="628" text-anchor="middle">两图同尺度。灰色为原直角，深色短线标出最短净距。仅展示局部教学几何，未运行整板 DRC。</text>
+</svg>

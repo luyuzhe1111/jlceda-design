@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1180" height="594" viewBox="0 0 1180 594" role="img" aria-labelledby="title desc">
+<title id="title">USB-C 接口的两个 D+ 引脚都在同一个连接器上</title>
+<desc id="desc">左图 J1 的 A6 和 B6 没有连到其他器件。右图按独立接口表复核，四个端点在同一个 D+ 网络。</desc>
+<style>
+text{font-family:"Microsoft YaHei","Noto Sans CJK SC",sans-serif;fill:#173749;font-size:17px}
+.h{font-size:23px;font-weight:bold}
+.n{font-family:Consolas,monospace;font-weight:bold;font-size:21px}
+</style>
+<rect width="1180" height="594" fill="#edf3f6"/>
+<rect width="1180" height="90" fill="#102c40"/>
+<text x="34" y="56" style="fill:white;font-size:28px;font-weight:bold">USB-C 的 D+ 有两个引脚，为什么还要复查？</text>
+<text x="1145" y="54" text-anchor="end" style="fill:#a7e6da;font-size:18px">原理图与 PCB　/　网表对照</text>
+<g transform="translate(30,112)">
+<rect width="548" height="412" fill="white" rx="16"/>
+<text x="24" y="43" class="h">修正前</text>
+<text x="522" y="41" text-anchor="end" style="fill:#ba4723;font-weight:bold">符合独立预期　6 / 8 脚</text>
+<path d="M24 65H524" stroke="#dae5ea"/>
+<rect x="24" y="122" width="106" height="148" rx="8" fill="#e0edf6"/>
+<text x="77" y="151" class="n" text-anchor="middle">J1</text>
+<text x="108" y="183" class="n" text-anchor="end">A6</text>
+<text x="108" y="245" class="n" text-anchor="end">B6</text>
+<rect x="423" y="140" width="101" height="57" rx="8" fill="#e0edf6"/>
+<rect x="423" y="224" width="101" height="57" rx="8" fill="#e0edf6"/>
+<text x="473" y="175" class="n" text-anchor="middle">ESD1.1</text>
+<text x="473" y="259" class="n" text-anchor="middle">U1.05</text>
+<g stroke-width="4" fill="none" stroke="#ba4723" stroke-linejoin="round">
+<path d="M130 176H197V238H130M197 210H251"/>
+<path d="M423 168H356V252H423M356 210H302"/>
+</g>
+<circle cx="130" cy="176" r="5" fill="#ba4723"/>
+<circle cx="130" cy="238" r="5" fill="#ba4723"/>
+<circle cx="197" cy="210" r="5" fill="#ba4723"/>
+<circle cx="356" cy="210" r="5" fill="#ba4723"/>
+<circle cx="423" cy="168" r="5" fill="#ba4723"/>
+<circle cx="423" cy="252" r="5" fill="#ba4723"/>
+<text x="197" y="106" text-anchor="middle" class="n" style="fill:#ba4723">USB_DP</text>
+<text x="356" y="106" text-anchor="middle" class="n" style="fill:#ba4723">USB_D_P</text>
+<path d="M268 201L285 219M285 201L268 219" stroke="#ba4723" stroke-width="4" stroke-linecap="round"/>
+<rect x="24" y="305" width="500" height="50" rx="8" fill="#fff0e6"/>
+<text x="274" y="337" text-anchor="middle" style="fill:#ba4723;font-size:19px;font-weight:bold">USB_DP 只出现在 J1，需核对另一端</text>
+<text x="274" y="389" text-anchor="middle">单脚网　0　　·　　只涉及一个位号的多脚网　1</text></g>
+<g transform="translate(602,112)">
+<rect width="548" height="412" fill="white" rx="16"/>
+<text x="24" y="43" class="h">修正后</text>
+<text x="522" y="41" text-anchor="end" style="fill:#087566;font-weight:bold">符合独立预期　8 / 8 脚</text>
+<path d="M24 65H524" stroke="#dae5ea"/>
+<rect x="24" y="122" width="106" height="148" rx="8" fill="#e0edf6"/>
+<text x="77" y="151" class="n" text-anchor="middle">J1</text>
+<text x="108" y="183" class="n" text-anchor="end">A6</text>
+<text x="108" y="245" class="n" text-anchor="end">B6</text>
+<rect x="423" y="140" width="101" height="57" rx="8" fill="#e0edf6"/>
+<rect x="423" y="224" width="101" height="57" rx="8" fill="#e0edf6"/>
+<text x="473" y="175" class="n" text-anchor="middle">ESD1.1</text>
+<text x="473" y="259" class="n" text-anchor="middle">U1.05</text>
+<g stroke-width="4" fill="none" stroke="#087566" stroke-linejoin="round">
+<path d="M130 176H197V238H130M197 210H356"/>
+<path d="M423 168H356V252H423M356 210H356"/>
+</g>
+<circle cx="130" cy="176" r="5" fill="#087566"/>
+<circle cx="130" cy="238" r="5" fill="#087566"/>
+<circle cx="197" cy="210" r="5" fill="#087566"/>
+<circle cx="356" cy="210" r="5" fill="#087566"/>
+<circle cx="423" cy="168" r="5" fill="#087566"/>
+<circle cx="423" cy="252" r="5" fill="#087566"/>
+<text x="274" y="145" text-anchor="middle" class="n" style="fill:#087566">USB_DP</text>
+<rect x="24" y="305" width="500" height="50" rx="8" fill="#e3f5ef"/>
+<text x="274" y="337" text-anchor="middle" style="fill:#087566;font-size:19px;font-weight:bold">四个逻辑脚同属 USB_DP</text>
+<text x="274" y="389" text-anchor="middle">单脚网　0　　·　　只涉及一个位号的多脚网　0</text></g>
+<text x="590" y="567" text-anchor="middle">只展示 D+ 相关记录。8 脚统计含 D−。连线表示导出网表中的分组，不代表实铜连通或完整 USB-C 电路。</text>
+</svg>

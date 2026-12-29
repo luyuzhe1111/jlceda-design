@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1180" height="568" viewBox="0 0 1180 568" role="img" aria-labelledby="title desc">
+<title id="title">SPI 接口按引脚分组核对</title>
+<desc id="desc">左图三组引脚均接错，右图三组均恢复一一对应。曲线表示同网关系，不是 PCB 走线路径。</desc>
+<style>
+text{font-family:"Microsoft YaHei","Noto Sans CJK SC",sans-serif;fill:#16354a;font-size:17px}
+.h{font-size:23px;font-weight:bold}
+.n{font-family:Consolas,monospace;font-weight:bold;font-size:19px}
+</style>
+<rect width="1180" height="568" fill="#eef4f8"/>
+<rect width="1180" height="89" fill="#0f3045"/>
+<text x="35" y="56" style="fill:white;font-size:28px;font-weight:bold">SPI 接口核对　｜　六个脚都接了，配对正确吗？</text>
+<text x="1145" y="54" text-anchor="end" style="fill:#acf2e3;font-size:18px">原理图与 PCB　/　指定引脚分组</text>
+<g transform="translate(30,110)">
+<rect width="548" height="384" rx="15" fill="white"/>
+<text x="24" y="43" class="h">修正前</text>
+<text x="522" y="42" text-anchor="end" style="fill:#b34825;font-weight:bold">完整匹配　0 / 3 组</text>
+<path d="M24 63H524" stroke="#d4e5eb"/>
+<text x="79" y="94" text-anchor="middle">连接器</text>
+<text x="469" y="94" text-anchor="middle">控制器</text>
+<text x="274" y="94" text-anchor="middle" style="fill:#536f82">同一行应配对</text>
+<rect x="27" y="110" width="104" height="46" rx="8" fill="#e5eff6"/><rect x="417" y="110" width="104" height="46" rx="8" fill="#e5eff6"/>
+<text x="79" y="139" text-anchor="middle" class="n">J3.2</text>
+<text x="469" y="139" text-anchor="middle" class="n">U1.12</text>
+<path d="M131 133H417" stroke="#b2c6d3" stroke-width="2" stroke-dasharray="4 6"/>
+<rect x="27" y="184" width="104" height="46" rx="8" fill="#e5eff6"/><rect x="417" y="184" width="104" height="46" rx="8" fill="#e5eff6"/>
+<text x="79" y="213" text-anchor="middle" class="n">J3.3</text>
+<text x="469" y="213" text-anchor="middle" class="n">U1.13</text>
+<path d="M131 207H417" stroke="#b2c6d3" stroke-width="2" stroke-dasharray="4 6"/>
+<rect x="27" y="258" width="104" height="46" rx="8" fill="#e5eff6"/><rect x="417" y="258" width="104" height="46" rx="8" fill="#e5eff6"/>
+<text x="79" y="287" text-anchor="middle" class="n">J3.4</text>
+<text x="469" y="287" text-anchor="middle" class="n">U1.14</text>
+<path d="M131 281H417" stroke="#b2c6d3" stroke-width="2" stroke-dasharray="4 6"/>
+<path d="M131 133 H212 C289 133 285 207 390 207 H417" fill="none" stroke="#fff" stroke-width="11"/>
+<path d="M131 133 H212 C289 133 285 207 390 207 H417" fill="none" stroke="#9754a0" stroke-width="4"/>
+<circle cx="131" cy="133" r="5" fill="#9754a0"/><circle cx="417" cy="207" r="5" fill="#9754a0"/>
+<text x="148" y="124" class="n" style="fill:#9754a0">MOSI</text>
+<path d="M131 207 H212 C289 207 285 281 390 281 H417" fill="none" stroke="#fff" stroke-width="11"/>
+<path d="M131 207 H212 C289 207 285 281 390 281 H417" fill="none" stroke="#008471" stroke-width="4"/>
+<circle cx="131" cy="207" r="5" fill="#008471"/><circle cx="417" cy="281" r="5" fill="#008471"/>
+<text x="148" y="198" class="n" style="fill:#008471">MISO</text>
+<path d="M131 281 H212 C289 281 285 133 390 133 H417" fill="none" stroke="#fff" stroke-width="11"/>
+<path d="M131 281 H212 C289 281 285 133 390 133 H417" fill="none" stroke="#146ba8" stroke-width="4"/>
+<circle cx="131" cy="281" r="5" fill="#146ba8"/><circle cx="417" cy="133" r="5" fill="#146ba8"/>
+<text x="148" y="272" class="n" style="fill:#146ba8">SCK</text>
+<rect x="24" y="322" width="500" height="43" rx="8" fill="#fff1e7"/>
+<text x="274" y="350" text-anchor="middle" style="fill:#b34825;font-weight:bold">应同网却分开　3 对　　　应分开却同网　3 对</text></g>
+<g transform="translate(602,110)">
+<rect width="548" height="384" rx="15" fill="white"/>
+<text x="24" y="43" class="h">修正后</text>
+<text x="522" y="42" text-anchor="end" style="fill:#087766;font-weight:bold">完整匹配　3 / 3 组</text>
+<path d="M24 63H524" stroke="#d4e5eb"/>
+<text x="79" y="94" text-anchor="middle">连接器</text>
+<text x="469" y="94" text-anchor="middle">控制器</text>
+<text x="274" y="94" text-anchor="middle" style="fill:#536f82">同一行应配对</text>
+<rect x="27" y="110" width="104" height="46" rx="8" fill="#e5eff6"/><rect x="417" y="110" width="104" height="46" rx="8" fill="#e5eff6"/>
+<text x="79" y="139" text-anchor="middle" class="n">J3.2</text>
+<text x="469" y="139" text-anchor="middle" class="n">U1.12</text>
+<rect x="27" y="184" width="104" height="46" rx="8" fill="#e5eff6"/><rect x="417" y="184" width="104" height="46" rx="8" fill="#e5eff6"/>
+<text x="79" y="213" text-anchor="middle" class="n">J3.3</text>
+<text x="469" y="213" text-anchor="middle" class="n">U1.13</text>
+<rect x="27" y="258" width="104" height="46" rx="8" fill="#e5eff6"/><rect x="417" y="258" width="104" height="46" rx="8" fill="#e5eff6"/>
+<text x="79" y="287" text-anchor="middle" class="n">J3.4</text>
+<text x="469" y="287" text-anchor="middle" class="n">U1.14</text>
+<path d="M131 133 H212 C289 133 285 133 390 133 H417" fill="none" stroke="#fff" stroke-width="11"/>
+<path d="M131 133 H212 C289 133 285 133 390 133 H417" fill="none" stroke="#146ba8" stroke-width="4"/>
+<circle cx="131" cy="133" r="5" fill="#146ba8"/><circle cx="417" cy="133" r="5" fill="#146ba8"/>
+<text x="148" y="124" class="n" style="fill:#146ba8">SCK</text>
+<path d="M131 207 H212 C289 207 285 207 390 207 H417" fill="none" stroke="#fff" stroke-width="11"/>
+<path d="M131 207 H212 C289 207 285 207 390 207 H417" fill="none" stroke="#9754a0" stroke-width="4"/>
+<circle cx="131" cy="207" r="5" fill="#9754a0"/><circle cx="417" cy="207" r="5" fill="#9754a0"/>
+<text x="148" y="198" class="n" style="fill:#9754a0">MOSI</text>
+<path d="M131 281 H212 C289 281 285 281 390 281 H417" fill="none" stroke="#fff" stroke-width="11"/>
+<path d="M131 281 H212 C289 281 285 281 390 281 H417" fill="none" stroke="#008471" stroke-width="4"/>
+<circle cx="131" cy="281" r="5" fill="#008471"/><circle cx="417" cy="281" r="5" fill="#008471"/>
+<text x="148" y="272" class="n" style="fill:#008471">MISO</text>
+<rect x="24" y="322" width="500" height="43" rx="8" fill="#e6f6f0"/>
+<text x="274" y="350" text-anchor="middle" style="fill:#087766;font-weight:bold">应同网却分开　0 对　　　应分开却同网　0 对</text></g>
+<text x="590" y="539" text-anchor="middle">仅核对时钟和两根数据线。彩线表示导出网表中的同网关系，交叉处不连接。片选和地线的 4 个引脚未纳入。</text>
+</svg>

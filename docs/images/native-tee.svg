@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="652" viewBox="0 0 1080 652" role="img" aria-labelledby="title desc">
+<title id="title">读取邻线后，测试点支线向右绕行</title>
+<desc id="desc">左图在输入图页上叠加未考虑邻线的支线，虚线与橙色地线重合。右图是从新图页的 LINE 记录读回的主线与支线。新接点在 64,46。</desc>
+<defs><pattern id="dots" width="28" height="28" patternUnits="userSpaceOnUse">
+<circle cx="14" cy="14" r="1.4" fill="#d3dfe8"/></pattern></defs>
+<style>
+text{font-family:"Microsoft YaHei","Noto Sans CJK SC",sans-serif;fill:#132f45;font-size:17px}
+.title{font-size:22px;font-weight:700}
+.pin{font:700 18px Consolas,monospace}
+</style>
+<rect width="1080" height="652" fill="#edf3f7"/>
+<rect width="1080" height="80" fill="#102e45"/>
+<text x="32" y="51" style="font-weight:700;font-size:28px;fill:white">原理图 T 接　·　避开已有地线</text>
+<text x="1044" y="49" text-anchor="end" style="fill:#9fe9dc;font:600 20px Consolas,monospace">LED_A  /  .esch2</text>
+<rect x="28" y="102" width="504" height="507" rx="14" fill="white"/><text class="title" x="50" y="141">原图叠加虚线草案</text><rect x="45" y="155" width="470" height="380" fill="url(#dots)"/>
+<rect x="82" y="455" width="28" height="56" fill="#d3e3eb"/>
+<rect x="446" y="455" width="28" height="56" fill="#d3e3eb"/>
+<rect x="250" y="147" width="56" height="28" fill="#d3e3eb"/>
+<rect x="236" y="441" width="84" height="126" fill="#ffebc5"/>
+<rect x="250" y="287" width="56" height="56" fill="#ffebc5"/>
+<text x="278" y="321" style="fill:#814f26" text-anchor="middle">文字</text>
+<text x="278" y="510.0" style="fill:#814f26" text-anchor="middle">保留区</text>
+<path d="M138 483L418 483" fill="none" stroke="#1961a4" stroke-width="6" stroke-linecap="round"/>
+<path d="M222 329L222 273" fill="none" stroke="#e48720" stroke-width="12" stroke-linecap="round"/>
+<polyline points="138,483 194,483 194,399 222,399" fill="none" stroke="#4278a4" stroke-width="3" stroke-dasharray="6 6"/>
+<polyline points="222,399 390,399 390,483 418,483" fill="none" stroke="#4278a4" stroke-width="3" stroke-dasharray="6 6"/>
+<polyline points="278,203 278,259 222,259 222,399" fill="none" stroke="#a02631" stroke-width="4" stroke-dasharray="8 5"/>
+<circle cx="138" cy="483" r="7" stroke="#14364c" stroke-width="3" fill="white"/><text class="pin" x="121" y="518">R1.2</text>
+<circle cx="418" cy="483" r="7" stroke="#14364c" stroke-width="3" fill="white"/><text class="pin" x="401" y="518">D1.2</text>
+<circle cx="278" cy="203" r="7" stroke="#14364c" stroke-width="3" fill="white"/><text class="pin" x="292" y="210">TP1.1</text>
+<text class="pin" x="208" y="307" style="fill:#a24c06" text-anchor="end">GND</text><text x="280" y="589" text-anchor="middle">红色支线草案与第 8 行 GND 重叠</text>
+<rect x="548" y="102" width="504" height="507" rx="14" fill="white"/><text class="title" x="570" y="141">从原生副本回读</text><rect x="565" y="155" width="470" height="380" fill="url(#dots)"/>
+<rect x="602" y="455" width="28" height="56" fill="#d3e3eb"/>
+<rect x="966" y="455" width="28" height="56" fill="#d3e3eb"/>
+<rect x="770" y="147" width="56" height="28" fill="#d3e3eb"/>
+<rect x="756" y="441" width="84" height="126" fill="#ffebc5"/>
+<rect x="770" y="287" width="56" height="56" fill="#ffebc5"/>
+<text x="798" y="321" style="fill:#814f26" text-anchor="middle">文字</text>
+<text x="798" y="510.0" style="fill:#814f26" text-anchor="middle">保留区</text>
+<path d="M658 483L714 483" fill="none" stroke="#1961a4" stroke-width="6" stroke-linecap="round"/>
+<path d="M742 329L742 273" fill="none" stroke="#e48720" stroke-width="12" stroke-linecap="round"/>
+<path d="M714 483L714 399" fill="none" stroke="#1961a4" stroke-width="6" stroke-linecap="round"/>
+<path d="M714 399L854 399" fill="none" stroke="#1961a4" stroke-width="6" stroke-linecap="round"/>
+<path d="M854 399L910 399" fill="none" stroke="#1961a4" stroke-width="6" stroke-linecap="round"/>
+<path d="M910 399L910 483" fill="none" stroke="#1961a4" stroke-width="6" stroke-linecap="round"/>
+<path d="M910 483L938 483" fill="none" stroke="#1961a4" stroke-width="6" stroke-linecap="round"/>
+<path d="M798 203L798 259" fill="none" stroke="#087965" stroke-width="6" stroke-linecap="round"/>
+<path d="M798 259L854 259" fill="none" stroke="#087965" stroke-width="6" stroke-linecap="round"/>
+<path d="M854 259L854 399" fill="none" stroke="#087965" stroke-width="6" stroke-linecap="round"/>
+<circle cx="854" cy="399" r="9" fill="#112d42"/><text class="pin" x="865" y="386">(64,46)</text>
+<circle cx="658" cy="483" r="7" stroke="#14364c" stroke-width="3" fill="white"/><text class="pin" x="641" y="518">R1.2</text>
+<circle cx="938" cy="483" r="7" stroke="#14364c" stroke-width="3" fill="white"/><text class="pin" x="921" y="518">D1.2</text>
+<circle cx="798" cy="203" r="7" stroke="#14364c" stroke-width="3" fill="white"/><text class="pin" x="812" y="210">TP1.1</text>
+<text class="pin" x="728" y="307" style="fill:#a24c06" text-anchor="end">GND</text><text x="800" y="589" text-anchor="middle">第 11、12、17 行共端点，GND 保持原位</text>
+<text x="540" y="635" text-anchor="middle" style="fill:#496378">图页局部示意　·　导线取自 LINE 记录，端子、文字和保留区取自修订单，未放置元件</text>
+</svg>

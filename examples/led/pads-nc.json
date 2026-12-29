@@ -1,0 +1,19 @@
+{
+  "kind":"pads", "version":1, "project":"demo-led", "document":"demo-pcb",
+  "padCount":8, "components":[
+    {"id":"demo-D1", "ref":"D1", "pads":[
+      {"id":"D1-pad-1","pin":"1","net":"GND"},
+      {"id":"D1-pad-2","pin":"2","net":"LED_A"}
+    ]},
+    {"id":"demo-J1", "ref":"J1", "pads":[
+      {"id":"J1-pad-1","pin":"1","net":"VCC_3V3"},
+      {"id":"J1-pad-2","pin":"2","net":"GND"},
+      {"id":"J1-pad-3","pin":"2","net":"GND"},
+      {"id":"J1-pad-4","pin":"3","net":""}
+    ]},
+    {"id":"demo-R1", "ref":"R1", "pads":[
+      {"id":"R1-pad-1","pin":"1","net":"VCC_3V3"},
+      {"id":"R1-pad-2","pin":"2","net":"LED_A"}
+    ]}
+  ]
+}

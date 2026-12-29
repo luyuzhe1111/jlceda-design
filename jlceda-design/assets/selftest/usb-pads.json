@@ -1,0 +1,67 @@
+{
+  "kind": "pads",
+  "version": 1,
+  "project": "usb-peer-demo",
+  "document": "usb-board",
+  "padCount": 8,
+  "components": [
+    {
+      "id": "demo-J1",
+      "ref": "J1",
+      "pads": [
+        {
+          "id": "J1-A6",
+          "pin": "A6",
+          "net": "USB_DP"
+        },
+        {
+          "id": "J1-B6",
+          "pin": "B6",
+          "net": "USB_DP"
+        },
+        {
+          "id": "J1-A7",
+          "pin": "A7",
+          "net": "USB_DM"
+        },
+        {
+          "id": "J1-B7",
+          "pin": "B7",
+          "net": "USB_DM"
+        }
+      ]
+    },
+    {
+      "id": "demo-ESD1",
+      "ref": "ESD1",
+      "pads": [
+        {
+          "id": "ESD1-1",
+          "pin": "1",
+          "net": "USB_D_P"
+        },
+        {
+          "id": "ESD1-2",
+          "pin": "2",
+          "net": "USB_DM"
+        }
+      ]
+    },
+    {
+      "id": "demo-U1",
+      "ref": "U1",
+      "pads": [
+        {
+          "id": "U1-05",
+          "pin": "05",
+          "net": "USB_D_P"
+        },
+        {
+          "id": "U1-06",
+          "pin": "06",
+          "net": "USB_DM"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 640" width="1200" height="640" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" role="img">
+<title>PCB 倒角退距对照</title><desc>顶层   ·   线宽 10 mil   ·   每边等距回退   ·   单位 mil</desc>
+<rect width="1200" height="640" rx="20" fill="#071926"/>
+<defs><pattern id="grid" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.1" fill="#244254"/></pattern></defs>
+<text x="38" y="54" fill="#f3f9fb" font-size="31" text-anchor="start" font-weight="700">PCB 倒角退距对照</text>
+<text x="38" y="92" fill="#b5cbda" font-size="19" text-anchor="start" font-weight="400">顶层   ·   线宽 10 mil   ·   每边等距回退   ·   单位 mil</text>
+<text x="1160" y="52" fill="#5de3ba" font-size="19" text-anchor="end" font-weight="700">JLCEDA  /  改版预览</text>
+<text x="1160" y="92" fill="#b5cbda" font-size="18" text-anchor="end" font-weight="400">局部净距符合要求  4 / 5 档</text>
+<rect x="36" y="116" width="1128" height="76" rx="10" fill="#0f2a3b"/>
+<text x="98" y="147" fill="#f3f9fb" font-size="19" text-anchor="middle" font-weight="700">退距</text>
+<text x="98" y="174" fill="#b5cbda" font-size="16" text-anchor="middle" font-weight="400">每边</text>
+<text x="223" y="147" fill="#f3f9fb" font-size="19" text-anchor="middle" font-weight="700">缩短量</text>
+<text x="223" y="174" fill="#b5cbda" font-size="16" text-anchor="middle" font-weight="400">中心线</text>
+<text x="1084" y="147" fill="#f3f9fb" font-size="19" text-anchor="middle" font-weight="700">局部结论</text>
+<text x="1084" y="174" fill="#b5cbda" font-size="16" text-anchor="middle" font-weight="400">本次试算</text>
+<text x="400" y="147" fill="#f3f9fb" font-size="19" text-anchor="middle" font-weight="700">邻线净距</text>
+<text x="400" y="174" fill="#b5cbda" font-size="16" text-anchor="middle" font-weight="400">下限 6</text>
+<text x="646" y="147" fill="#f3f9fb" font-size="19" text-anchor="middle" font-weight="700">过孔净距</text>
+<text x="646" y="174" fill="#b5cbda" font-size="16" text-anchor="middle" font-weight="400">下限 7</text>
+<text x="892" y="147" fill="#f3f9fb" font-size="19" text-anchor="middle" font-weight="700">贴片焊盘净距</text>
+<text x="892" y="174" fill="#b5cbda" font-size="16" text-anchor="middle" font-weight="400">下限 8</text>
+<rect x="36" y="198" width="1128" height="64" rx="9" fill="#0b2131"/>
+<line x1="41.00000" y1="208.00000" x2="41.00000" y2="252.00000" stroke="#5de3ba" stroke-width="4.00000" stroke-linecap="round"/>
+<text x="98" y="238" fill="#64c9ff" font-size="23" text-anchor="middle" font-weight="700">15</text>
+<text x="223" y="237" fill="#b5cbda" font-size="20" text-anchor="middle" font-weight="400">8.79</text>
+<text x="400" y="230" fill="#f3f9fb" font-size="22" text-anchor="middle" font-weight="700">90.000</text>
+<text x="400" y="252" fill="#b5cbda" font-size="15" text-anchor="middle" font-weight="400">第 8 行  ·  满足</text>
+<text x="646" y="230" fill="#f3f9fb" font-size="22" text-anchor="middle" font-weight="700">45.000</text>
+<text x="646" y="252" fill="#b5cbda" font-size="15" text-anchor="middle" font-weight="400">第 9 行  ·  满足</text>
+<text x="892" y="230" fill="#f3f9fb" font-size="22" text-anchor="middle" font-weight="700">18.335</text>
+<text x="892" y="252" fill="#b5cbda" font-size="15" text-anchor="middle" font-weight="400">第 10 行  ·  满足</text>
+<text x="1084" y="237" fill="#5de3ba" font-size="21" text-anchor="middle" font-weight="700">满足</text>
+<rect x="36" y="266" width="1128" height="64" rx="9" fill="#0f2a3b"/>
+<line x1="41.00000" y1="276.00000" x2="41.00000" y2="320.00000" stroke="#5de3ba" stroke-width="4.00000" stroke-linecap="round"/>
+<text x="98" y="306" fill="#64c9ff" font-size="23" text-anchor="middle" font-weight="700">20</text>
+<text x="223" y="305" fill="#b5cbda" font-size="20" text-anchor="middle" font-weight="400">11.72</text>
+<text x="400" y="298" fill="#f3f9fb" font-size="22" text-anchor="middle" font-weight="700">90.000</text>
+<text x="400" y="320" fill="#b5cbda" font-size="15" text-anchor="middle" font-weight="400">第 8 行  ·  满足</text>
+<text x="646" y="298" fill="#f3f9fb" font-size="22" text-anchor="middle" font-weight="700">45.000</text>
+<text x="646" y="320" fill="#b5cbda" font-size="15" text-anchor="middle" font-weight="400">第 9 行  ·  满足</text>
+<text x="892" y="298" fill="#f3f9fb" font-size="22" text-anchor="middle" font-weight="700">14.799</text>
+<text x="892" y="320" fill="#b5cbda" font-size="15" text-anchor="middle" font-weight="400">第 10 行  ·  满足</text>
+<text x="1084" y="305" fill="#5de3ba" font-size="21" text-anchor="middle" font-weight="700">满足</text>
+<rect x="36" y="334" width="1128" height="64" rx="9" fill="#0b2131"/>
+<line x1="41.00000" y1="344.00000" x2="41.00000" y2="388.00000" stroke="#5de3ba" stroke-width="4.00000" stroke-linecap="round"/>
+<text x="98" y="374" fill="#64c9ff" font-size="23" text-anchor="middle" font-weight="700">25</text>
+<text x="223" y="373" fill="#b5cbda" font-size="20" text-anchor="middle" font-weight="400">14.64</text>
+<text x="400" y="366" fill="#f3f9fb" font-size="22" text-anchor="middle" font-weight="700">90.000</text>
+<text x="400" y="388" fill="#b5cbda" font-size="15" text-anchor="middle" font-weight="400">第 8 行  ·  满足</text>
+<text x="646" y="366" fill="#f3f9fb" font-size="22" text-anchor="middle" font-weight="700">45.000</text>
+<text x="646" y="388" fill="#b5cbda" font-size="15" text-anchor="middle" font-weight="400">第 9 行  ·  满足</text>
+<text x="892" y="366" fill="#f3f9fb" font-size="22" text-anchor="middle" font-weight="700">11.263</text>
+<text x="892" y="388" fill="#b5cbda" font-size="15" text-anchor="middle" font-weight="400">第 10 行  ·  满足</text>
+<text x="1084" y="373" fill="#5de3ba" font-size="21" text-anchor="middle" font-weight="700">满足</text>
+<rect x="36" y="402" width="1128" height="64" rx="9" fill="#0f2a3b"/>
+<line x1="41.00000" y1="412.00000" x2="41.00000" y2="456.00000" stroke="#5de3ba" stroke-width="4.00000" stroke-linecap="round"/>
+<text x="98" y="442" fill="#64c9ff" font-size="23" text-anchor="middle" font-weight="700">29</text>
+<text x="223" y="441" fill="#b5cbda" font-size="20" text-anchor="middle" font-weight="400">16.99</text>
+<text x="400" y="434" fill="#f3f9fb" font-size="22" text-anchor="middle" font-weight="700">90.000</text>
+<text x="400" y="456" fill="#b5cbda" font-size="15" text-anchor="middle" font-weight="400">第 8 行  ·  满足</text>
+<text x="646" y="434" fill="#f3f9fb" font-size="22" text-anchor="middle" font-weight="700">45.000</text>
+<text x="646" y="456" fill="#b5cbda" font-size="15" text-anchor="middle" font-weight="400">第 9 行  ·  满足</text>
+<text x="892" y="434" fill="#f3f9fb" font-size="22" text-anchor="middle" font-weight="700">8.435</text>
+<text x="892" y="456" fill="#b5cbda" font-size="15" text-anchor="middle" font-weight="400">第 10 行  ·  满足</text>
+<text x="1084" y="441" fill="#5de3ba" font-size="21" text-anchor="middle" font-weight="700">满足</text>
+<rect x="36" y="470" width="1128" height="64" rx="9" fill="#392b34"/>
+<line x1="41.00000" y1="480.00000" x2="41.00000" y2="524.00000" stroke="#ff9184" stroke-width="4.00000" stroke-linecap="round"/>
+<text x="98" y="503" fill="#ffca6b" font-size="23" text-anchor="middle" font-weight="700">30</text>
+<text x="98" y="525" fill="#ffca6b" font-size="15" text-anchor="middle" font-weight="400">原目标</text>
+<text x="223" y="509" fill="#b5cbda" font-size="20" text-anchor="middle" font-weight="400">17.57</text>
+<text x="400" y="502" fill="#f3f9fb" font-size="22" text-anchor="middle" font-weight="700">90.000</text>
+<text x="400" y="524" fill="#b5cbda" font-size="15" text-anchor="middle" font-weight="400">第 8 行  ·  满足</text>
+<text x="646" y="502" fill="#f3f9fb" font-size="22" text-anchor="middle" font-weight="700">45.000</text>
+<text x="646" y="524" fill="#b5cbda" font-size="15" text-anchor="middle" font-weight="400">第 9 行  ·  满足</text>
+<text x="892" y="502" fill="#ff9184" font-size="22" text-anchor="middle" font-weight="700">7.728</text>
+<text x="892" y="524" fill="#ff9184" font-size="15" text-anchor="middle" font-weight="400">第 10 行  ·  不足</text>
+<text x="1084" y="509" fill="#ff9184" font-size="21" text-anchor="middle" font-weight="700">拦截</text>
+<text x="38" y="577" fill="#b5cbda" font-size="17" text-anchor="start" font-weight="400">每类列出最近异网对象的源文件行号。净距显示到小数点后三位，判定使用舍入前的距离。</text>
+<text x="38" y="606" fill="#b5cbda" font-size="18" text-anchor="start" font-weight="400">仅做局部试算，不生成 PCB 副本。仍需核对回流、线长、板边和整板 DRC。</text>
+</svg>

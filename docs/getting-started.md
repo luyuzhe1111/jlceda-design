@@ -1,6 +1,69 @@
 # 安装、第一次运行与故障排查
 
-本指南以 Codex 为例。所有终端示例从同时包含 `README.md`、`jlceda-design`、`examples` 和 `tests` 的目录运行。若整个项目存放在仓库的 `skills/` 下，先进入该目录。下文用 `python` 表示 Python 3.9 或更新版本，按环境可替换为 `python3` 或 `py -3`。
+本指南以 Codex 为例。除标明在技能目录执行的命令外，终端示例从同时包含 `README.md`、`jlceda-design`、`examples` 和 `tests` 的目录运行。若整个项目存放在仓库的 `skills/` 下，先进入该目录。下文用 `python` 表示 Python 3.9 或更新版本，按环境可替换为 `python3` 或 `py -3`。
+
+## 解压后先试跑
+
+在含 `SKILL.md` 的 `jlceda-design` 目录打开终端。这一步只需要 Python 3.9+，无需完整仓库、第三方 Python 包或嘉立创客户端。
+
+```sh
+python -B scripts/selftest.py
+```
+
+预期 **PASS 3/3**。脚本检查随包必需文件、入口名称、描述和 Python 语法，随后读取 `assets/selftest/` 的独立教学样例。它不会扫描工作工程、联网、调用 CLI 或写入设计文件。加 `--json` 可获取结构化结果。
+
+| 阶段 | 已知结果 | 失败时先查 |
+|---|---|---|
+| package | 找到必需文件并通过基础检查 | 重新解压整个目录，检查丢失文件、入口和解压层级 |
+| schematic | LED_A 从下方绕开 GND，长 36、4 个折点、0 处交叉 | neighbor.esch2、reroute.json 是否原样保留 LF 换行 |
+| handoff | 只有 D1.2 在图板上共同误接 GND | 三份 CSV 是否完整，别把预设错误改成正常值 |
+| pcb | 示例条件下 12、13、14 mil 可选，16 mil 净距不足 | widths.epcb2、change.json、budget.json 是否来自同一版 |
+
+出现 FAIL 时，脚本给出失败阶段，退出 1。三个样例是独立测试，不构成同一块板。自检通过仅说明这套脚本能复现教学结果。Codex 是否发现技能、官方 CLI 兼容性、真实图板连通和 DRC 仍需另验。
+
+想看第一项的路径，可在含 `SKILL.md` 的目录运行下面的命令。它只创建一个新的 `local-preview-route.svg` 文件，用浏览器打开即可对比原始直线与拟改路线。再次生成时请换用新的文件名。如果技能目录只读，请将输出改为可写目录下的新路径。
+
+```sh
+python -B scripts/preview.py route assets/selftest/neighbor.esch2 assets/selftest/reroute.json local-preview-route.svg --json
+```
+
+要给原线新增一个测试点支路，可在同一目录先看[三图对照](images/preview-tee.svg)。第 8 行邻线与参考支路重合，避障后接点向右移动 8 个原理图坐标单位。该命令只创建预览图，不需要客户端。
+
+```sh
+python -B scripts/preview.py tee assets/selftest/tee-neighbor.esch2 assets/selftest/tee-order.json local-preview-tee.svg --json
+```
+
+同一个目录下也可生成独立贴片焊盘的净距预览。教学样例给定 8 mil 下限，图上会看到加宽后只剩 7 mil。`below=true` 表示净距不足，退出 0 只表示 SVG 已生成。
+
+```sh
+python -B scripts/preview.py smd assets/selftest/pads.epcb2 assets/selftest/change.json local-preview-smd.svg --minimum-mil 8 --json
+```
+
+要比较多档 PCB 倒角，执行下列命令生成[退距对照图](images/preview-chamfer.svg)。原目标 30 mil 时第 10 行焊盘净距不足，命令仍可出图。判读时看 `target_status` 及各档 `nearest`，不要只看退出码。
+
+```sh
+python -B scripts/preview.py chamfer assets/selftest/corner-pad.epcb2 assets/selftest/cut-pad-30.json local-preview-chamfer.svg --alternatives-mil 15 20 25 29 --json
+```
+
+只有一份图板导出时，可先检查同一网络是否还涉及其他器件。下例预期退出 1，提示 USB_DP 只涉及 J1 的两个脚。查看[图解](images/usb-peers.svg)和[后续复验](../jlceda-design/references/checks.md#查找只涉及一个位号的多脚网)。
+
+```sh
+python -B scripts/check.py endpoints assets/selftest/usb-pads.json --physical --device-peers
+```
+
+只想核实部分接口时，在同一目录运行下列命令。[图中](images/spi-links.svg)三组引脚修正后均匹配，输出 `matched_groups_count=3`，另有 4 脚未参与检查。[准备自己的分组表](../jlceda-design/references/checks.md#按指定引脚分组核对接口)
+
+```sh
+python -B scripts/check.py links assets/selftest/spi-links.csv assets/selftest/spi-fixed-pads.json --physical
+```
+
+在同一目录下可用以下命令生成[接口分组报告](images/links-report.png)。这是预设错接样例，退出 1。打开新生成的 `local-spi-map.html`，搜索 SCK 可查看时钟和数据线之间的错接。已有同名输出时请选新文件名。
+
+```sh
+python -B scripts/check.py links assets/selftest/spi-links.csv assets/selftest/spi-pads.json --physical --limit 0 --html local-spi-map.html
+```
+
+下面的仓库示例请回到包含 `jlceda-design` 文件夹的上一级目录运行。
 
 ## 1. 选择需要的能力
 
@@ -9,6 +72,7 @@
 | 读设计规则、跟着教程学习 | Markdown 阅读器或 GitHub 网页 | 无需安装技能 |
 | 本地比网表、检查接线、算压降和时延 | Python 3.9+ 标准库及完整脚本目录 | 无需打开 EDA 或提供账号 |
 | 在 Codex 中按任务调用技能 | 让 Codex 能发现完整 `jlceda-design` 目录 | 不强制安装其他 PCB 技能 |
+| 校验 .esch2 / .epcb2、审查单线改版 | Python 3.9+ 和带 `format validate` 的专业版 CLI | 无需运行编辑器会话，见[原生样例](../examples/native/README.md) |
 | 通过客户端操作工程 | 桌面专业版、官方 CLI、可用会话、可访问的目标工程 | 官方 CLI 路线无需另起旧扩展桥 |
 | 维护与测试 | Python，另备 Node.js 18+ 运行 JS 测试 | 单元测试不连接真实编辑器 |
 
@@ -18,6 +82,8 @@
 python --version
 python jlceda-design/scripts/check.py nets examples/led/expected.csv examples/led/readback.enet
 ```
+
+在完整仓库运行 `python -B verify.py --offline` 可一次检查 52 个离线用例，预期 PASS 52/52。单独安装包自带上述自检用例，完整验收器和其余教学工程在仓库中。要试用可筛选的本地报告，见[LED 教程](../examples/led/README.md#9-生成可筛选的离线报告)。
 
 ## 2. 安装到 Codex
 

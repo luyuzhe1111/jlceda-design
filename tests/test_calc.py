@@ -20,6 +20,33 @@ class TestCalc(unittest.TestCase):
         self.assertEqual(result.returncode, 0, result.stderr)
         return json.loads(result.stdout)
 
+    def test_i2c_asymmetric_shunts(self):
+        args = ["i2c", "--signal", "SDA", "--vmax-v", "3.6", "--vol-v", "0.4",
+                "--sink-ma", "3", "--cap-pf", "100", "--rise-ns", "300"]
+        r = self.run_cli(*args, "--pullup", "3000,10", "--pullup", "6000,5")
+        self.assertAlmostEqual(r["low_ohm"], 2700*5700/8400)
+        self.assertAlmostEqual(r["high_ohm"], 3300*6300/9600)
+        self.assertAlmostEqual(r["rise_ns"], 0.08472978603872*r["high_ohm"])
+        self.assertAlmostEqual(r["sink_at_vol_ma"], 3200/r["low_ohm"])
+        self.assertEqual(r["status"], "positive_margins")
+
+    def test_i2c_boundary_and_empty_window(self):
+        for cap, issues in [("100", ["sink_boundary"]), ("500", ["no_window", "sink_boundary", "rise"])]:
+            result = subprocess.run([sys.executable, "-I", str(SCRIPT), "i2c", "--signal", "SCL",
+                                     "--vmax-v", "3.4", "--vol-v", "0.4", "--sink-ma", "3",
+                                     "--cap-pf", cap, "--rise-ns", "300", "--pullup", "1000,0"],
+                                    capture_output=True, timeout=10)
+            self.assertEqual(result.returncode, 1)
+            self.assertEqual(json.loads(result.stdout)["issues"], issues)
+
+    def test_i2c_invalid_input(self):
+        base = ["i2c", "--signal", "SCL", "--vmax-v", "3.6", "--vol-v", "0.4",
+                "--sink-ma", "3", "--cap-pf", "100", "--rise-ns", "300"]
+        self.run_cli(*base, fail=True)
+        for bad in ("2200,100", "0,1", "2000,-1", "NaN,5", "2k,5"):
+            self.run_cli(*base, "--pullup", bad, fail=True)
+        self.run_cli(*base, "--pullup", "2200,5", "--vol-v", "3.6", fail=True)
+
     def test_copper_series(self):
         data = self.run_cli("copper", "--amps", "2", "--temp-c", "20",
                             "--section", "50,2,50", "--section", "25,1,50",

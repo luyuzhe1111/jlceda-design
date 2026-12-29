@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="510" viewBox="0 0 1100 510" role="img" aria-labelledby="title">
+<title id="title">I²C 上拉阻值的容差与允许范围</title>
+<style>text{font-family:"Microsoft YaHei","Noto Sans CJK SC",sans-serif;fill:#172f49} .hint{font-size:17px;fill:#486078} .bold{font-weight:700;font-size:20px}</style>
+<rect width="1100" height="510" rx="18" fill="#f2f6f9"/>
+<text x="34" y="52" font-size="30" font-weight="700">I²C 上拉怎么选？先看并联，再看容差</text>
+<text class="hint" x="36" y="91">教学参数　3.6 V 电源上限　 /　 0.4 V 时可灌 3 mA　 /　 100 pF 总电容　 /　 300 ns 上升时间上限</text>
+<rect x="30" y="117" width="1040" height="319" rx="12" fill="#fff"/>
+<rect x="433" y="167" width="347" height="209" fill="#dcf3ec"/><text x="606" y="151" text-anchor="middle" style="fill:#00685f" class="bold">允许范围 1067 至 3541 Ω</text>
+<path d="M284 167v209" stroke="#c4d2dc" stroke-dasharray="5 5"/><text x="284" y="408" class="hint" text-anchor="middle">0</text>
+<path d="M424 167v209" stroke="#c4d2dc" stroke-dasharray="5 5"/><text x="424" y="408" class="hint" text-anchor="middle">1000</text>
+<path d="M564 167v209" stroke="#c4d2dc" stroke-dasharray="5 5"/><text x="564" y="408" class="hint" text-anchor="middle">2000</text>
+<path d="M704 167v209" stroke="#c4d2dc" stroke-dasharray="5 5"/><text x="704" y="408" class="hint" text-anchor="middle">3000</text>
+<path d="M844 167v209" stroke="#c4d2dc" stroke-dasharray="5 5"/><text x="844" y="408" class="hint" text-anchor="middle">4000</text>
+<path d="M984 167v209" stroke="#c4d2dc" stroke-dasharray="5 5"/><text x="984" y="408" class="hint" text-anchor="middle">5000</text>
+<text x="1030" y="408" class="hint">Ω</text>
+<text x="53" y="199" class="bold">SDA　双 1.8 kΩ 并联</text>
+<text x="53" y="224" class="hint" style="fill:#b73931">灌电流超出 0.743 mA</text>
+<path d="M404 202H416" stroke="#b73931" stroke-width="9"/>
+<path d="M404 190v24 M416 190v24" stroke="#b73931" stroke-width="3"/>
+<text x="431" y="208" class="hint" text-anchor="start" style="fill:#b73931">855–945 Ω</text>
+<text x="53" y="269" class="bold">SCL　单 4.7 kΩ</text>
+<text x="53" y="294" class="hint" style="fill:#af5700">上升超时 118.14 ns</text>
+<path d="M909 272H975" stroke="#af5700" stroke-width="9"/>
+<path d="M909 260v24 M975 260v24" stroke="#af5700" stroke-width="3"/>
+<text x="894" y="278" class="hint" text-anchor="end" style="fill:#af5700">4465–4935 Ω</text>
+<text x="53" y="339" class="bold">SCL　单 2.2 kΩ</text>
+<text x="53" y="364" class="hint" style="fill:#007865">两项均有余量</text>
+<path d="M577 342H607" stroke="#007865" stroke-width="9"/>
+<path d="M577 330v24 M607 330v24" stroke="#007865" stroke-width="3"/>
+<text x="622" y="348" class="hint" text-anchor="start" style="fill:#007865">2090–2310 Ω</text>
+<text x="36" y="478" class="hint">色条表示 ±5% 容差下的等效阻值。仅适用于同电源、无源上拉的单段总线，需另外核实漏电、电平和波形。</text></svg>

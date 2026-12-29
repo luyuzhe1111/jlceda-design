@@ -1,0 +1,100 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 546" width="1200" height="546" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" role="img">
+<title>原理图 T 接方案对照</title><desc>源文件第 5 行  ·  同比例  ·  Y 向上  ·  单位 0.01 英寸</desc>
+<rect width="1200" height="546" rx="20" fill="#071926"/>
+<defs><pattern id="grid" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.1" fill="#244254"/></pattern></defs>
+<text x="38" y="54" fill="#f3f9fb" font-size="31" text-anchor="start" font-weight="700">原理图 T 接方案对照</text>
+<text x="38" y="92" fill="#b5cbda" font-size="19" text-anchor="start" font-weight="400">源文件第 5 行  ·  同比例  ·  Y 向上  ·  单位 0.01 英寸</text>
+<text x="1160" y="52" fill="#5de3ba" font-size="19" text-anchor="end" font-weight="700">JLCEDA  /  改版预览</text>
+<text x="1160" y="92" fill="#b5cbda" font-size="18" text-anchor="end" font-weight="400">蓝色主线　绿色支线　黄色邻线　实心点为接点</text>
+<g transform="translate(36 119)"><rect width="364" height="344" rx="15" fill="#0f2a3b"/><rect x="14" y="48" width="336" height="245" fill="url(#grid)"/>
+<text x="19" y="34" fill="#f3f9fb" font-size="19" text-anchor="start" font-weight="700">01   原始图页</text>
+<text x="182" y="323" fill="#b5cbda" font-size="18" text-anchor="middle" font-weight="700">待接第三脚   ·   窗内邻线 1 段</text>
+<rect x="92.2353" y="61.0000" width="179.5294" height="218.0000" fill="none" stroke="#456578"/>
+<rect x="92.2353" y="195.6471" width="19.2353" height="38.4706" fill="#324b60" fill-opacity="0.78"/>
+<rect x="252.5294" y="195.6471" width="19.2353" height="38.4706" fill="#324b60" fill-opacity="0.78"/>
+<rect x="162.7647" y="61.0000" width="38.4706" height="19.2353" fill="#324b60" fill-opacity="0.78"/>
+<rect x="156.3529" y="189.2353" width="51.2941" height="70.5294" fill="#324b60" fill-opacity="0.78"/>
+<rect x="162.7647" y="118.7059" width="38.4706" height="38.4706" fill="#324b60" fill-opacity="0.78"/>
+<rect x="92.2353" y="202.0588" width="12.8235" height="25.6471" fill="#1c3548" stroke="#aec4d5" stroke-dasharray="4 3"/>
+<rect x="258.9412" y="202.0588" width="12.8235" height="25.6471" fill="#1c3548" stroke="#aec4d5" stroke-dasharray="4 3"/>
+<rect x="169.1765" y="61.0000" width="25.6471" height="12.8235" fill="#1c3548" stroke="#aec4d5" stroke-dasharray="4 3"/>
+<rect x="162.7647" y="195.6471" width="38.4706" height="57.7059" fill="#1c3548" stroke="#aec4d5" stroke-dasharray="4 3"/>
+<rect x="169.1765" y="125.1176" width="25.6471" height="25.6471" fill="#1c3548" stroke="#aec4d5" stroke-dasharray="4 3"/>
+<line x1="117.88235" y1="214.88235" x2="246.11765" y2="214.88235" stroke="#64c9ff" stroke-width="4.00000" stroke-linecap="round"/>
+<line x1="156.35294" y1="144.35294" x2="156.35294" y2="118.70588" stroke="#ffca6b" stroke-width="3.00000" stroke-linecap="round"/>
+<circle cx="117.88235" cy="214.88235" r="4.80000" fill="#64c9ff"/>
+<circle cx="117.88235" cy="214.88235" r="2.50000" fill="#0f2a3b"/>
+<circle cx="246.11765" cy="214.88235" r="4.80000" fill="#64c9ff"/>
+<circle cx="246.11765" cy="214.88235" r="2.50000" fill="#0f2a3b"/>
+<circle cx="182.00000" cy="86.64706" r="4.80000" fill="#5de3ba"/>
+<circle cx="182.00000" cy="86.64706" r="2.50000" fill="#0f2a3b"/>
+</g>
+<g transform="translate(418 119)"><rect width="364" height="344" rx="15" fill="#0f2a3b"/><rect x="14" y="48" width="336" height="245" fill="url(#grid)"/>
+<text x="19" y="34" fill="#f3f9fb" font-size="19" text-anchor="start" font-weight="700">02   未避邻线</text>
+<text x="345" y="34" fill="#ff9184" font-size="17" text-anchor="end" font-weight="400">(56, 46)</text>
+<text x="182" y="323" fill="#ff9184" font-size="18" text-anchor="middle" font-weight="700">邻线冲突 1 段</text>
+<rect x="92.2353" y="61.0000" width="179.5294" height="218.0000" fill="none" stroke="#456578"/>
+<rect x="92.2353" y="195.6471" width="19.2353" height="38.4706" fill="#324b60" fill-opacity="0.78"/>
+<rect x="252.5294" y="195.6471" width="19.2353" height="38.4706" fill="#324b60" fill-opacity="0.78"/>
+<rect x="162.7647" y="61.0000" width="38.4706" height="19.2353" fill="#324b60" fill-opacity="0.78"/>
+<rect x="156.3529" y="189.2353" width="51.2941" height="70.5294" fill="#324b60" fill-opacity="0.78"/>
+<rect x="162.7647" y="118.7059" width="38.4706" height="38.4706" fill="#324b60" fill-opacity="0.78"/>
+<rect x="92.2353" y="202.0588" width="12.8235" height="25.6471" fill="#1c3548" stroke="#aec4d5" stroke-dasharray="4 3"/>
+<rect x="258.9412" y="202.0588" width="12.8235" height="25.6471" fill="#1c3548" stroke="#aec4d5" stroke-dasharray="4 3"/>
+<rect x="169.1765" y="61.0000" width="25.6471" height="12.8235" fill="#1c3548" stroke="#aec4d5" stroke-dasharray="4 3"/>
+<rect x="162.7647" y="195.6471" width="38.4706" height="57.7059" fill="#1c3548" stroke="#aec4d5" stroke-dasharray="4 3"/>
+<rect x="169.1765" y="125.1176" width="25.6471" height="25.6471" fill="#1c3548" stroke="#aec4d5" stroke-dasharray="4 3"/>
+<line x1="117.88235" y1="214.88235" x2="143.52941" y2="214.88235" stroke="#64c9ff" stroke-width="4.00000" stroke-linecap="round"/>
+<line x1="143.52941" y1="214.88235" x2="143.52941" y2="176.41176" stroke="#64c9ff" stroke-width="4.00000" stroke-linecap="round"/>
+<line x1="143.52941" y1="176.41176" x2="156.35294" y2="176.41176" stroke="#64c9ff" stroke-width="4.00000" stroke-linecap="round"/>
+<line x1="156.35294" y1="176.41176" x2="233.29412" y2="176.41176" stroke="#64c9ff" stroke-width="4.00000" stroke-linecap="round"/>
+<line x1="233.29412" y1="176.41176" x2="233.29412" y2="214.88235" stroke="#64c9ff" stroke-width="4.00000" stroke-linecap="round"/>
+<line x1="233.29412" y1="214.88235" x2="246.11765" y2="214.88235" stroke="#64c9ff" stroke-width="4.00000" stroke-linecap="round"/>
+<line x1="182.00000" y1="86.64706" x2="182.00000" y2="112.29412" stroke="#5de3ba" stroke-width="4.00000" stroke-linecap="round"/>
+<line x1="182.00000" y1="112.29412" x2="156.35294" y2="112.29412" stroke="#5de3ba" stroke-width="4.00000" stroke-linecap="round"/>
+<line x1="156.35294" y1="112.29412" x2="156.35294" y2="176.41176" stroke="#5de3ba" stroke-width="4.00000" stroke-linecap="round"/>
+<line x1="156.35294" y1="144.35294" x2="156.35294" y2="118.70588" stroke="#ff9184" stroke-width="12.00000" stroke-linecap="round"/>
+<line x1="156.35294" y1="144.35294" x2="156.35294" y2="118.70588" stroke="#ffca6b" stroke-width="3.00000" stroke-linecap="round"/>
+<circle cx="117.88235" cy="214.88235" r="4.80000" fill="#64c9ff"/>
+<circle cx="117.88235" cy="214.88235" r="2.50000" fill="#0f2a3b"/>
+<circle cx="246.11765" cy="214.88235" r="4.80000" fill="#64c9ff"/>
+<circle cx="246.11765" cy="214.88235" r="2.50000" fill="#0f2a3b"/>
+<circle cx="182.00000" cy="86.64706" r="4.80000" fill="#5de3ba"/>
+<circle cx="182.00000" cy="86.64706" r="2.50000" fill="#0f2a3b"/>
+<circle cx="156.35294" cy="176.41176" r="5.00000" fill="#f3f9fb"/>
+</g>
+<g transform="translate(800 119)"><rect width="364" height="344" rx="15" fill="#0f2a3b"/><rect x="14" y="48" width="336" height="245" fill="url(#grid)"/>
+<text x="19" y="34" fill="#f3f9fb" font-size="19" text-anchor="start" font-weight="700">03   避障方案</text>
+<text x="345" y="34" fill="#5de3ba" font-size="17" text-anchor="end" font-weight="400">(64, 46)</text>
+<text x="182" y="323" fill="#5de3ba" font-size="18" text-anchor="middle" font-weight="700">主线长 32   ·   支线长 18</text>
+<rect x="92.2353" y="61.0000" width="179.5294" height="218.0000" fill="none" stroke="#456578"/>
+<rect x="92.2353" y="195.6471" width="19.2353" height="38.4706" fill="#324b60" fill-opacity="0.78"/>
+<rect x="252.5294" y="195.6471" width="19.2353" height="38.4706" fill="#324b60" fill-opacity="0.78"/>
+<rect x="162.7647" y="61.0000" width="38.4706" height="19.2353" fill="#324b60" fill-opacity="0.78"/>
+<rect x="156.3529" y="189.2353" width="51.2941" height="70.5294" fill="#324b60" fill-opacity="0.78"/>
+<rect x="162.7647" y="118.7059" width="38.4706" height="38.4706" fill="#324b60" fill-opacity="0.78"/>
+<rect x="92.2353" y="202.0588" width="12.8235" height="25.6471" fill="#1c3548" stroke="#aec4d5" stroke-dasharray="4 3"/>
+<rect x="258.9412" y="202.0588" width="12.8235" height="25.6471" fill="#1c3548" stroke="#aec4d5" stroke-dasharray="4 3"/>
+<rect x="169.1765" y="61.0000" width="25.6471" height="12.8235" fill="#1c3548" stroke="#aec4d5" stroke-dasharray="4 3"/>
+<rect x="162.7647" y="195.6471" width="38.4706" height="57.7059" fill="#1c3548" stroke="#aec4d5" stroke-dasharray="4 3"/>
+<rect x="169.1765" y="125.1176" width="25.6471" height="25.6471" fill="#1c3548" stroke="#aec4d5" stroke-dasharray="4 3"/>
+<line x1="117.88235" y1="214.88235" x2="143.52941" y2="214.88235" stroke="#64c9ff" stroke-width="4.00000" stroke-linecap="round"/>
+<line x1="143.52941" y1="214.88235" x2="143.52941" y2="176.41176" stroke="#64c9ff" stroke-width="4.00000" stroke-linecap="round"/>
+<line x1="143.52941" y1="176.41176" x2="207.64706" y2="176.41176" stroke="#64c9ff" stroke-width="4.00000" stroke-linecap="round"/>
+<line x1="207.64706" y1="176.41176" x2="233.29412" y2="176.41176" stroke="#64c9ff" stroke-width="4.00000" stroke-linecap="round"/>
+<line x1="233.29412" y1="176.41176" x2="233.29412" y2="214.88235" stroke="#64c9ff" stroke-width="4.00000" stroke-linecap="round"/>
+<line x1="233.29412" y1="214.88235" x2="246.11765" y2="214.88235" stroke="#64c9ff" stroke-width="4.00000" stroke-linecap="round"/>
+<line x1="182.00000" y1="86.64706" x2="182.00000" y2="112.29412" stroke="#5de3ba" stroke-width="4.00000" stroke-linecap="round"/>
+<line x1="182.00000" y1="112.29412" x2="207.64706" y2="112.29412" stroke="#5de3ba" stroke-width="4.00000" stroke-linecap="round"/>
+<line x1="207.64706" y1="112.29412" x2="207.64706" y2="176.41176" stroke="#5de3ba" stroke-width="4.00000" stroke-linecap="round"/>
+<line x1="156.35294" y1="144.35294" x2="156.35294" y2="118.70588" stroke="#ffca6b" stroke-width="3.00000" stroke-linecap="round"/>
+<circle cx="117.88235" cy="214.88235" r="4.80000" fill="#64c9ff"/>
+<circle cx="117.88235" cy="214.88235" r="2.50000" fill="#0f2a3b"/>
+<circle cx="246.11765" cy="214.88235" r="4.80000" fill="#64c9ff"/>
+<circle cx="246.11765" cy="214.88235" r="2.50000" fill="#0f2a3b"/>
+<circle cx="182.00000" cy="86.64706" r="4.80000" fill="#5de3ba"/>
+<circle cx="182.00000" cy="86.64706" r="2.50000" fill="#0f2a3b"/>
+<circle cx="207.64706" cy="176.41176" r="5.00000" fill="#f3f9fb"/>
+</g>
+<text x="38" y="512" fill="#b5cbda" font-size="18" text-anchor="start" font-weight="400">留距 1。红色标出参考方案冲突的可见邻线。仅预览导线与指定障碍，未修改工程，仍需核实引脚、网表与 ERC。</text>
+</svg>

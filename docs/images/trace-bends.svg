@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 652" width="1080" height="652" role="img" aria-labelledby="title desc">
+<title id="title">PCB 外层走线的内角复查</title>
+<desc id="desc">上行顶层电源线，下行底层地线。左列两层在同一坐标分别出现直角和锐角。右列示例保留端点，每条路径改为两个内角 135 度的折点。</desc>
+<defs><pattern id="dots" width="20" height="20" patternUnits="userSpaceOnUse"><circle cx="10" cy="10" r="1.3" fill="#cedae1"/></pattern></defs>
+<style>
+text { font-family:"Microsoft YaHei","Noto Sans CJK SC",sans-serif;fill:#102f46 }
+.top {fill:white;font-size:28px;font-weight:700}
+.note {font-size:16px;fill:#456275}
+.route {stroke-width:8;stroke-linecap:round;stroke-linejoin:round;fill:none}
+</style>
+<rect width="1080" height="652" rx="18" fill="#eff4f7"/>
+<path d="M0 0H1080V86H0Z" fill="#102f46"/>
+<text class="top" x="32" y="54">PCB 走线转角复查</text>
+<text x="1048" y="52" text-anchor="end" style="font-size:18px;fill:#a9ded8">同一坐标 (300, 200) mil　·　分层判断</text>
+<g font-size="20" font-weight="700">
+<text x="34" y="128">网络与层别</text>
+<text x="242" y="128">原始走线</text>
+<text x="660" y="128">保留端点的另一种走法</text>
+</g>
+<text x="34" y="233" font-weight="700" font-size="23">VCC_3V3</text>
+<text x="34" y="267" font-size="18">01　顶层</text>
+<rect x="216" y="148" width="410" height="212" rx="12" fill="white"/>
+<rect x="216" y="148" width="217" height="212" rx="12" fill="url(#dots)"/>
+<path class="route" stroke="#bb4a20" d="M248 330L408 330"/>
+<path class="route" stroke="#bb4a20" d="M408 330L408 170"/>
+<circle cx="248" cy="330" r="7" fill="white" stroke="#12384e" stroke-width="3"/>
+<circle cx="408" cy="330" r="11" fill="none" stroke="#bb4a20" stroke-width="1.6"/>
+<path d="M374 330h0v-34h34" stroke="#bb4a20" fill="none" stroke-width="2.5"/>
+<circle cx="408" cy="170" r="7" fill="white" stroke="#12384e" stroke-width="3"/>
+<text x="450" y="241" font-size="22" font-weight="700" style="fill:#bb4a20">90° 直角</text>
+<text x="450" y="275" class="note">第 5、6 行</text>
+<rect x="634" y="148" width="410" height="212" rx="12" fill="white"/>
+<rect x="634" y="148" width="217" height="212" rx="12" fill="url(#dots)"/>
+<path class="route" stroke="#077968" d="M666 330L786 330"/>
+<path class="route" stroke="#077968" d="M786 330L826 290"/>
+<path class="route" stroke="#077968" d="M826 290L826 170"/>
+<circle cx="666" cy="330" r="7" fill="white" stroke="#12384e" stroke-width="3"/>
+<circle cx="786" cy="330" r="11" fill="none" stroke="#077968" stroke-width="1.6"/>
+<circle cx="826" cy="290" r="11" fill="none" stroke="#077968" stroke-width="1.6"/>
+<circle cx="826" cy="170" r="7" fill="white" stroke="#12384e" stroke-width="3"/>
+<text x="868" y="241" font-size="22" font-weight="700" style="fill:#077968">135° × 2</text>
+<text x="868" y="275" class="note">每次转向 45°</text>
+<text x="34" y="455" font-weight="700" font-size="23">GND</text>
+<text x="34" y="489" font-size="18">02　底层</text>
+<rect x="216" y="370" width="410" height="212" rx="12" fill="white"/>
+<rect x="216" y="370" width="217" height="212" rx="12" fill="url(#dots)"/>
+<path class="route" stroke="#bb4a20" d="M408 511L248 511"/>
+<path class="route" stroke="#bb4a20" d="M328 431L408 511"/>
+<circle cx="408" cy="511" r="11" fill="none" stroke="#bb4a20" stroke-width="1.6"/>
+<path d="M360 511a48 48 0 0 1 14.059 -33.941" stroke="#bb4a20" fill="none" stroke-width="2.5"/>
+<circle cx="248" cy="511" r="7" fill="white" stroke="#12384e" stroke-width="3"/>
+<circle cx="328" cy="431" r="7" fill="white" stroke="#12384e" stroke-width="3"/>
+<text x="450" y="463" font-size="22" font-weight="700" style="fill:#bb4a20">45° 锐角</text>
+<text x="450" y="497" class="note">第 8、9 行</text>
+<rect x="634" y="370" width="410" height="212" rx="12" fill="white"/>
+<rect x="634" y="370" width="217" height="212" rx="12" fill="url(#dots)"/>
+<path class="route" stroke="#077968" d="M706 511L666 511"/>
+<path class="route" stroke="#077968" d="M746 471L706 511"/>
+<path class="route" stroke="#077968" d="M746 431L746 471"/>
+<circle cx="706" cy="511" r="11" fill="none" stroke="#077968" stroke-width="1.6"/>
+<circle cx="666" cy="511" r="7" fill="white" stroke="#12384e" stroke-width="3"/>
+<circle cx="746" cy="471" r="11" fill="none" stroke="#077968" stroke-width="1.6"/>
+<circle cx="746" cy="431" r="7" fill="white" stroke="#12384e" stroke-width="3"/>
+<text x="868" y="463" font-size="22" font-weight="700" style="fill:#077968">135° × 2</text>
+<text x="868" y="497" class="note">每次转向 45°</text>
+<text x="34" y="624" class="note">教学数据按同一比例绘制，Y 轴向上。空心圆标两端，细圈标折点。图外的三路分支单列复查。</text>
+</svg>

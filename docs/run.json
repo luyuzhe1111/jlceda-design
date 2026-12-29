@@ -1,0 +1,482 @@
+{
+  "started": "2026-12-23T05:18:46.416449+00:00",
+  "python": "3.13.9",
+  "platform": "Windows",
+  "cli": "JLCEDA Pro 4.1.128.eafc08c8",
+  "cases": [
+    {
+      "case": "A4",
+      "command": [
+        "python",
+        "-B",
+        "jlceda-design/scripts/check.py",
+        "handoff",
+        "examples/led/expected.csv",
+        "examples/led/wrong.csv",
+        "examples/led/pcb-wrong.csv"
+      ],
+      "expected_exit": 1,
+      "actual_exit": 1,
+      "passed": true,
+      "result": {
+        "expected_pins": 6,
+        "schematic_pins": 6,
+        "pcb_pins": 6,
+        "union_pins": 6,
+        "matching_pins": 5,
+        "blank_pins_count": 0,
+        "differences_count": 1,
+        "differences_sample": [
+          {
+            "ref": "D1",
+            "pin": "2",
+            "expected": "LED_A",
+            "schematic": "GND",
+            "pcb": "GND",
+            "type": "shared_deviation"
+          }
+        ],
+        "pcb_only": 0,
+        "schematic_only": 0,
+        "shared_deviation": 1,
+        "all_different": 0,
+        "match": false,
+        "mode": "handoff"
+      }
+    },
+    {
+      "case": "A5",
+      "command": [
+        "python",
+        "-B",
+        "jlceda-design/scripts/check.py",
+        "bounds",
+        "examples/placement/pcb.json"
+      ],
+      "expected_exit": 1,
+      "actual_exit": 1,
+      "passed": true,
+      "result": {
+        "kind": "pcb",
+        "unit": "mm",
+        "item_count": 4,
+        "keepout_count": 1,
+        "geometry_ok": false,
+        "errors_count": 1,
+        "errors_sample": [
+          {
+            "code": "KEEPOUT",
+            "objects": [
+              "R1",
+              "H1_TOOL"
+            ],
+            "touch": false,
+            "box": [
+              "42",
+              "23",
+              "43",
+              "25"
+            ]
+          }
+        ],
+        "mode": "bounds"
+      }
+    },
+    {
+      "case": "A6",
+      "command": [
+        "python",
+        "-B",
+        "jlceda-design/scripts/check.py",
+        "assembly",
+        "examples/led/bom.csv",
+        "examples/led/cpl.csv",
+        "--fitted",
+        "examples/led/fitted.csv"
+      ],
+      "expected_exit": 0,
+      "actual_exit": 0,
+      "passed": true,
+      "result": {
+        "bom_refs": 3,
+        "placement_refs": 3,
+        "shared_refs": 3,
+        "supplier_parts_compared": 3,
+        "coordinate_unit": "mm",
+        "exclusions_count": 0,
+        "differences_count": 0,
+        "fitted_refs": 3,
+        "fitted_part_checked": 3,
+        "match": true,
+        "mode": "assembly"
+      }
+    },
+    {
+      "case": "A7.before",
+      "command": [
+        "python",
+        "-B",
+        "jlceda-design/scripts/calc.py",
+        "copper",
+        "--amps",
+        "1",
+        "--temp-c",
+        "60",
+        "--section",
+        "10.16,0.254,35"
+      ],
+      "expected_exit": 0,
+      "actual_exit": 0,
+      "passed": true,
+      "result": {
+        "mOhm": 22.8014688,
+        "mV": 22.8014688,
+        "W": 0.0228014688,
+        "min_area_mm2": 0.00889,
+        "bottleneck_sections": [
+          1
+        ],
+        "scope": "DC estimate only, uniform copper temperature, series traces only"
+      }
+    },
+    {
+      "case": "A7.after",
+      "command": [
+        "python",
+        "-B",
+        "jlceda-design/scripts/calc.py",
+        "copper",
+        "--amps",
+        "1",
+        "--temp-c",
+        "60",
+        "--section",
+        "10.16,0.4064,35"
+      ],
+      "expected_exit": 0,
+      "actual_exit": 0,
+      "passed": true,
+      "result": {
+        "mOhm": 14.250918,
+        "mV": 14.250918,
+        "W": 0.014250918,
+        "min_area_mm2": 0.014224,
+        "bottleneck_sections": [
+          1
+        ],
+        "scope": "DC estimate only, uniform copper temperature, series traces only"
+      }
+    },
+    {
+      "case": "A1.bad",
+      "command": [
+        "python",
+        "-B",
+        "jlceda-design/scripts/native.py",
+        "validate",
+        "examples/native/orphan.esch2"
+      ],
+      "expected_exit": 1,
+      "actual_exit": 1,
+      "passed": true,
+      "result": {
+        "mode": "validate",
+        "source": "orphan.esch2",
+        "baseline": {
+          "ok": false,
+          "records": 7,
+          "errors": 1,
+          "warnings": 0,
+          "info": 1,
+          "problems": [
+            {
+              "severity": "error",
+              "code": "LINE_GROUP_DANGLING",
+              "fileLine": 5,
+              "field": "lineGroup",
+              "id": "a000000000000003"
+            },
+            {
+              "severity": "info",
+              "code": "REF_UNVERIFIABLE",
+              "fileLine": 2,
+              "field": "schematic",
+              "id": "META"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "case": "A1.fixed",
+      "command": [
+        "python",
+        "-B",
+        "jlceda-design/scripts/native.py",
+        "validate",
+        "examples/native/base.esch2"
+      ],
+      "expected_exit": 0,
+      "actual_exit": 0,
+      "passed": true,
+      "result": {
+        "mode": "validate",
+        "source": "base.esch2",
+        "baseline": {
+          "ok": true,
+          "records": 7,
+          "errors": 0,
+          "warnings": 0,
+          "info": 1,
+          "problems": [
+            {
+              "severity": "info",
+              "code": "REF_UNVERIFIABLE",
+              "fileLine": 2,
+              "field": "schematic",
+              "id": "META"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "case": "A3",
+      "command": [
+        "python",
+        "-B",
+        "jlceda-design/scripts/native.py",
+        "audit",
+        "examples/native/base.epcb2",
+        "examples/native/change.json",
+        "examples/native/drift.epcb2"
+      ],
+      "expected_exit": 1,
+      "actual_exit": 1,
+      "passed": true,
+      "result": {
+        "mode": "audit",
+        "source": "base.epcb2",
+        "baseline": {
+          "ok": true,
+          "records": 7,
+          "errors": 0,
+          "warnings": 0,
+          "info": 2,
+          "problems": [
+            {
+              "severity": "info",
+              "code": "REF_UNVERIFIABLE",
+              "fileLine": 2,
+              "field": "board",
+              "id": "META"
+            },
+            {
+              "severity": "info",
+              "code": "REF_UNVERIFIABLE",
+              "fileLine": 2,
+              "field": "parent",
+              "id": "META"
+            }
+          ]
+        },
+        "target": {
+          "document": "bbbcdef012345678",
+          "id": "b000000000000002",
+          "net": "VCC_3V3",
+          "layer": "1",
+          "from_mil": "10",
+          "to_mil": "16"
+        },
+        "candidate": {
+          "ok": true,
+          "records": 7,
+          "errors": 0,
+          "warnings": 0,
+          "info": 2,
+          "problems": [
+            {
+              "severity": "info",
+              "code": "REF_UNVERIFIABLE",
+              "fileLine": 2,
+              "field": "board",
+              "id": "META"
+            },
+            {
+              "severity": "info",
+              "code": "REF_UNVERIFIABLE",
+              "fileLine": 2,
+              "field": "parent",
+              "id": "META"
+            }
+          ]
+        },
+        "exact": false,
+        "unexpected_count": 1,
+        "unexpected": [
+          {
+            "document": "bbbcdef012345678",
+            "id": "b000000000000003",
+            "fileLine": 7,
+            "locked": true,
+            "net": "GND",
+            "fields": [
+              "width"
+            ],
+            "expected_mil": "18",
+            "actual_mil": "12"
+          }
+        ]
+      }
+    },
+    {
+      "case": "A2.write",
+      "command": [
+        "python",
+        "-B",
+        "jlceda-design/scripts/native.py",
+        "widen",
+        "examples/native/base.epcb2",
+        "examples/native/change.json",
+        "preview.epcb2"
+      ],
+      "expected_exit": 0,
+      "actual_exit": 0,
+      "passed": true,
+      "result": {
+        "mode": "widen",
+        "source": "base.epcb2",
+        "baseline": {
+          "ok": true,
+          "records": 7,
+          "errors": 0,
+          "warnings": 0,
+          "info": 2,
+          "problems": [
+            {
+              "severity": "info",
+              "code": "REF_UNVERIFIABLE",
+              "fileLine": 2,
+              "field": "board",
+              "id": "META"
+            },
+            {
+              "severity": "info",
+              "code": "REF_UNVERIFIABLE",
+              "fileLine": 2,
+              "field": "parent",
+              "id": "META"
+            }
+          ]
+        },
+        "target": {
+          "document": "bbbcdef012345678",
+          "id": "b000000000000002",
+          "net": "VCC_3V3",
+          "layer": "1",
+          "from_mil": "10",
+          "to_mil": "16"
+        },
+        "candidate": {
+          "ok": true,
+          "records": 7,
+          "errors": 0,
+          "warnings": 0,
+          "info": 2,
+          "problems": [
+            {
+              "severity": "info",
+              "code": "REF_UNVERIFIABLE",
+              "fileLine": 2,
+              "field": "board",
+              "id": "META"
+            },
+            {
+              "severity": "info",
+              "code": "REF_UNVERIFIABLE",
+              "fileLine": 2,
+              "field": "parent",
+              "id": "META"
+            }
+          ]
+        },
+        "exact": true,
+        "created": "preview.epcb2"
+      }
+    },
+    {
+      "case": "A2.read",
+      "command": [
+        "python",
+        "-B",
+        "jlceda-design/scripts/native.py",
+        "audit",
+        "examples/native/base.epcb2",
+        "examples/native/change.json",
+        "preview.epcb2"
+      ],
+      "expected_exit": 0,
+      "actual_exit": 0,
+      "passed": true,
+      "result": {
+        "mode": "audit",
+        "source": "base.epcb2",
+        "baseline": {
+          "ok": true,
+          "records": 7,
+          "errors": 0,
+          "warnings": 0,
+          "info": 2,
+          "problems": [
+            {
+              "severity": "info",
+              "code": "REF_UNVERIFIABLE",
+              "fileLine": 2,
+              "field": "board",
+              "id": "META"
+            },
+            {
+              "severity": "info",
+              "code": "REF_UNVERIFIABLE",
+              "fileLine": 2,
+              "field": "parent",
+              "id": "META"
+            }
+          ]
+        },
+        "target": {
+          "document": "bbbcdef012345678",
+          "id": "b000000000000002",
+          "net": "VCC_3V3",
+          "layer": "1",
+          "from_mil": "10",
+          "to_mil": "16"
+        },
+        "candidate": {
+          "ok": true,
+          "records": 7,
+          "errors": 0,
+          "warnings": 0,
+          "info": 2,
+          "problems": [
+            {
+              "severity": "info",
+              "code": "REF_UNVERIFIABLE",
+              "fileLine": 2,
+              "field": "board",
+              "id": "META"
+            },
+            {
+              "severity": "info",
+              "code": "REF_UNVERIFIABLE",
+              "fileLine": 2,
+              "field": "parent",
+              "id": "META"
+            }
+          ]
+        },
+        "exact": true
+      }
+    }
+  ]
+}

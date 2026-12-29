@@ -52,13 +52,53 @@ def compact(v):
 def read_target(exe, args):
     types = compact(api(exe, "EDMT_EditorDocumentType"))["values"]
     params = {"kind": args.kind, "project": args.project, "document": args.document,
-              "docType": types["SCHEMATIC_PAGE" if args.kind == "sch" else "PCB"]}
+              "docType": types["SCHEMATIC_PAGE" if args.kind in ("sch", "enet") else "PCB"]}
+    if args.kind == "enet":
+        params["pcb"] = args.pcb
     js = Path(__file__).resolve().with_name("probe.js")
     value = query(exe, "invoke", "--session", args.session, "--code-file", js.as_posix(),
                   "--args", json.dumps(params, ensure_ascii=False), "--timeout", "70000")
     if any(value.get(k) != params[k] for k in ("kind", "project", "document")):
         raise ValueError("回读身份不符")
     return value
+
+
+def enet(exe, args):
+    """Export logical nets for the active schematic and its paired PCB, without saving."""
+    import schematic_snapshot
+
+    if args.report.suffix.lower() != ".json":
+        raise ValueError("请指定新的 .json 原理图快照")
+    if args.report.exists():
+        raise FileExistsError("原理图快照已存在")
+    value = read_target(exe, args)
+    if value.get("pcb") != args.pcb:
+        raise ValueError("关联 PCB 回读身份不符")
+    snapshot, pins = schematic_snapshot.project(value)
+    payload = json.dumps(snapshot, ensure_ascii=False, indent=2).encode("utf-8")+b"\n"
+    with args.report.open("xb") as fp:
+        fp.write(payload)
+    return dict(designators=len(snapshot["components"]), logical_pins=len(pins),
+                nets=len(set(pins.values()) - {""}), blank_pins=sum(not v for v in pins.values()),
+                report=str(args.report)), 0
+
+
+def pads(exe, args):
+    """Capture PCB component pads only. Keep identifiers and full nets in a local file."""
+    import pad_snapshot
+
+    if args.report.suffix.lower() != ".json":
+        raise ValueError("请指定新的 .json 快照文件")
+    value = read_target(exe, args)
+    groups = pad_snapshot.group(value)
+    blank = sum(not p["net"] for rows in groups.values() for p in rows)
+    conflicts = sum(len({p["net"] for p in rows}) > 1 for rows in groups.values())
+    with args.report.open("x", encoding="utf-8", newline="\n") as f:
+        json.dump(value, f, ensure_ascii=False, indent=2, allow_nan=False)
+        f.write("\n")
+    return dict(components=len(value["components"]), physical_pads=value["padCount"],
+                logical_pins=len(groups), repeated_pins=sum(len(g) > 1 for g in groups.values()),
+                blank_pads=blank, conflicting_pins=conflicts, report=str(args.report)), int(conflicts > 0)
 
 
 def probe(exe, args):
@@ -146,6 +186,19 @@ def main():
     st.add_argument("document", help="PCB 文档 UUID")
     st.add_argument("--expect", type=int, choices=range(2, 33, 2), help="预期铜层数")
     st.add_argument("--report", type=Path, help="另存完整叠层 JSON 到新文件")
+    pa = cmds.add_parser("pads", help="只读获取 PCB 器件焊盘编号与网络，保留同号分盘")
+    pa.set_defaults(kind="pads")
+    pa.add_argument("session")
+    pa.add_argument("project", help="工程 UUID")
+    pa.add_argument("document", help="PCB 文档 UUID")
+    pa.add_argument("report", type=Path, help="新的本地 JSON 快照")
+    net = cmds.add_parser("enet", help="只读导出原理图逻辑脚，并核对关联 PCB")
+    net.set_defaults(kind="enet")
+    net.add_argument("session")
+    net.add_argument("project", help="工程 UUID")
+    net.add_argument("document", help="当前激活的原理图图页 UUID")
+    net.add_argument("pcb", help="当前板关联的 PCB 文档 UUID")
+    net.add_argument("report", type=Path, help="新的本地 JSON 原理图快照")
     args = p.parse_args()
     try:
         exe = args.exe or shutil.which("lceda-pro") or shutil.which("easyeda-pro")
@@ -160,6 +213,10 @@ def main():
             for name in dict.fromkeys(args.names):
                 value = api(exe, name)
                 result[name] = value if args.full else compact(value)
+        elif args.cmd == "enet":
+            result, code = enet(exe, args)
+        elif args.cmd == "pads":
+            result, code = pads(exe, args)
         elif args.cmd == "stack":
             result, code = stack(exe, args)
         else:

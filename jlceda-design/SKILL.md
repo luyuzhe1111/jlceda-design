@@ -1,6 +1,6 @@
 ---
 name: jlceda-design
-description: 嘉立创 EDA 专业版（EasyEDA Pro）原理图与 PCB 设计、改版、审查。含 FPGA、RK3566/RK3588、6/8/10 层、HDI、DDR、电源、高速与制造核对。
+description: 嘉立创 EDA 专业版（EasyEDA Pro）原理图与 PCB 设计、改版、审查，含 .esch2 / .epcb2 原生校验、T 接图页副本、I²C 上拉、调试器反灌、复位时序和单线加宽复核。含 FPGA、RK3566/RK3588、6/8/10 层、HDI、DDR、电源、高速与制造核对。
 ---
 
 # 嘉立创电路设计
@@ -11,10 +11,13 @@ description: 嘉立创 EDA 专业版（EasyEDA Pro）原理图与 PCB 设计、�
 
 | 遇到的任务 | 选读 |
 |---|---|
+| 安装排错、离线试用 | 在技能目录执行 `python -B scripts/selftest.py`，预期 PASS 3/3。只验证随包样例 |
 | 新板、需求变更、选型 | [需求与规则](references/intent.md) |
+| 增量改版、保护锁定对象、原生文件校验 | [改版与复验](references/revision.md) |
 | 操作客户端、保存、恢复 | [官方 CLI](references/cli.md) |
-| 画图、改图、逐脚审查 | [原理图](references/schematic.md) |
-| 转板、摆件、布线、覆铜 | [PCB](references/layout.md) |
+| I²C 上拉、调试器反灌、复位误触发、去耦回流、双板线束 | [接口与上电复核](references/electrical.md) |
+| 画图、改图、三脚 T 接、逐脚审查 | [原理图](references/schematic.md) |
+| 转板、摆件、布线、转角检查、同层异网交叉、T 接与铜边净距、PCB 倒角、覆铜 | [PCB](references/layout.md) |
 | 高层板、BGA、HDI | [叠层与逃逸](references/stackup.md) |
 | 6/8/10 层选型 | [层分配](references/layers.md) |
 | FPGA、Bank、约束 | [FPGA](references/fpga.md) · [四表核对](references/fpga-check.md) |
@@ -22,7 +25,7 @@ description: 嘉立创 EDA 专业版（EasyEDA Pro）原理图与 PCB 设计、�
 | 变换器、大电流、PDN、隔离 | [电源](references/power.md) |
 | 差分、高速、内存 | [高速](references/speed.md) · [DDR](references/ddr.md) |
 | 晶振、精密模拟、射频 | [敏感电路](references/sensitive.md) |
-| 查外框碰撞、接线、网表、转板三方核对、BOM、坐标 | [离线检查](references/checks.md) |
+| 查外框碰撞、接线、单脚网、缺少对端、接口分组、网表、转板三方核对、引脚互换或多脚轮换、BOM、坐标 | [离线检查](references/checks.md) |
 | 投板、贴装、制造包 | [制造](references/release.md) |
 | 空片首烧、首板上电、软硬件联查、返修 | [首板与回归](references/bringup.md) |
 

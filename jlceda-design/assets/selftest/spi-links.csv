@@ -1,0 +1,7 @@
+ref,pin,group
+J3,2,clock
+U1,12,clock
+J3,3,controller-out
+U1,13,controller-out
+J3,4,controller-in
+U1,14,controller-in

@@ -1,0 +1,20 @@
+{
+  "document": "abcdef0123456789",
+  "group": "a000000000000001",
+  "id": "a000000000000003",
+  "route": {
+    "bounds": [46, 30, 74, 50],
+    "grid": 2,
+    "margin": 1,
+    "y_axis": "up",
+    "pins": [
+      {"id": "R1.2", "net": "LED_A", "x": 50, "y": 40, "side": "right"},
+      {"id": "D1.2", "net": "LED_A", "x": 70, "y": 40, "side": "left"}
+    ],
+    "avoid": [
+      {"id": "R1.body", "box": [46, 38, 48, 42]},
+      {"id": "D1.body", "box": [72, 38, 74, 42]},
+      {"id": "reserved", "box": [57, 34, 63, 43]}
+    ]
+  }
+}

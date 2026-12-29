@@ -1,0 +1,56 @@
+{
+  "jlcedaDesign": {
+    "version": 1,
+    "project": "demo-led",
+    "document": "demo-page",
+    "schematic": "demo-sch",
+    "pcb": "demo-pcb"
+  },
+  "components": {
+    "D1": {
+      "props": {
+        "Designator": "D1"
+      },
+      "pinInfoMap": {
+        "1": {
+          "number": "1",
+          "net": "GND"
+        },
+        "2": {
+          "number": "2",
+          "net": "LED_A"
+        }
+      }
+    },
+    "J1": {
+      "props": {
+        "Designator": "J1"
+      },
+      "pinInfoMap": {
+        "1": {
+          "number": "1",
+          "net": "VCC_3V3"
+        },
+        "2": {
+          "number": "2",
+          "net": "GND"
+        }
+      }
+    },
+    "R1": {
+      "props": {
+        "Designator": "R1"
+      },
+      "pinInfoMap": {
+        "1": {
+          "number": "1",
+          "net": "VCC_3V3"
+        },
+        "2": {
+          "number": "2",
+          "net": "LED_A"
+        }
+      }
+    }
+  }
+}

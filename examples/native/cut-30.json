@@ -1,0 +1,11 @@
+{
+  "document": "bbbcdef012345678",
+  "ids": ["c00000000000000a", "c00000000000000b"],
+  "net": "VCC_3V3",
+  "layer": 1,
+  "corner_mil": [300, 200],
+  "width_mil": 10,
+  "setback_mil": 30,
+  "line_gap_mil": 6,
+  "via_gap_mil": 7
+}

@@ -1,0 +1,7 @@
+{"type":"DOCHEAD","ticket":1}||{"docType":"PCB","uuid":"bbbcdef012345678","client":"0f0f0f0f0f0f0f0f"}|
+{"type":"META","id":"META","ticket":2}||{"title":"Revision Demo","source":"","zIndex":0,"board":"aaaabbbbccccdddd","parent":"aaaabbbbccccdddd"}|
+{"type":"CANVAS","id":"CANVAS","ticket":3}||{"originX":0,"originY":0,"unit":"mil","gridXSize":10,"gridYSize":10,"snapXSize":5,"snapYSize":5,"gridType":"NONE","multiGridType":"NONE","highlightValue":0.5,"layerBrightness":"NORMAL"}|
+{"type":"NET","ticket":4,"id":"[\"NET\",\"VCC_3V3\"]"}||{"netType":null,"specialColor":null,"retLine":true,"differentialName":null,"isPositiveNet":false,"equalLengthGroupName":null}|
+{"type":"LINE","ticket":5,"id":"b000000000000002"}||{"groupId":0,"layerId":1,"locked":false,"zIndex":2,"netName":"VCC_3V3","startX":100,"startY":200,"endX":500,"endY":200,"width":10,"yAxisDirection":"up"}|
+{"type":"NET","ticket":6,"id":"[\"NET\",\"GND\"]"}||{"netType":null,"specialColor":null,"retLine":true,"differentialName":null,"isPositiveNet":false,"equalLengthGroupName":null}|
+{"type":"LINE","ticket":7,"id":"b000000000000003"}||{"groupId":0,"layerId":1,"locked":true,"zIndex":3,"netName":"GND","startX":100,"startY":222,"endX":500,"endY":222,"width":18,"yAxisDirection":"up"}|

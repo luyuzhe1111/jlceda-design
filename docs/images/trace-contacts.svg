@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1180" height="520" viewBox="0 0 1180 520" role="img" aria-labelledby="title desc">
+<title id="title">转角正常，电源和地却相交</title>
+<desc id="desc">教学 PCB 顶层走线。三处放大图展示异网相交、未拆段的同网 T 接和同网重叠。坐标单位 mil。</desc>
+<defs>
+<pattern id="grid" width="22" height="22" patternUnits="userSpaceOnUse"><path d="M0 22V0H22" stroke="#dce5eb" fill="none"/></pattern>
+<style>text{font-family:"Microsoft YaHei","Noto Sans CJK SC",sans-serif;fill:#163047} .hint{fill:#49647a;font-size:17px} .head{font-weight:700;font-size:23px}</style>
+</defs>
+<rect width="1180" height="520" rx="16" fill="#eff4f8"/>
+<text x="32" y="52" font-size="31" font-weight="700">转角正常，电源和地却相交</text>
+<text x="34" y="87" class="hint">顶层局部放大  /  contacts.epcb2  /  坐标单位 mil</text>
+<path d="M800 70h42" stroke="#375fbd" stroke-width="9"/><text x="854" y="76" font-size="18">VCC_3V3</text>
+<path d="M988 70h42" stroke="#007970" stroke-width="9"/><text x="1043" y="76" font-size="18">GND</text>
+<g transform="translate(32 114)">
+<rect width="360" height="332" rx="12" fill="#fff"/>
+<text x="18" y="38" class="head">异网交叉</text>
+<text x="340" y="37" text-anchor="end" class="hint">第 5、14 行</text>
+<clipPath id="p0"><rect x="16" y="58" width="328" height="178" rx="6"/></clipPath>
+<g clip-path="url(#p0)"><rect x="16" y="58" width="328" height="178" fill="url(#grid)"/>
+<path d="M20 147L320 147" stroke="#375fbd" stroke-width="20" stroke-linecap="round"/>
+<path d="M180 267L180 7" stroke="#007970" stroke-width="20" stroke-linecap="round"/>
+<circle cx="180" cy="147" r="24" stroke="#d53c36" stroke-width="4" fill="none"/>
+</g>
+<text x="18" y="270" font-size="19" font-weight="700">交点 (180, 200)</text>
+<text x="18" y="305" class="hint">优先核实短路风险</text>
+</g>
+<g transform="translate(410 114)">
+<rect width="360" height="332" rx="12" fill="#fff"/>
+<text x="18" y="38" class="head">同网 T 接</text>
+<text x="340" y="37" text-anchor="end" class="hint">第 12、13 行</text>
+<clipPath id="p1"><rect x="16" y="58" width="328" height="178" rx="6"/></clipPath>
+<g clip-path="url(#p1)"><rect x="16" y="58" width="328" height="178" fill="url(#grid)"/>
+<path d="M-220 147L580 147" stroke="#007970" stroke-width="20" stroke-linecap="round"/>
+<path d="M180 -53L180 147" stroke="#007970" stroke-width="20" stroke-linecap="round"/>
+<circle cx="180" cy="147" r="24" stroke="#bd6706" stroke-width="4" fill="none"/>
+</g>
+<text x="18" y="270" font-size="19" font-weight="700">接点 (300, 500)</text>
+<text x="18" y="305" class="hint">支线落在主线中部，主线未拆段</text>
+</g>
+<g transform="translate(788 114)">
+<rect width="360" height="332" rx="12" fill="#fff"/>
+<text x="18" y="38" class="head">同网重叠</text>
+<text x="340" y="37" text-anchor="end" class="hint">第 12、15 行</text>
+<clipPath id="p2"><rect x="16" y="58" width="328" height="178" rx="6"/></clipPath>
+<g clip-path="url(#p2)"><rect x="16" y="58" width="328" height="178" fill="url(#grid)"/>
+<path d="M-460 147L340 147" stroke="#007970" stroke-width="20" stroke-linecap="round"/>
+<path d="M100 147L260 147" stroke="#ffd082" stroke-width="6" stroke-linecap="round" stroke-dasharray="7 9"/>
+</g>
+<text x="18" y="270" font-size="19" font-weight="700">重叠 (380, 500) 至 (460, 500)</text>
+<text x="18" y="305" class="hint">两段地线共用一段中心线</text>
+</g>
+<text x="34" y="490" class="hint">只检查同层直线的中心线。虚线标记重叠区。回到编辑器核对网络、实铜与整板 DRC。</text>
+</svg>

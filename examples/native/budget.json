@@ -1,0 +1,8 @@
+{
+  "document": "bbbcdef012345678",
+  "amps": 1,
+  "temp_c": 60,
+  "max_drop_mv": 50,
+  "supply": {"net":"VCC_3V3", "layer":1, "finished_um":35, "start":[100,200], "end":[700,200]},
+  "return": {"net":"GND", "layer":1, "finished_um":35, "start":[700,300], "end":[100,300]}
+}

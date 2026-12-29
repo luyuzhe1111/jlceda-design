@@ -1,0 +1,13 @@
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+/local-runs/
+/local-preview*.epcb2
+/local-preview*.esch2
+/local-preview*.svg
+/local-route*.json
+/local-pads*.json
+/local-sch*.json
+/local-review*.html
+/local-review*.json

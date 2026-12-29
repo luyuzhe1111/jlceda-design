@@ -1,0 +1,9 @@
+ref,pin,group
+J1,A6,D+
+J1,B6,D+
+ESD1,1,D+
+U1,05,D+
+J1,A7,D-
+J1,B7,D-
+ESD1,2,D-
+U1,06,D-

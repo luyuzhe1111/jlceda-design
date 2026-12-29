@@ -27,8 +27,8 @@ class DocumentationTests(unittest.TestCase):
     def test_independent_skill_tree(self):
         for name in ("SKILL.md", "agents/openai.yaml", "SOURCES.md",
                      "assets/pcb-rules.md", "assets/review.md",
-                     "scripts/eda.py", "scripts/probe.js", "scripts/check.py",
-                     "scripts/bounds.py", "scripts/calc.py", "scripts/fpga.py", "scripts/mux.py",
+                     "scripts/eda.py", "scripts/probe.js", "scripts/pad_snapshot.py", "scripts/schematic_snapshot.py", "scripts/handoff_html.py", "scripts/check.py",
+                     "scripts/route.py", "scripts/preview.py", "scripts/wire_groups.py", "scripts/wire_contacts.py", "scripts/native.py", "scripts/dc_path.py", "scripts/bounds.py", "scripts/calc.py", "scripts/fpga.py", "scripts/mux.py",
                      "scripts/design_fields.py", "scripts/vendor/LICENSE",
                      "scripts/vendor/check_wires.py", "scripts/vendor/check_exports.py"):
             with self.subTest(name=name):

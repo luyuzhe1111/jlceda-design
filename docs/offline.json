@@ -1,0 +1,2575 @@
+{
+  "started": "2026-12-29T14:18:09.367760+00:00",
+  "python": "3.13.9",
+  "platform": "Windows",
+  "cli": null,
+  "cases": [
+    {
+      "case": "A4",
+      "command": [
+        "python",
+        "-B",
+        "jlceda-design/scripts/check.py",
+        "handoff",
+        "examples/led/expected.csv",
+        "examples/led/wrong.csv",
+        "examples/led/pcb-wrong.csv"
+      ],
+      "expected_exit": 1,
+      "actual_exit": 1,
+      "passed": true,
+      "result": {
+        "expected_pins": 6,
+        "schematic_pins": 6,
+        "pcb_pins": 6,
+        "union_pins": 6,
+        "matching_pins": 5,
+        "blank_pins_count": 0,
+        "differences_count": 1,
+        "differences_sample": [
+          {
+            "ref": "D1",
+            "pin": "2",
+            "expected": "LED_A",
+            "schematic": "GND",
+            "pcb": "GND",
+            "type": "shared_deviation"
+          }
+        ],
+        "swap_candidates_count": 0,
+        "cycle_candidates_count": 0,
+        "pcb_only": 0,
+        "schematic_only": 0,
+        "shared_deviation": 1,
+        "all_different": 0,
+        "match": false,
+        "mode": "handoff"
+      }
+    },
+    {
+      "case": "A5",
+      "command": [
+        "python",
+        "-B",
+        "jlceda-design/scripts/check.py",
+        "bounds",
+        "examples/placement/pcb.json"
+      ],
+      "expected_exit": 1,
+      "actual_exit": 1,
+      "passed": true,
+      "result": {
+        "kind": "pcb",
+        "unit": "mm",
+        "item_count": 4,
+        "keepout_count": 1,
+        "geometry_ok": false,
+        "errors_count": 1,
+        "errors_sample": [
+          {
+            "code": "KEEPOUT",
+            "objects": [
+              "R1",
+              "H1_TOOL"
+            ],
+            "touch": false,
+            "box": [
+              "42",
+              "23",
+              "43",
+              "25"
+            ]
+          }
+        ],
+        "mode": "bounds"
+      }
+    },
+    {
+      "case": "A6",
+      "command": [
+        "python",
+        "-B",
+        "jlceda-design/scripts/check.py",
+        "assembly",
+        "examples/led/bom.csv",
+        "examples/led/cpl.csv",
+        "--fitted",
+        "examples/led/fitted.csv"
+      ],
+      "expected_exit": 0,
+      "actual_exit": 0,
+      "passed": true,
+      "result": {
+        "bom_refs": 3,
+        "placement_refs": 3,
+        "shared_refs": 3,
+        "supplier_parts_compared": 3,
+        "coordinate_unit": "mm",
+        "exclusions_count": 0,
+        "differences_count": 0,
+        "fitted_refs": 3,
+        "fitted_part_checked": 3,
+        "match": true,
+        "mode": "assembly"
+      }
+    },
+    {
+      "case": "A7.before",
+      "command": [
+        "python",
+        "-B",
+        "jlceda-design/scripts/calc.py",
+        "copper",
+        "--amps",
+        "1",
+        "--temp-c",
+        "60",
+        "--section",
+        "10.16,0.254,35"
+      ],
+      "expected_exit": 0,
+      "actual_exit": 0,
+      "passed": true,
+      "result": {
+        "mOhm": 22.8014688,
+        "mV": 22.8014688,
+        "W": 0.0228014688,
+        "min_area_mm2": 0.00889,
+        "bottleneck_sections": [
+          1
+        ],
+        "scope": "DC estimate only, uniform copper temperature, series traces only"
+      }
+    },
+    {
+      "case": "A7.after",
+      "command": [
+        "python",
+        "-B",
+        "jlceda-design/scripts/calc.py",
+        "copper",
+        "--amps",
+        "1",
+        "--temp-c",
+        "60",
+        "--section",
+        "10.16,0.4064,35"
+      ],
+      "expected_exit": 0,
+      "actual_exit": 0,
+      "passed": true,
+      "result": {
+        "mOhm": 14.250918,
+        "mV": 14.250918,
+        "W": 0.014250918,
+        "min_area_mm2": 0.014224,
+        "bottleneck_sections": [
+          1
+        ],
+        "scope": "DC estimate only, uniform copper temperature, series traces only"
+      }
+    },
+    {
+      "case": "A16.missing",
+      "command": [
+        "python",
+        "-B",
+        "jlceda-design/scripts/check.py",
+        "handoff",
+        "examples/led/expected-pads.csv",
+        "examples/led/readback.enet",
+        "examples/led/pads-missing.json",
+        "--physical"
+      ],
+      "expected_exit": 1,
+      "actual_exit": 1,
+      "passed": true,
+      "result": {
+        "expected_pins": 6,
+        "schematic_pins": 6,
+        "pcb_pins": 6,
+        "union_pins": 6,
+        "matching_pins": 5,
+        "blank_pins_count": 0,
+        "differences_count": 1,
+        "differences_sample": [
+          {
+            "ref": "J1",
+            "pin": "2",
+            "expected": "GND",
+            "schematic": "GND",
+            "pcb": "GND",
+            "type": "pad_count",
+            "expected_pads": 2,
+            "actual_pads": 1,
+            "pad_sample": [
+              {
+                "id": "J1-pad-2",
+                "net": "GND"
+              }
+            ]
+          }
+        ],
+        "swap_candidates_count": 0,
+        "cycle_candidates_count": 0,
+        "pcb_only": 0,
+        "schematic_only": 0,
+        "shared_deviation": 0,
+        "all_different": 0,
+        "pairing": "unverified",
+        "expected_pads": 7,
+        "actual_pads": 6,
+        "pad_count_mismatches": 1,
+        "pad_net_conflicts": 0,
+        "matching_logical_pins": 6,
+        "blank_pads": 0,
+        "match": false,
+        "mode": "handoff"
+      }
+    },
+    {
+      "case": "A16.conflict",
+      "command": [
+        "python",
+        "-B",
+        "jlceda-design/scripts/check.py",
+        "handoff",
+        "examples/led/expected-pads.csv",
+        "examples/led/readback.enet",
+        "examples/led/pads-conflict.json",
+        "--physical"
+      ],
+      "expected_exit": 1,
+      "actual_exit": 1,
+      "passed": true,
+      "result": {
+        "expected_pins": 6,
+        "schematic_pins": 6,
+        "pcb_pins": 6,
+        "union_pins": 6,
+        "matching_pins": 5,
+        "blank_pins_count": 0,
+        "differences_count": 1,
+        "differences_sample": [
+          {
+            "ref": "J1",
+            "pin": "2",
+            "expected": "GND",
+            "schematic": "GND",
+            "pcb": [
+              "GND",
+              "LED_A"
+            ],
+            "type": "pad_net_conflicts",
+            "expected_pads": 2,
+            "actual_pads": 2,
+            "pad_sample": [
+              {
+                "id": "J1-pad-2",
+                "net": "GND"
+              },
+              {
+                "id": "J1-pad-3",
+                "net": "LED_A"
+              }
+            ]
+          }
+        ],
+        "swap_candidates_count": 0,
+        "cycle_candidates_count": 0,
+        "pcb_only": 0,
+        "schematic_only": 0,
+        "shared_deviation": 0,
+        "all_different": 0,
+        "pairing": "unverified",
+        "expected_pads": 7,
+        "actual_pads": 7,
+        "pad_count_mismatches": 0,
+        "pad_net_conflicts": 1,
+        "matching_logical_pins": 5,
+        "blank_pads": 0,
+        "match": false,
+        "mode": "handoff"
+      }
+    },
+    {
+      "case": "A16.correct",
+      "command": [
+        "python",
+        "-B",
+        "jlceda-design/scripts/check.py",
+        "handoff",
+        "examples/led/expected-pads.csv",
+        "examples/led/readback.enet",
+        "examples/led/pads.json",
+        "--physical"
+      ],
+      "expected_exit": 0,
+      "actual_exit": 0,
+      "passed": true,
+      "result": {
+        "expected_pins": 6,
+        "schematic_pins": 6,
+        "pcb_pins": 6,
+        "union_pins": 6,
+        "matching_pins": 6,
+        "blank_pins_count": 0,
+        "differences_count": 0,
+        "swap_candidates_count": 0,
+        "cycle_candidates_count": 0,
+        "pcb_only": 0,
+        "schematic_only": 0,
+        "shared_deviation": 0,
+        "all_different": 0,
+        "pairing": "unverified",
+        "expected_pads": 7,
+        "actual_pads": 7,
+        "pad_count_mismatches": 0,
+        "pad_net_conflicts": 0,
+        "matching_logical_pins": 6,
+        "blank_pads": 0,
+        "match": true,
+        "mode": "handoff"
+      }
+    },
+    {
+      "case": "A13.route",
+      "command": [
+        "python",
+        "-B",
+        "jlceda-design/scripts/route.py",
+        "examples/led/route.json",
+        "local-route.json"
+      ],
+      "expected_exit": 0,
+      "actual_exit": 0,
+      "passed": true,
+      "result": {
+        "status": "planned",
+        "length": 32,
+        "bends": 4,
+        "segments": 5,
+        "obstacles": 3
+      }
+    },
+    {
+      "case": "A13.check",
+      "command": [
+        "python",
+        "-B",
+        "jlceda-design/scripts/check.py",
+        "wires",
+        "local-route.json"
+      ],
+      "expected_exit": 0,
+      "actual_exit": 0,
+      "passed": true,
+      "result": {
+        "terminal_count": 2,
+        "orthogonal_segments": 5,
+        "separate_groups_by_net_count": 0,
+        "geometry_ok": true,
+        "errors_count": 0,
+        "crossings_without_junction_count": 0,
+        "mode": "wires"
+      }
+    },
+    {
+      "case": "A13.blocked",
+      "command": [
+        "python",
+        "-B",
+        "jlceda-design/scripts/route.py",
+        "examples/led/blocked.json",
+        "local-route-blocked.json"
+      ],
+      "expected_exit": 1,
+      "actual_exit": 1,
+      "passed": true,
+      "result": {
+        "status": "no_path",
+        "reason": "当前窗口、出线方向和避障条件下无路可走"
+      }
+    },
+    {
+      "case": "A11.rename",
+      "command": [
+        "python",
+        "-B",
+        "jlceda-design/scripts/check.py",
+        "topology",
+        "examples/led/readback.enet",
+        "examples/led/renamed.csv"
+      ],
+      "expected_exit": 1,
+      "actual_exit": 1,
+      "passed": true,
+      "result": {
+        "expected_pins": 6,
+        "actual_pins": 6,
+        "comparable_pins": 6,
+        "excluded_count": 0,
+        "differences_count": 2,
+        "differences_sample": [
+          {
+            "ref": "D1",
+            "pin": "2",
+            "expected": "LED_A",
+            "actual": "INDICATOR_A"
+          },
+          {
+            "ref": "R1",
+            "pin": "2",
+            "expected": "LED_A",
+            "actual": "INDICATOR_A"
+          }
+        ],
+        "splits_count": 0,
+        "merges_count": 0,
+        "lost_pairs": 0,
+        "gained_pairs": 0,
+        "rename_candidates_count": 1,
+        "rename_candidates_sample": [
+          {
+            "expected": "LED_A",
+            "actual": "INDICATOR_A",
+            "pins": 2
+          }
+        ],
+        "reused_labels_count": 0,
+        "match": false,
+        "mode": "topology"
+      }
+    },
+    {
+      "case": "A11.rewire",
+      "command": [
+        "python",
+        "-B",
+        "jlceda-design/scripts/check.py",
+        "topology",
+        "examples/led/readback.enet",
+        "examples/led/pcb-wrong.csv"
+      ],
+      "expected_exit": 1,
+      "actual_exit": 1,
+      "passed": true,
+      "result": {
+        "expected_pins": 6,
+        "actual_pins": 6,
+        "comparable_pins": 6,
+        "excluded_count": 0,
+        "differences_count": 1,
+        "differences_sample": [
+          {
+            "ref": "D1",
+            "pin": "2",
+            "expected": "LED_A",
+            "actual": "GND"
+          }
+        ],
+        "splits_count": 1,
+        "splits_sample": [
+          {
+            "net": "LED_A",
+            "pins": 2,
+            "partitions": 2,
+            "affected_pairs": 1,
+            "witness": [
+              {
+                "ref": "D1",
+                "pin": "2",
+                "other_net": "GND"
+              },
+              {
+                "ref": "R1",
+                "pin": "2",
+                "other_net": "LED_A"
+              }
+            ]
+          }
+        ],
+        "merges_count": 1,
+        "merges_sample": [
+          {
+            "net": "GND",
+            "pins": 3,
+            "partitions": 2,
+            "affected_pairs": 2,
+            "witness": [
+              {
+                "ref": "D1",
+                "pin": "1",
+                "other_net": "GND"
+              },
+              {
+                "ref": "D1",
+                "pin": "2",
+                "other_net": "LED_A"
+              }
+            ]
+          }
+        ],
+        "lost_pairs": 1,
+        "gained_pairs": 2,
+        "rename_candidates_count": 0,
+        "reused_labels_count": 0,
+        "match": false,
+        "mode": "topology"
+      }
+    },
+    {
+      "case": "A17.report",
+      "command": [
+        "python",
+        "-B",
+        "jlceda-design/scripts/check.py",
+        "handoff",
+        "examples/led/expected-pads.csv",
+        "examples/led/wrong.csv",
+        "examples/led/pads-mixed.json",
+        "--physical",
+        "--limit",
+        "1",
+        "--html",
+        "local-review.html"
+      ],
+      "expected_exit": 1,
+      "actual_exit": 1,
+      "passed": true,
+      "result": {
+        "expected_pins": 6,
+        "schematic_pins": 6,
+        "pcb_pins": 6,
+        "union_pins": 6,
+        "matching_pins": 3,
+        "blank_pins_count": 0,
+        "differences_count": 3,
+        "differences_sample": [
+          {
+            "ref": "D1",
+            "pin": "2",
+            "expected": "LED_A",
+            "schematic": "GND",
+            "pcb": "GND",
+            "type": "shared_deviation",
+            "expected_pads": 1,
+            "actual_pads": 1,
+            "pad_sample": [
+              {
+                "id": "D1-pad-2",
+                "net": "GND"
+              }
+            ]
+          }
+        ],
+        "swap_candidates_count": 0,
+        "cycle_candidates_count": 0,
+        "pcb_only": 0,
+        "schematic_only": 0,
+        "shared_deviation": 1,
+        "all_different": 0,
+        "pairing": "unverified",
+        "expected_pads": 7,
+        "actual_pads": 7,
+        "pad_count_mismatches": 2,
+        "pad_net_conflicts": 1,
+        "matching_logical_pins": 4,
+        "blank_pads": 0,
+        "match": false,
+        "mode": "handoff",
+        "html": "local-review.html"
+      }
+    },
+    {
+      "case": "A18.foreign",
+      "command": [
+        "python",
+        "-B",
+        "jlceda-design/scripts/check.py",
+        "handoff",
+        "examples/led/expected-pads.csv",
+        "examples/led/schematic.json",
+        "examples/led/pads-other.json",
+        "--physical",
+        "--require-pair"
+      ],
+      "expected_exit": 2,
+      "actual_exit": 2,
+      "passed": true,
+      "result": {
+        "mode": "handoff",
+        "error": "焊盘快照并非原理图关联的 PCB"
+      }
+    },
+    {
+      "case": "A18.unknown",
+      "command": [
+        "python",
+        "-B",
+        "jlceda-design/scripts/check.py",
+        "handoff",
+        "examples/led/expected-pads.csv",
+        "examples/led/readback.enet",
+        "examples/led/pads.json",
+        "--physical",
+        "--require-pair"
+      ],
+      "expected_exit": 2,
+      "actual_exit": 2,
+      "passed": true,
+      "result": {
+        "mode": "handoff",
+        "error": "缺少图板关联信息，请提供 eda.py enet 生成的原理图快照"
+      }
+    },
+    {
+      "case": "A18.paired",
+      "command": [
+        "python",
+        "-B",
+        "jlceda-design/scripts/check.py",
+        "handoff",
+        "examples/led/expected-pads.csv",
+        "examples/led/schematic.json",
+        "examples/led/pads.json",
+        "--physical",
+        "--require-pair"
+      ],
+      "expected_exit": 0,
+      "actual_exit": 0,
+      "passed": true,
+      "result": {
+        "expected_pins": 6,
+        "schematic_pins": 6,
+        "pcb_pins": 6,
+        "union_pins": 6,
+        "matching_pins": 6,
+        "blank_pins_count": 0,
+        "differences_count": 0,
+        "swap_candidates_count": 0,
+        "cycle_candidates_count": 0,
+        "pcb_only": 0,
+        "schematic_only": 0,
+        "shared_deviation": 0,
+        "all_different": 0,
+        "pairing": "matched",
+        "expected_pads": 7,
+        "actual_pads": 7,
+        "pad_count_mismatches": 0,
+        "pad_net_conflicts": 0,
+        "matching_logical_pins": 6,
+        "blank_pads": 0,
+        "match": true,
+        "mode": "handoff"
+      }
+    },
+    {
+      "case": "A22.blank",
+      "command": [
+        "python",
+        "-B",
+        "jlceda-design/scripts/check.py",
+        "handoff",
+        "examples/led/expected-nc.csv",
+        "examples/led/schematic-nc.json",
+        "examples/led/pads-nc.json",
+        "--physical",
+        "--require-pair",
+        "--nc-list",
+        "examples/led/nc-none.json"
+      ],
+      "expected_exit": 1,
+      "actual_exit": 1,
+      "passed": true,
+      "result": {
+        "expected_pins": 7,
+        "schematic_pins": 7,
+        "pcb_pins": 7,
+        "union_pins": 7,
+        "matching_pins": 6,
+        "blank_pins_count": 1,
+        "blank_pins_sample": [
+          [
+            "J1",
+            "3"
+          ]
+        ],
+        "differences_count": 1,
+        "differences_sample": [
+          {
+            "ref": "J1",
+            "pin": "3",
+            "expected": "",
+            "schematic": "",
+            "pcb": "",
+            "type": "nc_undocumented",
+            "nc_issue": "nc_undocumented",
+            "expected_pads": 1,
+            "actual_pads": 1,
+            "pad_sample": [
+              {
+                "id": "J1-pad-4",
+                "net": ""
+              }
+            ]
+          }
+        ],
+        "swap_candidates_count": 0,
+        "cycle_candidates_count": 0,
+        "pcb_only": 0,
+        "schematic_only": 0,
+        "shared_deviation": 0,
+        "all_different": 0,
+        "pairing": "matched",
+        "expected_pads": 8,
+        "actual_pads": 8,
+        "pad_count_mismatches": 0,
+        "pad_net_conflicts": 0,
+        "matching_logical_pins": 7,
+        "blank_pads": 1,
+        "nc_declared": 0,
+        "nc_matched": 0,
+        "nc_issues": 1,
+        "nc_records_count": 0,
+        "match": false,
+        "mode": "handoff"
+      }
+    },
+    {
+      "case": "A22.declared",
+      "command": [
+        "python",
+        "-B",
+        "jlceda-design/scripts/check.py",
+        "handoff",
+        "examples/led/expected-nc.csv",
+        "examples/led/schematic-nc.json",
+        "examples/led/pads-nc.json",
+        "--physical",
+        "--require-pair",
+        "--nc-list",
+        "examples/led/nc-list.json"
+      ],
+      "expected_exit": 0,
+      "actual_exit": 0,
+      "passed": true,
+      "result": {
+        "expected_pins": 7,
+        "schematic_pins": 7,
+        "pcb_pins": 7,
+        "union_pins": 7,
+        "matching_pins": 7,
+        "blank_pins_count": 1,
+        "blank_pins_sample": [
+          [
+            "J1",
+            "3"
+          ]
+        ],
+        "differences_count": 0,
+        "swap_candidates_count": 0,
+        "cycle_candidates_count": 0,
+        "pcb_only": 0,
+        "schematic_only": 0,
+        "shared_deviation": 0,
+        "all_different": 0,
+        "pairing": "matched",
+        "expected_pads": 8,
+        "actual_pads": 8,
+        "pad_count_mismatches": 0,
+        "pad_net_conflicts": 0,
+        "matching_logical_pins": 7,
+        "blank_pads": 1,
+        "nc_declared": 1,
+        "nc_matched": 1,
+        "nc_issues": 0,
+        "nc_records_count": 1,
+        "nc_records_sample": [
+          {
+            "ref": "J1",
+            "pin": "3",
+            "reason": "教学变体仅使用前两个触点，第三触点预留且须保持悬空",
+            "source": "LED 教学接口定义 Rev B，第 11 节"
+          }
+        ],
+        "match": true,
+        "mode": "handoff"
+      }
+    },
+    {
+      "case": "A22.missing",
+      "command": [
+        "python",
+        "-B",
+        "jlceda-design/scripts/check.py",
+        "handoff",
+        "examples/led/expected-pads.csv",
+        "examples/led/schematic.json",
+        "examples/led/pads.json",
+        "--physical",
+        "--require-pair",
+        "--nc-list",
+        "examples/led/nc-list.json"
+      ],
+      "expected_exit": 1,
+      "actual_exit": 1,
+      "passed": true,
+      "result": {
+        "expected_pins": 6,
+        "schematic_pins": 6,
+        "pcb_pins": 6,
+        "union_pins": 7,
+        "matching_pins": 6,
+        "blank_pins_count": 0,
+        "differences_count": 1,
+        "differences_sample": [
+          {
+            "ref": "J1",
+            "pin": "3",
+            "expected": null,
+            "schematic": null,
+            "pcb": null,
+            "type": "nc_missing",
+            "nc_issue": "nc_missing",
+            "expected_pads": 0,
+            "actual_pads": 0,
+            "pad_sample": []
+          }
+        ],
+        "swap_candidates_count": 0,
+        "cycle_candidates_count": 0,
+        "pcb_only": 0,
+        "schematic_only": 0,
+        "shared_deviation": 0,
+        "all_different": 0,
+        "pairing": "matched",
+        "expected_pads": 7,
+        "actual_pads": 7,
+        "pad_count_mismatches": 0,
+        "pad_net_conflicts": 0,
+        "matching_logical_pins": 6,
+        "blank_pads": 0,
+        "nc_declared": 1,
+        "nc_matched": 0,
+        "nc_issues": 1,
+        "nc_records_count": 1,
+        "nc_records_sample": [
+          {
+            "ref": "J1",
+            "pin": "3",
+            "reason": "教学变体仅使用前两个触点，第三触点预留且须保持悬空",
+            "source": "LED 教学接口定义 Rev B，第 11 节"
+          }
+        ],
+        "match": false,
+        "mode": "handoff"
+      }
+    },
+    {
+      "case": "A24.install",
+      "command": [
+        "python",
+        "-B",
+        "jlceda-design/scripts/selftest.py",
+        "--json"
+      ],
+      "expected_exit": 0,
+      "actual_exit": 0,
+      "passed": true,
+      "result": {
+        "status": "passed",
+        "scope": "offline_samples_only",
+        "package": {
+          "files": 87
+        },
+        "schematic": {
+          "length": 36,
+          "bends": 4,
+          "crossings": 0
+        },
+        "handoff": {
+          "ref": "D1",
+          "pin": "2",
+          "expected": "LED_A",
+          "schematic": "GND",
+          "pcb": "GND",
+          "type": "shared_deviation"
+        },
+        "pcb": {
+          "passing_mil": [
+            "12",
+            "13",
+            "14"
+          ],
+          "target_gap_mil": 6.0
+        }
+      }
+    },
+    {
+      "case": "A25.route-view",
+      "command": [
+        "python",
+        "-B",
+        "jlceda-design/scripts/preview.py",
+        "route",
+        "examples/native/neighbor.esch2",
+        "examples/native/reroute.json",
+        "local-preview-route.svg",
+        "--json"
+      ],
+      "expected_exit": 0,
+      "actual_exit": 0,
+      "passed": true,
+      "result": {
+        "status": "preview_only",
+        "kind": "route",
+        "fileLine": 5,
+        "original_length": 20,
+        "planned_length": 36,
+        "bends": 4,
+        "visible_neighbors": 1,
+        "margin": 1
+      }
+    },
+    {
+      "case": "A26.pad-view",
+      "command": [
+        "python",
+        "-B",
+        "jlceda-design/scripts/preview.py",
+        "smd",
+        "examples/native/pads.epcb2",
+        "examples/native/change.json",
+        "local-preview-smd.svg",
+        "--minimum-mil",
+        "8",
+        "--json"
+      ],
+      "expected_exit": 0,
+      "actual_exit": 0,
+      "passed": true,
+      "result": {
+        "status": "preview_only",
+        "kind": "smd",
+        "fileLine": 5,
+        "pad_line": 11,
+        "shape": "RECT",
+        "before_mil": 10.0,
+        "after_mil": 7.0,
+        "below": true,
+        "contact": false,
+        "off_layer": 1,
+        "components_not_expanded": 0
+      }
+    },
+    {
+      "case": "A27.uart",
+      "command": [
+        "python",
+        "-B",
+        "jlceda-design/scripts/check.py",
+        "handoff",
+        "jlceda-design/assets/selftest/uart-expected.csv",
+        "jlceda-design/assets/selftest/uart-sch.json",
+        "jlceda-design/assets/selftest/uart-pads.json",
+        "--physical",
+        "--require-pair",
+        "--html",
+        "local-uart.html"
+      ],
+      "expected_exit": 1,
+      "actual_exit": 1,
+      "passed": true,
+      "result": {
+        "expected_pins": 6,
+        "schematic_pins": 6,
+        "pcb_pins": 6,
+        "union_pins": 6,
+        "matching_pins": 4,
+        "blank_pins_count": 0,
+        "differences_count": 2,
+        "differences_sample": [
+          {
+            "ref": "J2",
+            "pin": "2",
+            "expected": "MCU_TX",
+            "schematic": "MCU_RX",
+            "pcb": "MCU_RX",
+            "type": "shared_deviation",
+            "expected_pads": 1,
+            "actual_pads": 1,
+            "pad_sample": [
+              {
+                "id": "j-2",
+                "net": "MCU_RX"
+              }
+            ]
+          },
+          {
+            "ref": "J2",
+            "pin": "3",
+            "expected": "MCU_RX",
+            "schematic": "MCU_TX",
+            "pcb": "MCU_TX",
+            "type": "shared_deviation",
+            "expected_pads": 1,
+            "actual_pads": 1,
+            "pad_sample": [
+              {
+                "id": "j-3",
+                "net": "MCU_TX"
+              }
+            ]
+          }
+        ],
+        "swap_candidates_count": 1,
+        "swap_candidates_sample": [
+          {
+            "ref": "J2",
+            "type": "shared_deviation",
+            "pins": [
+              "2",
+              "3"
+            ],
+            "expected": [
+              "MCU_TX",
+              "MCU_RX"
+            ],
+            "observed": [
+              "MCU_RX",
+              "MCU_TX"
+            ]
+          }
+        ],
+        "cycle_candidates_count": 0,
+        "pcb_only": 0,
+        "schematic_only": 0,
+        "shared_deviation": 2,
+        "all_different": 0,
+        "pairing": "matched",
+        "expected_pads": 6,
+        "actual_pads": 6,
+        "pad_count_mismatches": 0,
+        "pad_net_conflicts": 0,
+        "matching_logical_pins": 4,
+        "blank_pads": 0,
+        "match": false,
+        "mode": "handoff",
+        "html": "local-uart.html"
+      }
+    },
+    {
+      "case": "A28.logical",
+      "command": [
+        "python",
+        "-B",
+        "jlceda-design/scripts/check.py",
+        "endpoints",
+        "jlceda-design/assets/selftest/wrong.csv"
+      ],
+      "expected_exit": 1,
+      "actual_exit": 1,
+      "passed": true,
+      "result": {
+        "logical_pins": 6,
+        "named_nets": 3,
+        "singletons_count": 1,
+        "singletons_sample": [
+          {
+            "net": "LED_A",
+            "ref": "R1",
+            "pin": "2"
+          }
+        ],
+        "case_variants_count": 0,
+        "blank_pins_count": 0,
+        "review_needed": true,
+        "mode": "endpoints"
+      }
+    },
+    {
+      "case": "A28.physical",
+      "command": [
+        "python",
+        "-B",
+        "jlceda-design/scripts/check.py",
+        "endpoints",
+        "jlceda-design/assets/selftest/uart-case.json",
+        "--physical"
+      ],
+      "expected_exit": 1,
+      "actual_exit": 1,
+      "passed": true,
+      "result": {
+        "logical_pins": 6,
+        "named_nets": 4,
+        "singletons_count": 2,
+        "singletons_sample": [
+          {
+            "net": "MCU_TX",
+            "ref": "U1",
+            "pin": "5",
+            "pads": 1
+          },
+          {
+            "net": "MCU_Tx",
+            "ref": "J2",
+            "pin": "2",
+            "pads": 2
+          }
+        ],
+        "case_variants_count": 1,
+        "case_variants_sample": [
+          [
+            {
+              "net": "MCU_TX",
+              "pins": 1,
+              "ref": "U1",
+              "pin": "5",
+              "pads": 1
+            },
+            {
+              "net": "MCU_Tx",
+              "pins": 1,
+              "ref": "J2",
+              "pin": "2",
+              "pads": 2
+            }
+          ]
+        ],
+        "blank_pins_count": 0,
+        "review_needed": true,
+        "physical_pads": 7,
+        "mode": "endpoints"
+      }
+    },
+    {
+      "case": "A28.enet",
+      "command": [
+        "python",
+        "-B",
+        "jlceda-design/scripts/check.py",
+        "endpoints",
+        "examples/led/readback.enet"
+      ],
+      "expected_exit": 0,
+      "actual_exit": 0,
+      "passed": true,
+      "result": {
+        "logical_pins": 6,
+        "named_nets": 3,
+        "singletons_count": 0,
+        "case_variants_count": 0,
+        "blank_pins_count": 0,
+        "review_needed": false,
+        "mode": "endpoints"
+      }
+    },
+    {
+      "case": "A30.tee",
+      "command": [
+        "python",
+        "-B",
+        "jlceda-design/scripts/route.py",
+        "--tee",
+        "jlceda-design/assets/selftest/tee.json",
+        "local-tee.json"
+      ],
+      "expected_exit": 0,
+      "actual_exit": 0,
+      "passed": true,
+      "result": {
+        "status": "planned",
+        "length": 50,
+        "bends": 6,
+        "segments": 9,
+        "obstacles": 5,
+        "junction": [
+          56,
+          46
+        ],
+        "trunk_length": 32,
+        "branch_length": 18
+      }
+    },
+    {
+      "case": "A30.check",
+      "command": [
+        "python",
+        "-B",
+        "jlceda-design/scripts/check.py",
+        "wires",
+        "local-tee.json"
+      ],
+      "expected_exit": 0,
+      "actual_exit": 0,
+      "passed": true,
+      "result": {
+        "terminal_count": 3,
+        "orthogonal_segments": 9,
+        "separate_groups_by_net_count": 0,
+        "geometry_ok": true,
+        "errors_count": 0,
+        "crossings_without_junction_count": 0,
+        "mode": "wires"
+      }
+    },
+    {
+      "case": "A34.endpoints",
+      "command": [
+        "python",
+        "-B",
+        "jlceda-design/scripts/check.py",
+        "endpoints",
+        "jlceda-design/assets/selftest/spi-pads.json",
+        "--physical"
+      ],
+      "expected_exit": 0,
+      "actual_exit": 0,
+      "passed": true,
+      "result": {
+        "logical_pins": 10,
+        "named_nets": 5,
+        "singletons_count": 0,
+        "case_variants_count": 0,
+        "blank_pins_count": 0,
+        "review_needed": false,
+        "physical_pads": 10,
+        "mode": "endpoints"
+      }
+    },
+    {
+      "case": "A34.cycle",
+      "command": [
+        "python",
+        "-B",
+        "jlceda-design/scripts/check.py",
+        "handoff",
+        "jlceda-design/assets/selftest/spi-expected.csv",
+        "jlceda-design/assets/selftest/spi-sch.json",
+        "jlceda-design/assets/selftest/spi-pads.json",
+        "--physical",
+        "--require-pair",
+        "--html",
+        "local-spi.html"
+      ],
+      "expected_exit": 1,
+      "actual_exit": 1,
+      "passed": true,
+      "result": {
+        "expected_pins": 10,
+        "schematic_pins": 10,
+        "pcb_pins": 10,
+        "union_pins": 10,
+        "matching_pins": 7,
+        "blank_pins_count": 0,
+        "differences_count": 3,
+        "differences_sample": [
+          {
+            "ref": "J3",
+            "pin": "2",
+            "expected": "SCK",
+            "schematic": "MOSI",
+            "pcb": "MOSI",
+            "type": "shared_deviation",
+            "expected_pads": 1,
+            "actual_pads": 1,
+            "pad_sample": [
+              {
+                "id": "J3-2",
+                "net": "MOSI"
+              }
+            ]
+          },
+          {
+            "ref": "J3",
+            "pin": "3",
+            "expected": "MOSI",
+            "schematic": "MISO",
+            "pcb": "MISO",
+            "type": "shared_deviation",
+            "expected_pads": 1,
+            "actual_pads": 1,
+            "pad_sample": [
+              {
+                "id": "J3-3",
+                "net": "MISO"
+              }
+            ]
+          },
+          {
+            "ref": "J3",
+            "pin": "4",
+            "expected": "MISO",
+            "schematic": "SCK",
+            "pcb": "SCK",
+            "type": "shared_deviation",
+            "expected_pads": 1,
+            "actual_pads": 1,
+            "pad_sample": [
+              {
+                "id": "J3-4",
+                "net": "SCK"
+              }
+            ]
+          }
+        ],
+        "swap_candidates_count": 0,
+        "cycle_candidates_count": 1,
+        "cycle_candidates_sample": [
+          {
+            "ref": "J3",
+            "type": "shared_deviation",
+            "pins": [
+              "2",
+              "3",
+              "4"
+            ],
+            "expected": [
+              "SCK",
+              "MOSI",
+              "MISO"
+            ],
+            "observed": [
+              "MOSI",
+              "MISO",
+              "SCK"
+            ],
+            "pin_count": 3
+          }
+        ],
+        "pcb_only": 0,
+        "schematic_only": 0,
+        "shared_deviation": 3,
+        "all_different": 0,
+        "pairing": "matched",
+        "expected_pads": 10,
+        "actual_pads": 10,
+        "pad_count_mismatches": 0,
+        "pad_net_conflicts": 0,
+        "matching_logical_pins": 7,
+        "blank_pads": 0,
+        "match": false,
+        "mode": "handoff",
+        "html": "local-spi.html"
+      }
+    },
+    {
+      "case": "A34.fixed",
+      "command": [
+        "python",
+        "-B",
+        "jlceda-design/scripts/check.py",
+        "handoff",
+        "jlceda-design/assets/selftest/spi-expected.csv",
+        "jlceda-design/assets/selftest/spi-fixed-sch.json",
+        "jlceda-design/assets/selftest/spi-fixed-pads.json",
+        "--physical",
+        "--require-pair"
+      ],
+      "expected_exit": 0,
+      "actual_exit": 0,
+      "passed": true,
+      "result": {
+        "expected_pins": 10,
+        "schematic_pins": 10,
+        "pcb_pins": 10,
+        "union_pins": 10,
+        "matching_pins": 10,
+        "blank_pins_count": 0,
+        "differences_count": 0,
+        "swap_candidates_count": 0,
+        "cycle_candidates_count": 0,
+        "pcb_only": 0,
+        "schematic_only": 0,
+        "shared_deviation": 0,
+        "all_different": 0,
+        "pairing": "matched",
+        "expected_pads": 10,
+        "actual_pads": 10,
+        "pad_count_mismatches": 0,
+        "pad_net_conflicts": 0,
+        "matching_logical_pins": 10,
+        "blank_pads": 0,
+        "match": true,
+        "mode": "handoff"
+      }
+    },
+    {
+      "case": "A35.tee-view",
+      "command": [
+        "python",
+        "-B",
+        "jlceda-design/scripts/preview.py",
+        "tee",
+        "examples/native/tee-neighbor.esch2",
+        "examples/native/tee-order.json",
+        "local-preview-tee.svg",
+        "--json"
+      ],
+      "expected_exit": 0,
+      "actual_exit": 0,
+      "passed": true,
+      "result": {
+        "status": "preview_only",
+        "kind": "tee",
+        "fileLine": 5,
+        "visible_neighbors": 1,
+        "margin": 1,
+        "draft_junction": [
+          56,
+          46
+        ],
+        "draft_conflicts": 1,
+        "conflict_lines": [
+          8
+        ],
+        "junction": [
+          64,
+          46
+        ],
+        "third": [
+          60,
+          60
+        ],
+        "degree": 3,
+        "segments": 9,
+        "trunk_length": 32,
+        "branch_length": 18,
+        "considered": 1,
+        "closest": {
+          "fileLine": 8,
+          "distance": 4.123105625617661
+        }
+      }
+    },
+    {
+      "case": "A35.clear",
+      "command": [
+        "python",
+        "-B",
+        "jlceda-design/scripts/preview.py",
+        "tee",
+        "examples/native/straight.esch2",
+        "examples/native/tee-order.json",
+        "local-preview-clear.svg",
+        "--json"
+      ],
+      "expected_exit": 0,
+      "actual_exit": 0,
+      "passed": true,
+      "result": {
+        "status": "preview_only",
+        "kind": "tee",
+        "fileLine": 5,
+        "visible_neighbors": 0,
+        "margin": 1,
+        "draft_junction": [
+          56,
+          46
+        ],
+        "draft_conflicts": 0,
+        "conflict_lines": [],
+        "junction": [
+          56,
+          46
+        ],
+        "third": [
+          60,
+          60
+        ],
+        "degree": 3,
+        "segments": 9,
+        "trunk_length": 32,
+        "branch_length": 18,
+        "considered": 0,
+        "closest": null
+      }
+    },
+    {
+      "case": "A36.pad",
+      "command": [
+        "python",
+        "-B",
+        "jlceda-design/scripts/preview.py",
+        "chamfer",
+        "examples/native/corner-pad.epcb2",
+        "examples/native/cut-pad-30.json",
+        "local-preview-chamfer.svg",
+        "--alternatives-mil",
+        "15",
+        "20",
+        "25",
+        "29",
+        "--json"
+      ],
+      "expected_exit": 0,
+      "actual_exit": 0,
+      "passed": true,
+      "result": {
+        "status": "preview_only",
+        "kind": "chamfer",
+        "target_mil": 30,
+        "target_status": "target_blocked",
+        "limits_mil": {
+          "LINE": "6",
+          "VIA": "7",
+          "PAD": "8"
+        },
+        "passing_mil": [
+          15,
+          20,
+          25,
+          29
+        ],
+        "options": [
+          {
+            "setback_mil": 15,
+            "shorter_mil": 8.786797,
+            "nearest": {
+              "LINE": {
+                "fileLine": 8,
+                "after_mil": 90.0,
+                "below": false
+              },
+              "VIA": {
+                "fileLine": 9,
+                "after_mil": 45.0,
+                "below": false
+              },
+              "PAD": {
+                "fileLine": 10,
+                "after_mil": 18.334524,
+                "below": false,
+                "contact": false
+              }
+            },
+            "violations": 0
+          },
+          {
+            "setback_mil": 20,
+            "shorter_mil": 11.715729,
+            "nearest": {
+              "LINE": {
+                "fileLine": 8,
+                "after_mil": 90.0,
+                "below": false
+              },
+              "VIA": {
+                "fileLine": 9,
+                "after_mil": 45.0,
+                "below": false
+              },
+              "PAD": {
+                "fileLine": 10,
+                "after_mil": 14.79899,
+                "below": false,
+                "contact": false
+              }
+            },
+            "violations": 0
+          },
+          {
+            "setback_mil": 25,
+            "shorter_mil": 14.644661,
+            "nearest": {
+              "LINE": {
+                "fileLine": 8,
+                "after_mil": 90.0,
+                "below": false
+              },
+              "VIA": {
+                "fileLine": 9,
+                "after_mil": 45.0,
+                "below": false
+              },
+              "PAD": {
+                "fileLine": 10,
+                "after_mil": 11.263456,
+                "below": false,
+                "contact": false
+              }
+            },
+            "violations": 0
+          },
+          {
+            "setback_mil": 29,
+            "shorter_mil": 16.987807,
+            "nearest": {
+              "LINE": {
+                "fileLine": 8,
+                "after_mil": 90.0,
+                "below": false
+              },
+              "VIA": {
+                "fileLine": 9,
+                "after_mil": 45.0,
+                "below": false
+              },
+              "PAD": {
+                "fileLine": 10,
+                "after_mil": 8.435029,
+                "below": false,
+                "contact": false
+              }
+            },
+            "violations": 0
+          },
+          {
+            "setback_mil": 30,
+            "shorter_mil": 17.573593,
+            "nearest": {
+              "LINE": {
+                "fileLine": 8,
+                "after_mil": 90.0,
+                "below": false
+              },
+              "VIA": {
+                "fileLine": 9,
+                "after_mil": 45.0,
+                "below": false
+              },
+              "PAD": {
+                "fileLine": 10,
+                "after_mil": 7.727922,
+                "below": true,
+                "contact": false
+              }
+            },
+            "violations": 1
+          }
+        ]
+      }
+    },
+    {
+      "case": "A36.via",
+      "command": [
+        "python",
+        "-B",
+        "jlceda-design/scripts/preview.py",
+        "chamfer",
+        "examples/native/corner.epcb2",
+        "examples/native/cut-50.json",
+        "local-preview-via-cut.svg",
+        "--alternatives-mil",
+        "20",
+        "30",
+        "40",
+        "--json"
+      ],
+      "expected_exit": 0,
+      "actual_exit": 0,
+      "passed": true,
+      "result": {
+        "status": "preview_only",
+        "kind": "chamfer",
+        "target_mil": 50,
+        "target_status": "target_blocked",
+        "limits_mil": {
+          "LINE": "6",
+          "VIA": "7"
+        },
+        "passing_mil": [
+          20,
+          30,
+          40
+        ],
+        "options": [
+          {
+            "setback_mil": 20,
+            "shorter_mil": 11.715729,
+            "nearest": {
+              "LINE": {
+                "fileLine": 8,
+                "after_mil": 90.0,
+                "below": false
+              },
+              "VIA": {
+                "fileLine": 9,
+                "after_mil": 25.0,
+                "below": false
+              }
+            },
+            "violations": 0
+          },
+          {
+            "setback_mil": 30,
+            "shorter_mil": 17.573593,
+            "nearest": {
+              "LINE": {
+                "fileLine": 8,
+                "after_mil": 90.0,
+                "below": false
+              },
+              "VIA": {
+                "fileLine": 9,
+                "after_mil": 20.355339,
+                "below": false
+              }
+            },
+            "violations": 0
+          },
+          {
+            "setback_mil": 40,
+            "shorter_mil": 23.431458,
+            "nearest": {
+              "LINE": {
+                "fileLine": 8,
+                "after_mil": 90.0,
+                "below": false
+              },
+              "VIA": {
+                "fileLine": 9,
+                "after_mil": 13.284271,
+                "below": false
+              }
+            },
+            "violations": 0
+          },
+          {
+            "setback_mil": 50,
+            "shorter_mil": 29.289322,
+            "nearest": {
+              "LINE": {
+                "fileLine": 8,
+                "after_mil": 90.0,
+                "below": false
+              },
+              "VIA": {
+                "fileLine": 9,
+                "after_mil": 6.213203,
+                "below": true
+              }
+            },
+            "violations": 1
+          }
+        ]
+      }
+    },
+    {
+      "case": "A37.basic",
+      "command": [
+        "python",
+        "-B",
+        "jlceda-design/scripts/check.py",
+        "endpoints",
+        "jlceda-design/assets/selftest/usb-sch.json"
+      ],
+      "expected_exit": 0,
+      "actual_exit": 0,
+      "passed": true,
+      "result": {
+        "logical_pins": 8,
+        "named_nets": 3,
+        "singletons_count": 0,
+        "case_variants_count": 0,
+        "blank_pins_count": 0,
+        "review_needed": false,
+        "mode": "endpoints"
+      }
+    },
+    {
+      "case": "A37.sch",
+      "command": [
+        "python",
+        "-B",
+        "jlceda-design/scripts/check.py",
+        "endpoints",
+        "jlceda-design/assets/selftest/usb-sch.json",
+        "--device-peers"
+      ],
+      "expected_exit": 1,
+      "actual_exit": 1,
+      "passed": true,
+      "result": {
+        "logical_pins": 8,
+        "named_nets": 3,
+        "singletons_count": 0,
+        "case_variants_count": 0,
+        "blank_pins_count": 0,
+        "review_needed": true,
+        "single_device_nets_count": 1,
+        "single_device_nets_sample": [
+          {
+            "net": "USB_DP",
+            "ref": "J1",
+            "pin_count": 2,
+            "pins": [
+              "A6",
+              "B6"
+            ]
+          }
+        ],
+        "mode": "endpoints"
+      }
+    },
+    {
+      "case": "A37.pcb",
+      "command": [
+        "python",
+        "-B",
+        "jlceda-design/scripts/check.py",
+        "endpoints",
+        "jlceda-design/assets/selftest/usb-pads.json",
+        "--physical",
+        "--device-peers"
+      ],
+      "expected_exit": 1,
+      "actual_exit": 1,
+      "passed": true,
+      "result": {
+        "logical_pins": 8,
+        "named_nets": 3,
+        "singletons_count": 0,
+        "case_variants_count": 0,
+        "blank_pins_count": 0,
+        "review_needed": true,
+        "single_device_nets_count": 1,
+        "single_device_nets_sample": [
+          {
+            "net": "USB_DP",
+            "ref": "J1",
+            "pin_count": 2,
+            "pins": [
+              "A6",
+              "B6"
+            ],
+            "pad_counts": [
+              1,
+              1
+            ]
+          }
+        ],
+        "physical_pads": 8,
+        "mode": "endpoints"
+      }
+    },
+    {
+      "case": "A37.trace",
+      "command": [
+        "python",
+        "-B",
+        "jlceda-design/scripts/check.py",
+        "handoff",
+        "jlceda-design/assets/selftest/usb-expected.csv",
+        "jlceda-design/assets/selftest/usb-sch.json",
+        "jlceda-design/assets/selftest/usb-pads.json",
+        "--physical",
+        "--require-pair"
+      ],
+      "expected_exit": 1,
+      "actual_exit": 1,
+      "passed": true,
+      "result": {
+        "expected_pins": 8,
+        "schematic_pins": 8,
+        "pcb_pins": 8,
+        "union_pins": 8,
+        "matching_pins": 6,
+        "blank_pins_count": 0,
+        "differences_count": 2,
+        "differences_sample": [
+          {
+            "ref": "ESD1",
+            "pin": "1",
+            "expected": "USB_DP",
+            "schematic": "USB_D_P",
+            "pcb": "USB_D_P",
+            "type": "shared_deviation",
+            "expected_pads": 1,
+            "actual_pads": 1,
+            "pad_sample": [
+              {
+                "id": "ESD1-1",
+                "net": "USB_D_P"
+              }
+            ]
+          },
+          {
+            "ref": "U1",
+            "pin": "05",
+            "expected": "USB_DP",
+            "schematic": "USB_D_P",
+            "pcb": "USB_D_P",
+            "type": "shared_deviation",
+            "expected_pads": 1,
+            "actual_pads": 1,
+            "pad_sample": [
+              {
+                "id": "U1-05",
+                "net": "USB_D_P"
+              }
+            ]
+          }
+        ],
+        "swap_candidates_count": 0,
+        "cycle_candidates_count": 0,
+        "pcb_only": 0,
+        "schematic_only": 0,
+        "shared_deviation": 2,
+        "all_different": 0,
+        "pairing": "matched",
+        "expected_pads": 8,
+        "actual_pads": 8,
+        "pad_count_mismatches": 0,
+        "pad_net_conflicts": 0,
+        "matching_logical_pins": 6,
+        "blank_pads": 0,
+        "match": false,
+        "mode": "handoff"
+      }
+    },
+    {
+      "case": "A37.fixed",
+      "command": [
+        "python",
+        "-B",
+        "jlceda-design/scripts/check.py",
+        "handoff",
+        "jlceda-design/assets/selftest/usb-expected.csv",
+        "jlceda-design/assets/selftest/usb-fixed-sch.json",
+        "jlceda-design/assets/selftest/usb-fixed-pads.json",
+        "--physical",
+        "--require-pair"
+      ],
+      "expected_exit": 0,
+      "actual_exit": 0,
+      "passed": true,
+      "result": {
+        "expected_pins": 8,
+        "schematic_pins": 8,
+        "pcb_pins": 8,
+        "union_pins": 8,
+        "matching_pins": 8,
+        "blank_pins_count": 0,
+        "differences_count": 0,
+        "swap_candidates_count": 0,
+        "cycle_candidates_count": 0,
+        "pcb_only": 0,
+        "schematic_only": 0,
+        "shared_deviation": 0,
+        "all_different": 0,
+        "pairing": "matched",
+        "expected_pads": 8,
+        "actual_pads": 8,
+        "pad_count_mismatches": 0,
+        "pad_net_conflicts": 0,
+        "matching_logical_pins": 8,
+        "blank_pads": 0,
+        "match": true,
+        "mode": "handoff"
+      }
+    },
+    {
+      "case": "A38.sch",
+      "command": [
+        "python",
+        "-B",
+        "jlceda-design/scripts/check.py",
+        "links",
+        "jlceda-design/assets/selftest/spi-links.csv",
+        "jlceda-design/assets/selftest/spi-sch.json"
+      ],
+      "expected_exit": 1,
+      "actual_exit": 1,
+      "passed": true,
+      "result": {
+        "scope": "selected groups only, exact logical membership, not copper or net names",
+        "groups": 3,
+        "selected_pins": 6,
+        "comparable_pins": 6,
+        "outside_pins": 4,
+        "split_groups": 3,
+        "merged_nets": 3,
+        "unlisted_pins": 0,
+        "missing_pins": 0,
+        "blank_pins": 0,
+        "matched_groups_count": 0,
+        "differences_count": 6,
+        "differences_sample": [
+          {
+            "type": "split",
+            "group": "clock",
+            "witness": [
+              {
+                "ref": "J3",
+                "pin": "2",
+                "net": "MOSI"
+              },
+              {
+                "ref": "U1",
+                "pin": "12",
+                "net": "SCK"
+              }
+            ],
+            "affected_pairs": 1
+          },
+          {
+            "type": "split",
+            "group": "controller-in",
+            "witness": [
+              {
+                "ref": "U1",
+                "pin": "14",
+                "net": "MISO"
+              },
+              {
+                "ref": "J3",
+                "pin": "4",
+                "net": "SCK"
+              }
+            ],
+            "affected_pairs": 1
+          },
+          {
+            "type": "split",
+            "group": "controller-out",
+            "witness": [
+              {
+                "ref": "J3",
+                "pin": "3",
+                "net": "MISO"
+              },
+              {
+                "ref": "U1",
+                "pin": "13",
+                "net": "MOSI"
+              }
+            ],
+            "affected_pairs": 1
+          }
+        ],
+        "lost_pairs": 3,
+        "gained_pairs": 3,
+        "match": false,
+        "mode": "links"
+      }
+    },
+    {
+      "case": "A38.pcb",
+      "command": [
+        "python",
+        "-B",
+        "jlceda-design/scripts/check.py",
+        "links",
+        "jlceda-design/assets/selftest/spi-links.csv",
+        "jlceda-design/assets/selftest/spi-pads.json",
+        "--physical"
+      ],
+      "expected_exit": 1,
+      "actual_exit": 1,
+      "passed": true,
+      "result": {
+        "scope": "selected groups only, exact logical membership, not copper or net names",
+        "groups": 3,
+        "selected_pins": 6,
+        "comparable_pins": 6,
+        "outside_pins": 4,
+        "split_groups": 3,
+        "merged_nets": 3,
+        "unlisted_pins": 0,
+        "missing_pins": 0,
+        "blank_pins": 0,
+        "matched_groups_count": 0,
+        "differences_count": 6,
+        "differences_sample": [
+          {
+            "type": "split",
+            "group": "clock",
+            "witness": [
+              {
+                "ref": "J3",
+                "pin": "2",
+                "net": "MOSI",
+                "pads": 1
+              },
+              {
+                "ref": "U1",
+                "pin": "12",
+                "net": "SCK",
+                "pads": 1
+              }
+            ],
+            "affected_pairs": 1
+          },
+          {
+            "type": "split",
+            "group": "controller-in",
+            "witness": [
+              {
+                "ref": "U1",
+                "pin": "14",
+                "net": "MISO",
+                "pads": 1
+              },
+              {
+                "ref": "J3",
+                "pin": "4",
+                "net": "SCK",
+                "pads": 1
+              }
+            ],
+            "affected_pairs": 1
+          },
+          {
+            "type": "split",
+            "group": "controller-out",
+            "witness": [
+              {
+                "ref": "J3",
+                "pin": "3",
+                "net": "MISO",
+                "pads": 1
+              },
+              {
+                "ref": "U1",
+                "pin": "13",
+                "net": "MOSI",
+                "pads": 1
+              }
+            ],
+            "affected_pairs": 1
+          }
+        ],
+        "lost_pairs": 3,
+        "gained_pairs": 3,
+        "match": false,
+        "mode": "links"
+      }
+    },
+    {
+      "case": "A38.pcb-fixed",
+      "command": [
+        "python",
+        "-B",
+        "jlceda-design/scripts/check.py",
+        "links",
+        "jlceda-design/assets/selftest/spi-links.csv",
+        "jlceda-design/assets/selftest/spi-fixed-pads.json",
+        "--physical"
+      ],
+      "expected_exit": 0,
+      "actual_exit": 0,
+      "passed": true,
+      "result": {
+        "scope": "selected groups only, exact logical membership, not copper or net names",
+        "groups": 3,
+        "selected_pins": 6,
+        "comparable_pins": 6,
+        "outside_pins": 4,
+        "split_groups": 0,
+        "merged_nets": 0,
+        "unlisted_pins": 0,
+        "missing_pins": 0,
+        "blank_pins": 0,
+        "matched_groups_count": 3,
+        "matched_groups_sample": [
+          {
+            "group": "clock",
+            "net": "SCK",
+            "pins": 2
+          },
+          {
+            "group": "controller-in",
+            "net": "MISO",
+            "pins": 2
+          },
+          {
+            "group": "controller-out",
+            "net": "MOSI",
+            "pins": 2
+          }
+        ],
+        "differences_count": 0,
+        "lost_pairs": 0,
+        "gained_pairs": 0,
+        "match": true,
+        "mode": "links"
+      }
+    },
+    {
+      "case": "A38.split",
+      "command": [
+        "python",
+        "-B",
+        "jlceda-design/scripts/check.py",
+        "links",
+        "jlceda-design/assets/selftest/usb-links.csv",
+        "jlceda-design/assets/selftest/usb-sch.json"
+      ],
+      "expected_exit": 1,
+      "actual_exit": 1,
+      "passed": true,
+      "result": {
+        "scope": "selected groups only, exact logical membership, not copper or net names",
+        "groups": 2,
+        "selected_pins": 8,
+        "comparable_pins": 8,
+        "outside_pins": 0,
+        "split_groups": 1,
+        "merged_nets": 0,
+        "unlisted_pins": 0,
+        "missing_pins": 0,
+        "blank_pins": 0,
+        "matched_groups_count": 1,
+        "matched_groups_sample": [
+          {
+            "group": "D-",
+            "net": "USB_DM",
+            "pins": 4
+          }
+        ],
+        "differences_count": 1,
+        "differences_sample": [
+          {
+            "type": "split",
+            "group": "D+",
+            "witness": [
+              {
+                "ref": "J1",
+                "pin": "A6",
+                "net": "USB_DP"
+              },
+              {
+                "ref": "ESD1",
+                "pin": "1",
+                "net": "USB_D_P"
+              }
+            ],
+            "affected_pairs": 4
+          }
+        ],
+        "lost_pairs": 4,
+        "gained_pairs": 0,
+        "match": false,
+        "mode": "links"
+      }
+    },
+    {
+      "case": "A38.sch-fixed",
+      "command": [
+        "python",
+        "-B",
+        "jlceda-design/scripts/check.py",
+        "links",
+        "jlceda-design/assets/selftest/usb-links.csv",
+        "jlceda-design/assets/selftest/usb-fixed-sch.json"
+      ],
+      "expected_exit": 0,
+      "actual_exit": 0,
+      "passed": true,
+      "result": {
+        "scope": "selected groups only, exact logical membership, not copper or net names",
+        "groups": 2,
+        "selected_pins": 8,
+        "comparable_pins": 8,
+        "outside_pins": 0,
+        "split_groups": 0,
+        "merged_nets": 0,
+        "unlisted_pins": 0,
+        "missing_pins": 0,
+        "blank_pins": 0,
+        "matched_groups_count": 2,
+        "matched_groups_sample": [
+          {
+            "group": "D+",
+            "net": "USB_DP",
+            "pins": 4
+          },
+          {
+            "group": "D-",
+            "net": "USB_DM",
+            "pins": 4
+          }
+        ],
+        "differences_count": 0,
+        "lost_pairs": 0,
+        "gained_pairs": 0,
+        "match": true,
+        "mode": "links"
+      }
+    },
+    {
+      "case": "A39.pcb",
+      "command": [
+        "python",
+        "-B",
+        "jlceda-design/scripts/check.py",
+        "links",
+        "jlceda-design/assets/selftest/spi-links.csv",
+        "jlceda-design/assets/selftest/spi-pads.json",
+        "--physical",
+        "--limit",
+        "0",
+        "--html",
+        "local-spi-map.html"
+      ],
+      "expected_exit": 1,
+      "actual_exit": 1,
+      "passed": true,
+      "result": {
+        "scope": "selected groups only, exact logical membership, not copper or net names",
+        "groups": 3,
+        "selected_pins": 6,
+        "comparable_pins": 6,
+        "outside_pins": 4,
+        "split_groups": 3,
+        "merged_nets": 3,
+        "unlisted_pins": 0,
+        "missing_pins": 0,
+        "blank_pins": 0,
+        "matched_groups_count": 0,
+        "differences_count": 6,
+        "lost_pairs": 3,
+        "gained_pairs": 3,
+        "match": false,
+        "mode": "links",
+        "html": "local-spi-map.html"
+      }
+    },
+    {
+      "case": "A39.fixed",
+      "command": [
+        "python",
+        "-B",
+        "jlceda-design/scripts/check.py",
+        "links",
+        "jlceda-design/assets/selftest/spi-links.csv",
+        "jlceda-design/assets/selftest/spi-fixed-pads.json",
+        "--physical",
+        "--html",
+        "local-spi-fixed.html"
+      ],
+      "expected_exit": 0,
+      "actual_exit": 0,
+      "passed": true,
+      "result": {
+        "scope": "selected groups only, exact logical membership, not copper or net names",
+        "groups": 3,
+        "selected_pins": 6,
+        "comparable_pins": 6,
+        "outside_pins": 4,
+        "split_groups": 0,
+        "merged_nets": 0,
+        "unlisted_pins": 0,
+        "missing_pins": 0,
+        "blank_pins": 0,
+        "matched_groups_count": 3,
+        "matched_groups_sample": [
+          {
+            "group": "clock",
+            "net": "SCK",
+            "pins": 2
+          },
+          {
+            "group": "controller-in",
+            "net": "MISO",
+            "pins": 2
+          },
+          {
+            "group": "controller-out",
+            "net": "MOSI",
+            "pins": 2
+          }
+        ],
+        "differences_count": 0,
+        "lost_pairs": 0,
+        "gained_pairs": 0,
+        "match": true,
+        "mode": "links",
+        "html": "local-spi-fixed.html"
+      }
+    },
+    {
+      "case": "A39.sch",
+      "command": [
+        "python",
+        "-B",
+        "jlceda-design/scripts/check.py",
+        "links",
+        "jlceda-design/assets/selftest/usb-links.csv",
+        "jlceda-design/assets/selftest/usb-sch.json",
+        "--html",
+        "local-usb-map.html"
+      ],
+      "expected_exit": 1,
+      "actual_exit": 1,
+      "passed": true,
+      "result": {
+        "scope": "selected groups only, exact logical membership, not copper or net names",
+        "groups": 2,
+        "selected_pins": 8,
+        "comparable_pins": 8,
+        "outside_pins": 0,
+        "split_groups": 1,
+        "merged_nets": 0,
+        "unlisted_pins": 0,
+        "missing_pins": 0,
+        "blank_pins": 0,
+        "matched_groups_count": 1,
+        "matched_groups_sample": [
+          {
+            "group": "D-",
+            "net": "USB_DM",
+            "pins": 4
+          }
+        ],
+        "differences_count": 1,
+        "differences_sample": [
+          {
+            "type": "split",
+            "group": "D+",
+            "witness": [
+              {
+                "ref": "J1",
+                "pin": "A6",
+                "net": "USB_DP"
+              },
+              {
+                "ref": "ESD1",
+                "pin": "1",
+                "net": "USB_D_P"
+              }
+            ],
+            "affected_pairs": 4
+          }
+        ],
+        "lost_pairs": 4,
+        "gained_pairs": 0,
+        "match": false,
+        "mode": "links",
+        "html": "local-usb-map.html"
+      }
+    },
+    {
+      "case": "A42.sda",
+      "command": [
+        "python",
+        "-B",
+        "jlceda-design/scripts/calc.py",
+        "i2c",
+        "--signal",
+        "SDA",
+        "--vmax-v",
+        "3.6",
+        "--vol-v",
+        "0.4",
+        "--sink-ma",
+        "3",
+        "--cap-pf",
+        "100",
+        "--rise-ns",
+        "300",
+        "--pullup",
+        "1800,5",
+        "--pullup",
+        "1800,5"
+      ],
+      "expected_exit": 1,
+      "actual_exit": 1,
+      "passed": true,
+      "result": {
+        "signal": "SDA",
+        "pullups": 2,
+        "low_ohm": 855.0,
+        "high_ohm": 945.0,
+        "allowed_min_ohm": 1066.6666666666667,
+        "allowed_max_ohm": 3540.667503431486,
+        "sink_at_vol_ma": 3.742690058479532,
+        "sink_margin_ma": -0.7426900584795322,
+        "rise_ns": 80.06964780659074,
+        "rise_margin_ns": 219.93035219340925,
+        "issues": [
+          "sink"
+        ],
+        "status": "review",
+        "scope": "one passive rail, 30-70 percent RC, excludes leakage, buffers and logic thresholds"
+      }
+    },
+    {
+      "case": "A42.scl",
+      "command": [
+        "python",
+        "-B",
+        "jlceda-design/scripts/calc.py",
+        "i2c",
+        "--signal",
+        "SCL",
+        "--vmax-v",
+        "3.6",
+        "--vol-v",
+        "0.4",
+        "--sink-ma",
+        "3",
+        "--cap-pf",
+        "100",
+        "--rise-ns",
+        "300",
+        "--pullup",
+        "4700,5"
+      ],
+      "expected_exit": 1,
+      "actual_exit": 1,
+      "passed": true,
+      "result": {
+        "signal": "SCL",
+        "pullups": 1,
+        "low_ohm": 4465.0,
+        "high_ohm": 4935.0,
+        "allowed_min_ohm": 1066.6666666666667,
+        "allowed_max_ohm": 3540.667503431486,
+        "sink_at_vol_ma": 0.7166853303471444,
+        "sink_margin_ma": 2.2833146696528557,
+        "rise_ns": 418.14149410108496,
+        "rise_margin_ns": -118.14149410108499,
+        "issues": [
+          "rise"
+        ],
+        "status": "review",
+        "scope": "one passive rail, 30-70 percent RC, excludes leakage, buffers and logic thresholds"
+      }
+    },
+    {
+      "case": "A42.candidate",
+      "command": [
+        "python",
+        "-B",
+        "jlceda-design/scripts/calc.py",
+        "i2c",
+        "--signal",
+        "SCL",
+        "--vmax-v",
+        "3.6",
+        "--vol-v",
+        "0.4",
+        "--sink-ma",
+        "3",
+        "--cap-pf",
+        "100",
+        "--rise-ns",
+        "300",
+        "--pullup",
+        "2200,5"
+      ],
+      "expected_exit": 0,
+      "actual_exit": 0,
+      "passed": true,
+      "result": {
+        "signal": "SCL",
+        "pullups": 1,
+        "low_ohm": 2090.0,
+        "high_ohm": 2310.0,
+        "allowed_min_ohm": 1066.6666666666667,
+        "allowed_max_ohm": 3540.667503431486,
+        "sink_at_vol_ma": 1.5311004784688995,
+        "sink_margin_ma": 1.4688995215311005,
+        "rise_ns": 195.72580574944402,
+        "rise_margin_ns": 104.27419425055596,
+        "issues": [],
+        "status": "positive_margins",
+        "scope": "one passive rail, 30-70 percent RC, excludes leakage, buffers and logic thresholds"
+      }
+    }
+  ]
+}

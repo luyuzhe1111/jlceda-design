@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="652" viewBox="0 0 1080 652" role="img" aria-labelledby="title desc">
+<title id="title">LED_A 原理图三脚 T 接规划</title>
+<desc id="desc">蓝色主线在保留区上方绕行，绿色测试点支线绕开文字框，三条折线在坐标 56,46 共端点。</desc>
+<defs>
+<pattern id="grid" width="28" height="28" x="84" y="134" patternUnits="userSpaceOnUse"><circle cx="0" cy="0" r="2.8" fill="#c5d8e1"/></pattern>
+<clipPath id="frame"><rect x="84" y="134" width="392" height="476"/></clipPath>
+</defs>
+<style>
+text{font-family:"Microsoft YaHei","Noto Sans CJK SC",sans-serif;fill:#112f44;font-size:18px}
+.bold{font-size:24px;font-weight:700}
+.sub{font-size:17px;fill:#476578}
+.pin{font:700 19px Consolas,monospace}
+</style>
+<rect width="1080" height="652" fill="#eef4f8"/>
+<rect width="1080" height="80" fill="#102e45"/>
+<text x="36" y="51" style="font-weight:700;font-size:29px;fill:white">原理图三脚 T 接</text>
+<text x="1040" y="49" text-anchor="end" style="fill:#9fe9dc;font:600 21px Consolas,monospace">LED_A  /  R1.2 + D1.2 + TP1.1</text>
+<rect x="30" y="102" width="500" height="530" rx="14" fill="white"/>
+<rect x="84" y="134" width="392" height="476" fill="url(#grid)" stroke="#d5e4eb"/>
+<g clip-path="url(#frame)">
+<rect x="70" y="428" width="56" height="84" fill="#eef3fa" stroke="#ab8854" stroke-dasharray="5 4"/>
+<rect x="84" y="442" width="28" height="56" fill="#c9d9e4" stroke="#ab8854" />
+<rect x="434" y="428" width="56" height="84" fill="#eef3fa" stroke="#ab8854" stroke-dasharray="5 4"/>
+<rect x="448" y="442" width="28" height="56" fill="#c9d9e4" stroke="#ab8854" />
+<rect x="238" y="120" width="84" height="56" fill="#eef3fa" stroke="#ab8854" stroke-dasharray="5 4"/>
+<rect x="252" y="134" width="56" height="28" fill="#c9d9e4" stroke="#ab8854" />
+<rect x="224" y="414" width="112" height="154" fill="#fef5dc" stroke="#ab8854" stroke-dasharray="5 4"/>
+<rect x="238" y="428" width="84" height="126" fill="#fbe5b3" stroke="#ab8854" />
+<rect x="238" y="260" width="84" height="84" fill="#fef5dc" stroke="#ab8854" stroke-dasharray="5 4"/>
+<rect x="252" y="274" width="56" height="56" fill="#fbe5b3" stroke="#ab8854" />
+</g>
+<polyline points="140,470 196,470 196,386 224,386" fill="none" stroke="#1a64b4" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="224,386 392,386 392,470 420,470" fill="none" stroke="#1a64b4" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="280,190 280,246 224,246 224,386" fill="none" stroke="#087966" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="140" cy="470" r="7" fill="white" stroke="#12374d" stroke-width="4"/>
+<circle cx="420" cy="470" r="7" fill="white" stroke="#12374d" stroke-width="4"/>
+<circle cx="280" cy="190" r="7" fill="white" stroke="#12374d" stroke-width="4"/>
+<circle cx="224" cy="386" r="9" fill="#133850"/>
+<text class="pin" x="303" y="197">TP1.1</text>
+<text class="pin" x="123" y="500">R1.2</text>
+<text class="pin" x="388" y="500">D1.2</text>
+<text text-anchor="middle" x="280" y="310" style="fill:#674121">文字</text>
+<text text-anchor="middle" x="280" y="498" style="fill:#674121">保留区</text>
+<path d="M216 378L184 342H118" fill="none" stroke="#365d70" stroke-width="1.5"/>
+<text class="pin" x="111" y="330">(56, 46)</text>
+<text class="sub" x="566" y="140">单页规划　/　Y 轴向上　/　栅格 2　/　留距 1</text>
+<path d="M566 172H1040 M566 468H1040" stroke="#c4d6e1"/>
+<rect x="566" y="205" width="7" height="62" fill="#1a64b4"/>
+<text x="592" y="226" class="bold">主线　R1.2 到 D1.2</text>
+<text x="592" y="262">先绕开保留区，再在直段中间拆线。</text>
+<rect x="566" y="304" width="7" height="62" fill="#087966"/>
+<text x="592" y="325" class="bold">支线　从 TP1.1 向下引出</text>
+<text x="592" y="361">绕开文字框，从上方垂直接入主线。</text>
+<text x="566" y="430" class="sub">虚线框包含留距，黑点是三条折线的共同端点。</text>
+<text x="566" y="516" class="bold">3 个引脚　·　9 个直段　·　6 个弯</text>
+<text x="566" y="558">主线长 32，支线长 18，使用输入坐标单位。</text>
+<text x="566" y="600" class="sub">教学示意图。落图后仍需核实网表与电气连接。</text>
+</svg>

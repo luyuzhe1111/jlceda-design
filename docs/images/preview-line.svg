@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 546" width="1200" height="546" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" role="img">
+<title>PCB 走线与邻线净距</title><desc>顶层  ·  第 5 行走线与第 7 行邻线  ·  净距下限 6 mil</desc>
+<rect width="1200" height="546" rx="20" fill="#071926"/>
+<defs><pattern id="grid" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.1" fill="#244254"/></pattern></defs>
+<text x="38" y="54" fill="#f3f9fb" font-size="31" text-anchor="start" font-weight="700">PCB 走线与邻线净距</text>
+<text x="38" y="92" fill="#b5cbda" font-size="19" text-anchor="start" font-weight="400">顶层  ·  第 5 行走线与第 7 行邻线  ·  净距下限 6 mil</text>
+<text x="1160" y="52" fill="#5de3ba" font-size="19" text-anchor="end" font-weight="700">JLCEDA  /  改版预览</text>
+<text x="1160" y="92" fill="#b5cbda" font-size="18" text-anchor="end" font-weight="400">沿最短距离示意，非整板视图</text>
+<g transform="translate(36 119)"><rect width="554" height="344" rx="15" fill="#0f2a3b"/><clipPath id="p0"><rect x="18" y="61" width="518" height="214"/></clipPath>
+<text x="24" y="39" fill="#f3f9fb" font-size="20" text-anchor="start" font-weight="700">原走线  /  10 mil</text>
+<text x="530" y="39" fill="#5de3ba" font-size="22" text-anchor="end" font-weight="700">净距 8 mil  ·  达标</text>
+<text x="24" y="319" fill="#b5cbda" font-size="18" text-anchor="start" font-weight="400">中心距 22 mil    /    邻线宽度 18 mil</text>
+<g clip-path="url(#p0)"><rect width="554" height="344" fill="url(#grid)"/>
+<line x1="76.92308" y1="117.92308" x2="384.07692" y2="117.92308" stroke="#ffca6b" stroke-width="85.84615" stroke-linecap="round"/>
+<line x1="57.84615" y1="222.84615" x2="403.15385" y2="222.84615" stroke="#64c9ff" stroke-width="47.69231" stroke-linecap="round"/>
+<line x1="384.07692" y1="160.84615" x2="495.00000" y2="160.84615" stroke="#b5cbda" stroke-width="1.00000" stroke-linecap="butt"/>
+<line x1="464.00000" y1="160.84615" x2="490.00000" y2="160.84615" stroke="#5de3ba" stroke-width="3.00000" stroke-linecap="butt"/>
+<line x1="384.07692" y1="199.00000" x2="495.00000" y2="199.00000" stroke="#b5cbda" stroke-width="1.00000" stroke-linecap="butt"/>
+<line x1="464.00000" y1="199.00000" x2="490.00000" y2="199.00000" stroke="#5de3ba" stroke-width="3.00000" stroke-linecap="butt"/>
+<line x1="477.00000" y1="160.84615" x2="477.00000" y2="199.00000" stroke="#5de3ba" stroke-width="3.00000" stroke-linecap="butt"/>
+</g></g>
+<g transform="translate(610 119)"><rect width="554" height="344" rx="15" fill="#0f2a3b"/><clipPath id="p1"><rect x="18" y="61" width="518" height="214"/></clipPath>
+<text x="24" y="39" fill="#f3f9fb" font-size="20" text-anchor="start" font-weight="700">拟加宽  /  16 mil</text>
+<text x="530" y="39" fill="#ff9184" font-size="22" text-anchor="end" font-weight="700">净距 5 mil  ·  不足</text>
+<text x="24" y="319" fill="#b5cbda" font-size="18" text-anchor="start" font-weight="400">中心距 22 mil    /    邻线宽度 18 mil</text>
+<g clip-path="url(#p1)"><rect width="554" height="344" fill="url(#grid)"/>
+<line x1="76.92308" y1="117.92308" x2="384.07692" y2="117.92308" stroke="#ffca6b" stroke-width="85.84615" stroke-linecap="round"/>
+<line x1="72.15385" y1="222.84615" x2="388.84615" y2="222.84615" stroke="#64c9ff" stroke-width="76.30769" stroke-linecap="round"/>
+<line x1="384.07692" y1="160.84615" x2="495.00000" y2="160.84615" stroke="#b5cbda" stroke-width="1.00000" stroke-linecap="butt"/>
+<line x1="464.00000" y1="160.84615" x2="490.00000" y2="160.84615" stroke="#ff9184" stroke-width="3.00000" stroke-linecap="butt"/>
+<line x1="384.07692" y1="184.69231" x2="495.00000" y2="184.69231" stroke="#b5cbda" stroke-width="1.00000" stroke-linecap="butt"/>
+<line x1="464.00000" y1="184.69231" x2="490.00000" y2="184.69231" stroke="#ff9184" stroke-width="3.00000" stroke-linecap="butt"/>
+<line x1="477.00000" y1="160.84615" x2="477.00000" y2="184.69231" stroke="#ff9184" stroke-width="3.00000" stroke-linecap="butt"/>
+</g></g>
+<text x="38" y="512" fill="#b5cbda" font-size="18" text-anchor="start" font-weight="400">黄色为最近的异网对象，蓝色为目标走线。仅比较指定类别的净距，仍需核对项目规则及整板 DRC。</text>
+</svg>

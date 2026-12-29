@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 546" width="1200" height="546" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" role="img">
+<title>电源线加宽到哪一档？</title><desc>1 A  ·  铜温 60 °C  ·  成品铜厚 35 μm  ·  第 5 行 VCC_3V3  ·  原宽 10 mil</desc>
+<rect width="1200" height="546" rx="20" fill="#071926"/>
+<defs><pattern id="grid" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.1" fill="#244254"/></pattern></defs>
+<text x="38" y="54" fill="#f3f9fb" font-size="31" text-anchor="start" font-weight="700">电源线加宽到哪一档？</text>
+<text x="38" y="92" fill="#b5cbda" font-size="19" text-anchor="start" font-weight="400">1 A  ·  铜温 60 °C  ·  成品铜厚 35 μm  ·  第 5 行 VCC_3V3  ·  原宽 10 mil</text>
+<text x="1160" y="52" fill="#5de3ba" font-size="19" text-anchor="end" font-weight="700">JLCEDA  /  改版预览</text>
+<text x="1160" y="92" fill="#b5cbda" font-size="18" text-anchor="end" font-weight="400">教学样例   /   A21</text>
+<rect x="36" y="118" width="1128" height="344" rx="14" fill="#0f2a3b"/>
+<text x="70" y="152" fill="#b5cbda" font-size="18" text-anchor="start" font-weight="700">线宽 / mil</text>
+<text x="230" y="152" fill="#b5cbda" font-size="18" text-anchor="start" font-weight="700">回路压降 ≤ 50 mV</text>
+<text x="591" y="152" fill="#b5cbda" font-size="18" text-anchor="start" font-weight="700">过孔净距 ≥ 7 mil</text>
+<text x="967" y="152" fill="#b5cbda" font-size="18" text-anchor="start" font-weight="700">比较结果</text>
+<line x1="57.00000" y1="168.00000" x2="1140.00000" y2="168.00000" stroke="#244254" stroke-width="2.00000" stroke-linecap="butt"/>
+<text x="78" y="201" fill="#f3f9fb" font-size="22" text-anchor="start" font-weight="700">11</text>
+<text x="230" y="201" fill="#f3f9fb" font-size="20" text-anchor="start" font-weight="400">51.13</text>
+<line x1="404.00000" y1="180.00000" x2="404.00000" y2="208.00000" stroke="#b5cbda" stroke-width="1.20000" stroke-linecap="butt"/>
+<rect x="375.736" y="188" width="28.2642" height="12" rx="3" fill="#ff9184"/>
+<text x="591" y="201" fill="#f3f9fb" font-size="20" text-anchor="start" font-weight="400">8.5</text>
+<line x1="765.00000" y1="180.00000" x2="765.00000" y2="208.00000" stroke="#b5cbda" stroke-width="1.20000" stroke-linecap="butt"/>
+<rect x="765" y="188" width="112.5" height="12" rx="3" fill="#5de3ba"/>
+<text x="967" y="201" fill="#ff9184" font-size="19" text-anchor="start" font-weight="700">压降超限</text>
+<rect x="50" y="220" width="1100" height="40" rx="6" fill="#123b42"/>
+<text x="78" y="247" fill="#f3f9fb" font-size="22" text-anchor="start" font-weight="700">12</text>
+<text x="230" y="247" fill="#f3f9fb" font-size="20" text-anchor="start" font-weight="400">49.40</text>
+<line x1="404.00000" y1="226.00000" x2="404.00000" y2="254.00000" stroke="#b5cbda" stroke-width="1.20000" stroke-linecap="butt"/>
+<rect x="404" y="234" width="14.9204" height="12" rx="3" fill="#5de3ba"/>
+<text x="591" y="247" fill="#f3f9fb" font-size="20" text-anchor="start" font-weight="400">8.0</text>
+<line x1="765.00000" y1="226.00000" x2="765.00000" y2="254.00000" stroke="#b5cbda" stroke-width="1.20000" stroke-linecap="butt"/>
+<rect x="765" y="234" width="75" height="12" rx="3" fill="#5de3ba"/>
+<text x="967" y="247" fill="#5de3ba" font-size="19" text-anchor="start" font-weight="700">通过</text>
+<rect x="50" y="266" width="1100" height="40" rx="6" fill="#123b42"/>
+<text x="78" y="293" fill="#f3f9fb" font-size="22" text-anchor="start" font-weight="700">13</text>
+<text x="230" y="293" fill="#f3f9fb" font-size="20" text-anchor="start" font-weight="400">47.94</text>
+<line x1="404.00000" y1="272.00000" x2="404.00000" y2="300.00000" stroke="#b5cbda" stroke-width="1.20000" stroke-linecap="butt"/>
+<rect x="404" y="280" width="51.4613" height="12" rx="3" fill="#5de3ba"/>
+<text x="591" y="293" fill="#f3f9fb" font-size="20" text-anchor="start" font-weight="400">7.5</text>
+<line x1="765.00000" y1="272.00000" x2="765.00000" y2="300.00000" stroke="#b5cbda" stroke-width="1.20000" stroke-linecap="butt"/>
+<rect x="765" y="280" width="37.5" height="12" rx="3" fill="#5de3ba"/>
+<text x="967" y="293" fill="#5de3ba" font-size="19" text-anchor="start" font-weight="700">通过</text>
+<rect x="50" y="312" width="1100" height="40" rx="6" fill="#123b42"/>
+<text x="78" y="339" fill="#f3f9fb" font-size="22" text-anchor="start" font-weight="700">14</text>
+<text x="230" y="339" fill="#f3f9fb" font-size="20" text-anchor="start" font-weight="400">46.69</text>
+<line x1="404.00000" y1="318.00000" x2="404.00000" y2="346.00000" stroke="#b5cbda" stroke-width="1.20000" stroke-linecap="butt"/>
+<rect x="404" y="326" width="82.782" height="12" rx="3" fill="#5de3ba"/>
+<text x="591" y="339" fill="#f3f9fb" font-size="20" text-anchor="start" font-weight="400">7.0</text>
+<line x1="765.00000" y1="318.00000" x2="765.00000" y2="346.00000" stroke="#b5cbda" stroke-width="1.20000" stroke-linecap="butt"/>
+<rect x="763" y="326" width="4" height="12" rx="3" fill="#ffca6b"/>
+<text x="967" y="339" fill="#ffca6b" font-size="19" text-anchor="start" font-weight="700">通过 · 刚好达界</text>
+<text x="78" y="385" fill="#f3f9fb" font-size="22" text-anchor="start" font-weight="700">15</text>
+<text x="230" y="385" fill="#f3f9fb" font-size="20" text-anchor="start" font-weight="400">45.60</text>
+<line x1="404.00000" y1="364.00000" x2="404.00000" y2="392.00000" stroke="#b5cbda" stroke-width="1.20000" stroke-linecap="butt"/>
+<rect x="404" y="372" width="109.927" height="12" rx="3" fill="#5de3ba"/>
+<text x="591" y="385" fill="#f3f9fb" font-size="20" text-anchor="start" font-weight="400">6.5</text>
+<line x1="765.00000" y1="364.00000" x2="765.00000" y2="392.00000" stroke="#b5cbda" stroke-width="1.20000" stroke-linecap="butt"/>
+<rect x="727.5" y="372" width="37.5" height="12" rx="3" fill="#ff9184"/>
+<text x="967" y="385" fill="#ff9184" font-size="19" text-anchor="start" font-weight="700">净距不足</text>
+<text x="78" y="431" fill="#f3f9fb" font-size="22" text-anchor="start" font-weight="700">16</text>
+<text x="117" y="430" fill="#b5cbda" font-size="15" text-anchor="start" font-weight="400">原目标</text>
+<text x="230" y="431" fill="#f3f9fb" font-size="20" text-anchor="start" font-weight="400">44.65</text>
+<line x1="404.00000" y1="410.00000" x2="404.00000" y2="438.00000" stroke="#b5cbda" stroke-width="1.20000" stroke-linecap="butt"/>
+<rect x="404" y="418" width="133.678" height="12" rx="3" fill="#5de3ba"/>
+<text x="591" y="431" fill="#f3f9fb" font-size="20" text-anchor="start" font-weight="400">6.0</text>
+<line x1="765.00000" y1="410.00000" x2="765.00000" y2="438.00000" stroke="#b5cbda" stroke-width="1.20000" stroke-linecap="butt"/>
+<rect x="690" y="418" width="75" height="12" rx="3" fill="#ff9184"/>
+<text x="967" y="431" fill="#ff9184" font-size="19" text-anchor="start" font-weight="700">净距不足</text>
+<text x="38" y="512" fill="#b5cbda" font-size="18" text-anchor="start" font-weight="400">竖线为各项限值，向右表示有余量，向左表示不足。六档均满足邻线净距。只读估算，仍需复核工艺公差和整板 DRC。</text>
+</svg>

@@ -1,0 +1,71 @@
+{
+  "kind": "pads",
+  "version": 1,
+  "project": "spi-demo",
+  "document": "spi-board",
+  "padCount": 10,
+  "components": [
+    {
+      "id": "header",
+      "ref": "J3",
+      "pads": [
+        {
+          "id": "J3-1",
+          "pin": "1",
+          "net": "GND"
+        },
+        {
+          "id": "J3-2",
+          "pin": "2",
+          "net": "SCK"
+        },
+        {
+          "id": "J3-3",
+          "pin": "3",
+          "net": "MOSI"
+        },
+        {
+          "id": "J3-4",
+          "pin": "4",
+          "net": "MISO"
+        },
+        {
+          "id": "J3-5",
+          "pin": "5",
+          "net": "CS_N"
+        }
+      ]
+    },
+    {
+      "id": "controller",
+      "ref": "U1",
+      "pads": [
+        {
+          "id": "U1-11",
+          "pin": "11",
+          "net": "GND"
+        },
+        {
+          "id": "U1-12",
+          "pin": "12",
+          "net": "SCK"
+        },
+        {
+          "id": "U1-13",
+          "pin": "13",
+          "net": "MOSI"
+        },
+        {
+          "id": "U1-14",
+          "pin": "14",
+          "net": "MISO"
+        },
+        {
+          "id": "U1-15",
+          "pin": "15",
+          "net": "CS_N"
+        }
+      ]
+    }
+  ]
+}

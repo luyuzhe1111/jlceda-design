@@ -82,6 +82,137 @@ python jlceda-design/scripts/check.py handoff examples/led/expected.csv examples
 
 先确认 LED 极性和预期表版本。若预期成立，在原理图修正阳极连接，核对转板差异后再同步。重新导出图板两份网表，复查 D1 的实铜、飞线和 DRC。只在 PCB 上改网会留下下次同步时被覆盖的风险。
 
+## 6. 网名变化与接线变化
+
+接收 PCB 改版时，先比较同一批逻辑脚在两份网表中的分组。保持 [原理图回读](readback.enet) 不变，依次换入正常、[整网改名](renamed.csv)和[错接](pcb-wrong.csv)的 PCB 表。
+
+```sh
+python jlceda-design/scripts/check.py topology examples/led/readback.enet examples/led/pcb.csv
+python jlceda-design/scripts/check.py topology examples/led/readback.enet examples/led/renamed.csv
+python jlceda-design/scripts/check.py topology examples/led/readback.enet examples/led/pcb-wrong.csv
+```
+
+| PCB 表 | 网名变化的脚 | 丢失同网引脚对 | 新增同网引脚对 | 退出码 |
+|---|---|---|---|---|
+| pcb.csv | 0 | 0 | 0 | 0 |
+| renamed.csv | 2 | 0 | 0 | 1 |
+| pcb-wrong.csv | 1 | 1 | 2 | 1 |
+
+改名版中 R1.2 和 D1.2 一起从 LED_A 变成 INDICATOR_A。整组成员不变，但需要核查改名是否获准，以及关联网络类、测试点和约束是否仍生效。
+
+错接版中，D1.2 与 R1.2 分离，转而与 D1.1、J1.2 同网。D1 两脚现在都落在 GND。先按原理图意图核对极性、封装脚号和转板变更，再查 PCB 实际走线。报告里的 `witness` 仅列一对例子。计数描述逻辑关系变化，不能推算板上有几处断铜或短路。
+
+## 7. 绕过保留区连接两个引脚
+
+给第 3 步的 LED_A 增加一道假设的限制。R1.2 向右出线，D1.2 向左出线，正中间要给注释留空间。只替这两个引脚规划一根线，原文件保持不变。
+
+![左图在保留区上方通过，右图保留区贯穿窗口，停止规划](../../docs/images/route-led.svg)
+
+```sh
+python -B jlceda-design/scripts/route.py examples/led/route.json local-route.json
+python -B jlceda-design/scripts/check.py wires local-route.json
+python -B jlceda-design/scripts/route.py examples/led/blocked.json local-route-blocked.json
+```
+
+1. [可通行窗口](route.json) 中，栅格为 2，保留区上沿为 43，外扩 1 后连边界 44 也不能碰。因此走到 y=46 再横穿。总长为 32 个图页坐标单位，含 4 个拐点。
+2. 第二条检查生成的两个端点与 5 段正交线。应见 `geometry_ok=true`。它只检查候选内部的几何关系，周围对象由第一条命令的 `avoid` 指定。
+3. [封闭窗口](blocked.json) 把保留区延伸到上下边界。预期 `no_path`，退出码 1。先核对范围与障碍，必要时调整布局或扩大窗口。不要为求有解而删掉障碍。
+
+每次运行用新文件名，前两条命令共用同一份输出。真实图页须另查引脚方向、画面、网表和原生检查。输入整理方法见[两脚避障](../../jlceda-design/references/checks.md#两脚避障)。
+
+## 8 一个逻辑脚对应两个焊盘
+
+![J1.2 两个同号盘在缺盘和错网时的区别](../../docs/images/pad-handoff.svg)
+
+这里假设连接器换成一个同号分盘的教学封装。J1 的 2 脚在[原理图](readback.enet)中仍只出现一次，按封装图应有两个接地焊盘，所以[独立预期表](expected-pads.csv)中有两行 `J1,2,GND`。本节用三份模拟的器件焊盘摘要演示，未调用活动编辑器。
+
+```sh
+python -B jlceda-design/scripts/check.py handoff examples/led/expected-pads.csv examples/led/readback.enet examples/led/pads-missing.json --physical
+python -B jlceda-design/scripts/check.py handoff examples/led/expected-pads.csv examples/led/readback.enet examples/led/pads-conflict.json --physical
+python -B jlceda-design/scripts/check.py handoff examples/led/expected-pads.csv examples/led/readback.enet examples/led/pads.json --physical
+```
+
+| 模拟 PCB 快照 | 网名一致的逻辑脚 | 焊盘总数 | 退出码 | 结论 |
+|---|---|---|---|---|
+| [缺盘](pads-missing.json) | 6/6 | 6 | 1 | J1.2 应有 2 个盘，实际只有 1 个 |
+| [同号异网](pads-conflict.json) | 5/6 | 7 | 1 | J1-pad-2 接 GND，J1-pad-3 接 LED_A |
+| [正常](pads.json) | 6/6 | 7 | 0 | 同号盘都接地，网名和数量符合预期 |
+
+第一例先查封装版本、分盘是否合并或遗漏以及 API 返回范围。第二例先查封装脚号映射与转板差异，再看实际铜连接。同号盘数相同也可能有位置偏差或漏接。真实 PCB 的采集命令、限制和核对字段见[器件焊盘快照](../../jlceda-design/references/cli.md#导出器件焊盘快照)和[实体盘三方核对](../../jlceda-design/references/checks.md#同号分盘的三方核对)。
+
+## 9 生成可筛选的离线报告
+
+把[错误图表](wrong.csv)与[混合故障快照](pads-mixed.json)一起和[独立焊盘预期](expected-pads.csv)比较。预期与实际都是 7 个实体焊盘。命令返回 1 并生成 HTML。每次复验请指定新的文件名。
+
+```sh
+python -B jlceda-design/scripts/check.py handoff examples/led/expected-pads.csv examples/led/wrong.csv examples/led/pads-mixed.json --physical --html local-review.html --limit 1
+```
+
+![三处转板差异的离线核对报告](../../docs/images/handoff-report.png)
+
+用浏览器直接打开 `local-review.html`。终端只列一个样例，报告里可以搜索全部 3 个问题。
+
+| 搜索 | 证据 | 建议先查 |
+|---|---|---|
+| `D1.2` | 预期 LED_A，原理图和 PCB 都接 GND | 二极管极性、独立预期与原理图接线 |
+| `J1.2` | 网名为 GND，应有两盘，只读到一盘 | 库版本、分盘与回读范围 |
+| `R1.2` | 应有一个盘，实际两盘分别接 LED_A、GND | 额外焊盘的编号与网络，查实际铜连接 |
+
+J1 少一个盘，R1 多一个盘，两个数量错误正好抵消。按“同号异网”筛选后只显示 R1.2。打印时仍保留全部差异，便于整体复查。示例文件均为合成数据，未反映真实板卡状态。
+
+## 10 引脚全对也可能选错板
+
+同一个工程里有两块板，器件和网络完全相同。比较[关联 PCB](pads.json) 和[另一块 PCB](pads-other.json)，唯一不同的是文档标识。用[示意原理图快照](schematic.json)中的 `jlcedaDesign.pcb` 和 PCB 快照的 `document` 检查目标。这里使用合成数据，不启动编辑器。
+
+```sh
+python -B jlceda-design/scripts/check.py handoff examples/led/expected-pads.csv examples/led/schematic.json examples/led/pads-other.json --physical --require-pair
+python -B jlceda-design/scripts/check.py handoff examples/led/expected-pads.csv examples/led/readback.enet examples/led/pads.json --physical --require-pair
+python -B jlceda-design/scripts/check.py handoff examples/led/expected-pads.csv examples/led/schematic.json examples/led/pads.json --physical --require-pair
+```
+
+| 输入 | 退出码 | 结论 |
+|---|---|---|
+| 另一块 PCB | 2 | PCB 标识不符，停止。不能用焊盘数量相同来确认目标 |
+| [普通网表](readback.enet) | 2 | 没有图板关联字段，无法完成严格核对 |
+| 配对快照 | 0 | `pairing=matched`，6 个逻辑脚、7 个焊盘符合独立预期 |
+
+普通网表仍可按第 8 节检查，结果会注明 `pairing=unverified`。对于明确冲突的快照，省略 `--require-pair` 仍会停止。身份一致无法证明两份快照取自相同修订。真实项目先核对版本和装配变体，再参照[采集步骤](../../jlceda-design/references/cli.md#按关联板采集原理图网表)复查。
+
+## 11 三方空网也要有依据
+
+**LED 教学接口定义 Rev B**　教学连接器 J1 改为三个触点。1 脚接 VCC_3V3，2 脚接 GND 且保留两个同号接地盘，3 脚作为预留触点，要求保持悬空。本段是独立设定的教学条件，未引用实际器件规格。前面各节仍用旧版两触点连接器。
+
+[预期表](expected-nc.csv)、[原理图快照](schematic-nc.json)和[PCB 快照](pads-nc.json)的 J1.3 都有记录，网名都为空。先用[空清单](nc-none.json)检查这份变体，再使用[按接口定义填写的清单](nc-list.json)，最后把同一份清单放回旧版图板。
+
+```sh
+python -B jlceda-design/scripts/check.py handoff examples/led/expected-nc.csv examples/led/schematic-nc.json examples/led/pads-nc.json --physical --require-pair --nc-list examples/led/nc-none.json --html local-nc.html
+python -B jlceda-design/scripts/check.py handoff examples/led/expected-nc.csv examples/led/schematic-nc.json examples/led/pads-nc.json --physical --require-pair --nc-list examples/led/nc-list.json
+python -B jlceda-design/scripts/check.py handoff examples/led/expected-pads.csv examples/led/schematic.json examples/led/pads.json --physical --require-pair --nc-list examples/led/nc-list.json
+```
+
+| 用例 | 预期结果 | 如何判断 |
+|---|---|---|
+| 新版配空清单 | 退出 1，`nc_undocumented` | 七脚网名一致、八个焊盘齐全，但 J1.3 的空网缺少说明。打开 local-nc.html 搜索 J1.3 |
+| 新版配新版清单 | 退出 0，`nc_matched=1` | J1.3 在三方均为空网，清单给出原因与来源。真实工程仍需核实引用内容 |
+| 旧版配新版清单 | 退出 1，`nc_missing` | 三份输入里都没有 J1.3。核对板卡修订、装配变体和清单版本，不能直接删掉记录 |
+
+不带 `--nc-list` 时，三份表共同留空仍会计入一致。核对真实器件时先读手册里的引脚处理要求，勿根据回读空网反向生成清单。清单只用于检查，工具不会写入未连接标记。见[字段和范围](../../jlceda-design/references/checks.md#按清单核实悬空脚)。
+
+## 12 为 LED 增加测试点
+
+[三脚教学输入](../../jlceda-design/assets/selftest/tee.json)在原来的 R1.2 和 D1.2 之间加一个同网测试点 TP1.1，额外留出文字空间。这是独立的接线方案，前面六脚的 LED 基准表保持原样。在仓库根目录运行，文件名须未占用。第一条成功后再运行第二条。
+
+```sh
+python -B jlceda-design/scripts/route.py --tee jlceda-design/assets/selftest/tee.json local-tee.json
+python -B jlceda-design/scripts/check.py wires local-tee.json
+```
+
+![LED_A 主线绕开保留区，测试点支线绕开文字，三条折线在同一坐标接合](../../docs/images/route-tee.svg)
+
+主线从 (50, 40) 到 (70, 40)，支线从 (60, 60) 向下引出。查看输出中的 `source_lines`。第一条和第三条以 [56, 46] 结尾，第二条以此开始。主线长 32，支线长 18，合计 6 弯、9 个直段。第二条命令应报告 `terminal_count=3`、`geometry_ok=true`、交叉与分离组计数均为 0。
+
+图按规划结果绘制，未写入原生工程。若抹去主线上的拆分点，即使看起来相接，也会报 `UNSPLIT_T`。[反例测试](../../tests/test_tee.py)展示了这一差异。实际转板时请为新增的 TP1 更新独立预期、封装映射和焊盘计划。详见[适用范围](../../jlceda-design/references/checks.md#三脚同网-t-接)。
+
 ## 结果与预期不同时
 
 | 现象 | 先查什么 |

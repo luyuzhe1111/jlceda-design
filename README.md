@@ -1,12 +1,92 @@
 # 嘉立创 EDA 专业版 · 原理图与 PCB 设计技能
 
-**`$jlceda-design`** 帮助 AI 在嘉立创 EDA 专业版（EasyEDA Pro）中设计、续画和审查电路。从原理图、供电和布局布线到 FPGA、RK3566、RK3588 系列与多层高速板，按任务读取专题。离线示例仅依赖 Python 标准库。
+**`$jlceda-design`** 帮助 AI 在嘉立创 EDA 专业版（EasyEDA Pro）中设计、续画和审查电路。从原理图、供电和布局布线到 FPGA、RK3566、RK3588 系列与多层高速板，按任务读取专题。多数示例仅依赖 Python 标准库。原生改版实测另需嘉立创专业版 CLI。
 
 [安装与排错](docs/getting-started.md) · [使用示例](docs/working-with-ai.md) · [技能入口](jlceda-design/SKILL.md) · [资料章节对照](docs/coverage.md) · [来源与许可](jlceda-design/SOURCES.md)
 
-![逐脚比对示例。3.3 V 指示灯两份网表的脚数和网络总数相同，D1 的 2 脚却被误接地](docs/images/led-check.png)
+## 一条命令离线试用
+
+下载完整仓库或解压 Skill 安装包。在能看到 `jlceda-design` 文件夹的目录运行，需 Python 3.9+。
+
+```sh
+python -B jlceda-design/scripts/selftest.py
+```
+
+预期 **PASS 3/3**。自检重排一根原理图导线，找出图板共同错接的 D1.2，再比较六档 PCB 线宽。它只读随包教学数据，无需登录或打开工程。[安装到 Codex 与失败排查](docs/getting-started.md#解压后先试跑)
+
+## 参赛项目 · AI 辅助工程改版
+
+**#嘉立创EDA AI生态热身赛**　AI Agent 赛道 · Agent Skill
+
+硬件工程师要求加宽一条电源线。如何确认锁定的地线保持原样，附近过孔仍有足够净距？这个 Skill 让模型按修订单定位对象，用嘉立创官方 CLI 校验源文件，再核对实际改动与邻近铜的间距。
+
+[目标验收表](docs/acceptance.md) · [原生文件与计算过程](examples/native/README.md) · [模型运行记录](docs/model-run.md) · [基础日志](docs/run.json) · [扩展日志](docs/extended.json)
+
+![电源线拟从 10 mil 加宽到 16 mil，到过孔外环的净距从 9 mil 降至 6 mil，低于本例要求的 7 mil](docs/images/preview-via.svg)
+
+示例中，电源线从 10 加宽到 16 mil 后，压降降低了，离 GND 过孔却只剩 6 mil，低于本例要求的 7 mil。以下命令能离线生成这张对照图。绘图成功仅表示预览已生成。
+
+```sh
+python jlceda-design/scripts/preview.py via examples/native/vias.epcb2 examples/native/change.json local-preview-via.svg --minimum-mil 7
+```
+
+[原理图端点对照](docs/images/preview-wire.svg) · [异网邻线对照](docs/images/preview-line.svg) · [生成命令与范围](examples/native/README.md)
+
+### 按工程问题选择演示
+
+| 工程问题 | 观察结果 | 复现 |
+|---|---|---|
+| 规划的原理图导线碰到地线怎么办？ | 从下方绕行，保留两个端点和原有 GND | [原线与新路线](docs/images/preview-route.svg) · [离线生成](examples/native/README.md#13-改线前预览规划窗口) · [生成副本](examples/native/README.md#12-绕开图页上的已有导线) |
+| 测试点支线被地线挡住怎么办？ | 读入图页后改从右侧接入，另存 .esch2 副本，复验会定位偏移的支线末端 | [离线对照](docs/images/preview-tee.svg) · [副本回读](docs/images/native-tee.svg) · [生成与复验](examples/native/README.md#15-把三脚-t-接写入图页副本) |
+| 加一个测试点，怎样保证支线接到主线？ | 避开文字与保留区，主线在 (56, 46) 拆段，三条折线共端点 | [接线图](docs/images/route-tee.svg) · [离线复现](examples/led/README.md#12-为-led-增加测试点) |
+| 如何区分 T 形接触与十字交叉？ | 端点停在线段中部时提示复核，两线中部相交只记位置 | [对照图](docs/images/wire-contacts.svg) · [命令](examples/native/README.md#10-端点接触与中部交叉) |
+| 工程改了网名，还能单独核对 SPI 的三组引脚吗？ | 按连接关系核对 6 脚，发现 3 对应同网却分开、3 对应分开却同网。修正后 3 组均匹配 | [连接对照图](docs/images/spi-links.svg) · [报告截图](docs/images/links-report.png) · [离线生成](jlceda-design/references/checks.md#按接口分组生成离线报告) |
+| USB-C 的 D+ 有两个脚，为什么还没接到控制器？ | A6、B6 只在 J1 上同网。独立接口表指出 ESD1.1 和 U1.05 的网名多了一个下划线 | [前后对照](docs/images/usb-peers.svg) · [离线复验](jlceda-design/references/checks.md#查找只涉及一个位号的多脚网) |
+| 手上只有一份网表，能先查什么？ | J2.2 有两个实体盘，却只有一个逻辑脚。U1.5 的网名与它相差一个字母的大小写 | [单脚网与网名复查](jlceda-design/references/checks.md#用单份网表查找缺少对端的网络) |
+| SPI 每个网都有两个端点，线序就一定对吗？ | 三方核对发现 J3 的时钟和两根数据线轮换。修正快照中 10 脚全部匹配 | [报告截图](docs/images/spi-cycle.png) · [三步复验](jlceda-design/references/checks.md#排查-spi-接口的多脚轮换) |
+| 图板一致，串口为什么还可能收不到数据？ | J2 的 2、3 脚与独立接口定义相反。两处偏差归为一组，保留每脚的焊盘证据 | [报告截图](docs/images/uart-swap.png) · [离线复现](jlceda-design/references/checks.md#排查同一器件上的两脚互换) |
+| 原理图和 PCB 都把同一脚留空，算合格吗？ | 核对独立悬空清单，识别缺少依据和旧版缺脚 | [教学变体](examples/led/README.md#11-三方空网也要有依据) |
+| 邻线净距合格后，供电压降够低吗？ | 两块板的邻线净距都是 83 mil，回路压降分别为 56.05 和 44.65 mV，只有后者符合 50 mV 预算 | [对照实验](examples/native/README.md#9-把回流也算进压降) |
+| 过孔净距够了，焊盘也安全吗？ | 先比较五档退距。30 mil 时距地焊盘只有 7.73 mil，20 mil 时为 14.80 mil | [五档试算](docs/images/preview-chamfer.svg) · [几何图](docs/images/corner-pad.svg) · [试算并复验](examples/native/README.md#17-焊盘旁的倒角退多少) |
+| 直角改为两次 45° 转向，退多少合适？ | 同一过孔旁各退 50 mil 时净距不足，各退 30 mil 时生成可复验的 PCB 副本 | [同尺度图](docs/images/corner.svg) · [生成与复验](examples/native/README.md#16-倒角后还能避开过孔吗) |
+| 加了扩展板，I²C 为什么反而读不到？ | SDA 并联上拉过强，SCL 上升过慢。分开计算并定位板端测点 | [上拉阻值图](docs/images/i2c.svg) · [实例和命令](jlceda-design/references/electrical.md) |
+| 两条平行走线为什么会短路？ | 把线宽算进去，区分铜边相叠、相切、间隙不足和恰好达标 | [四种间距](docs/images/trace-spacing.svg) · [复验](examples/native/README.md#19-中心线分离时检查铜边净距) |
+| 转角都正常，还可能短路吗？ | 顶层电源与地相交，按网名、行号和坐标定位，单独列出同网 T 接和重叠 | [局部放大图](docs/images/trace-contacts.svg) · [复验](examples/native/README.md#18-转角正常时检查异网交叉) |
+| 同一位置的顶层和底层转角会混在一起吗？ | 按层和网名独立识别直角、锐角。三条线共端点的分支单列 | [转角图解](docs/images/trace-bends.svg) · [原生文件复验](examples/native/README.md#14-分层检查走线转角) |
+| 线端离焊盘拐角还有多远？ | 加宽后 10 mil 净距降到 7 mil，低于本例的 8 mil 要求 | [同尺度预览](docs/images/preview-smd.svg) · [生成与核算](examples/native/README.md#8-线端和焊盘拐角) |
+| 原目标 16 mil 太宽，还能选哪几档？ | 12、13、14 mil 同时满足示例压降和净距要求，原修订单不变 | [六档对照图](docs/images/width-options.svg) · [命令](examples/native/README.md#11-线宽选择与余量) |
+
+### 完整仓库验收
+
+下载完整仓库后，在本 README 所在目录打开终端。准备 Python 3.9+ 即可体验原理图接线、图板核对、PCB 禁布区和压降计算。
+
+```sh
+python -B verify.py --offline
+```
+
+预期 **PASS 52/52**。验收器会核对每次退出码及关键字段。故障案例要准确报出预置问题才算通过。打开[离线日志](docs/offline.json)或[逐项复验命令](docs/commands.md)查看证据。
+
+| 想验证什么 | 运行命令 | 预期结果 |
+|---|---|---|
+| 快速检查 4 个基础目标 | `python -B verify.py` | PASS 5/5 |
+| 复现原演示视频，含官方校验 | `python -B verify.py --cli` | PASS 10/10 |
+| 运行全部 42 个目标，含官方校验 | `python -B verify.py --extended` | PASS 100/100 |
+
+后两项需安装[嘉立创 EDA 专业版](https://pro.lceda.cn/)，将 `lceda-pro` 或 `easyeda-pro` 所在目录加入 PATH。用 `lceda-pro format validate --help` 检查支持情况。验收只用教学输入，无需打开私人项目。可追加 `--report local-review.json` 另存日志。
+
+安装到 Codex 时，复制整个 [jlceda-design](jlceda-design/) 至项目的 `.agents/skills/`，在新会话中调用 `$jlceda-design`。[查看安装步骤](docs/getting-started.md) · [试用模型任务](docs/model-run.md)
+
+### 生成第一份审查报告
+
+```sh
+python -B jlceda-design/scripts/check.py handoff examples/led/expected-pads.csv examples/led/wrong.csv examples/led/pads-mixed.json --physical --html local-review.html
+```
+
+本例故意放入 3 处差异，因此命令返回 1。用浏览器打开 `local-review.html`，搜索 `J1.2`，看看为什么焊盘总数相同仍会漏盘。报告可离线筛选、打印，无需模型账号。重复运行请换新文件名。[复现三处问题](examples/led/README.md#9-生成可筛选的离线报告) · [报告截图](docs/images/handoff-report.png)
 
 ## 用两条命令试出一个错接
+
+![逐脚比对示例。3.3 V 指示灯两份网表的脚数和网络总数相同，D1 的 2 脚却被误接地](docs/images/led-check.png)
 
 在包含本 README 和 `jlceda-design/` 的目录打开终端。使用 Python 3.9 或更新版本，无需安装 EDA、联网或提供工程。
 
@@ -23,7 +103,7 @@ python jlceda-design/scripts/check.py nets examples/led/expected.csv examples/le
 
 第二份数据故意把发光二极管阳极接到了地。只比较总数会漏掉这个问题。[完整 LED 教程](examples/led/README.md) 还会核对正交接线、BOM、贴片坐标与工程应装清单。
 
-**转板时，图板一致也可能接错。** [三方核对示例](examples/led/README.md#5-检查原理图和-pcb-共同接错的脚) 用独立预期检查原理图和 PCB，可区分哪一侧偏离预期，也能发现双方都漏掉的预期引脚。
+**转板时，图板一致也可能接错。** [三方核对示例](examples/led/README.md#5-检查原理图和-pcb-共同接错的脚) 用独立预期检查原理图和 PCB，可区分哪一侧偏离预期，也能发现双方都漏掉的预期引脚。若三份输入都把同一脚留空，可用 [NC 清单对照](examples/led/README.md#11-三方空网也要有依据) 检查是否有悬空依据，以及旧版声明是否仍然适用。
 
 ## 可以用它做什么
 
@@ -69,10 +149,11 @@ python jlceda-design/scripts/check.py nets examples/led/expected.csv examples/le
 
 例如做 RK3566 底板，先查模块引出了哪些信号。改成裸芯片板后，还要解决混合球距、DDR 和供电。RK3588 与 RK3588S 需分别核球表和共享的高速接口。详见 [RK 板级实例](examples/rockchip/README.md)。
 
-## 六个可以复现的案例
+## 七个可以复现的案例
 
 | 案例 | 可动手验证的内容 | 教学重点 |
 |---|---|---|
+| [原生文件增量改版](examples/native/README.md) | 失效导线组、加宽指定电源线、保护锁定线和复算压降 | 官方格式校验通过后仍能发现误改 |
 | [原理图排版与 PCB 摆件](examples/placement/README.md) | 图解标签压字、标题栏冲突与双面禁布区 | 分辨同面碰撞、异面投影和工具空间，试移后复查 |
 | [3.3 V 指示灯](examples/led/README.md) | 正常与异常网表、接线方案、装配核对 | 同样是 6 个脚、3 个网，仍能定位一个错接 |
 | [十层 BGA 高速板](examples/high-density/README.md) | 9 条命令复算盘间根数、两条路径延迟及 3 A 回路 | 42 mm 等长仍相差 3 ps，改变铜颈会消耗压降余量 |
@@ -88,11 +169,15 @@ python jlceda-design/scripts/check.py nets examples/led/expected.csv examples/le
 
 | 脚本 | 命令 | 实际检查范围 |
 |---|---|---|
-| [check.py](jlceda-design/scripts/check.py) | `bounds`、`wires`、`nets`、`handoff`、`assembly` | 外框与禁区、接线端点、逐脚网名、转板三方核对、实体盘数量、BOM 与坐标，可加入独立应装集合 |
-| [calc.py](jlceda-design/scripts/calc.py) | `escape`、`delay`、`copper` | 等径焊盘之间可过线数的几何上界、两路径分段时延、串联铜线直流损耗 |
+| [selftest.py](jlceda-design/scripts/selftest.py) | 无参数或 `--json` | 检查安装文件，在内存中复现三个独立教学案例 |
+| [preview.py](jlceda-design/scripts/preview.py) | `wire`、`route`、`tee`、`line`、`via`、`smd`、`chamfer` | 离线生成 SVG，比较端点、原线、绕行和 T 接方案，或比较加宽与倒角后的邻线、过孔和独立贴片焊盘净距 |
+| [native.py](jlceda-design/scripts/native.py) | `validate`、`wire-groups`、`repair-wire`、`audit-wire`、`reroute-wire`、`audit-route`、`bends`、`spacing`、`chamfer-options`、`chamfer`、`audit-chamfer`、`audit`、`widen`、`width-options` | 官方 CLI 校验、图页组内端点与同页导线接触检查、端点修复、同页避障与三脚 T 接副本、PCB 转角、中心线接触与铜边净距复查、局部倒角及单线改版差异、新副本与可选的异网直线、过孔外环、独立贴片焊盘净距预检，供电和回流路径压降估算与线宽比较 |
+| [route.py](jlceda-design/scripts/route.py) | `route.json plan.json` | 单页两脚正交避障，另可用 `--tee` 规划三脚 T 接，输出 JSON 供复核 |
+| [check.py](jlceda-design/scripts/check.py) | `bounds`、`wires`、`endpoints`、`links`、`nets`、`topology`、`handoff`、`assembly` | 外框与禁区、接线端点、单网对端与接口分组、逐脚网名、改名与拆并网分析、图板三方核对、悬空清单、实体盘数量、离线 HTML 报告、BOM 与坐标 |
+| [calc.py](jlceda-design/scripts/calc.py) | `escape`、`delay`、`copper`、`i2c` | I²C 并联上拉和上升时间、等径焊盘之间可过线数的几何上界、两路径分段时延、串联铜线直流损耗 |
 | [fpga.py](jlceda-design/scripts/fpga.py) | `plan fitted rails board --ref U1` | 按端口核球位、Bank、标准、供电表与板网，列未覆盖球位。输入须从独立来源整理 |
 | [mux.py](jlceda-design/scripts/mux.py) | `inventory allocation` | 按同时工作组合核对独占资源、模式及重复占用。可用于 PHY、复用脚或功能互斥 |
-| [eda.py](jlceda-design/scripts/eda.py) | `doctor`、`api`、`probe`、`stack` | 客户端诊断、API 签名、严格 DRC、PCB 全分页飞线。`stack` 可单独读物理叠层并比对目标铜层数 |
+| [eda.py](jlceda-design/scripts/eda.py) | `doctor`、`api`、`probe`、`stack`、`enet`、`pads` | 客户端诊断、API 签名、严格 DRC、PCB 全分页飞线。`stack` 核对铜层数，`enet` 和 `pads` 分别只读采集原理图网络与 PCB 焊盘，供[图板身份核对](examples/led/README.md#10-引脚全对也可能选错板) |
 
 ```sh
 python jlceda-design/scripts/check.py wires examples/led/plan.json
@@ -107,14 +192,14 @@ AI 先读取短入口，再按当前工作选择所需专题。阅读教程和�
 
 | 阶段 | 按需阅读 |
 |---|---|
-| 准备 | [需求和选型](jlceda-design/references/intent.md) · [官方 CLI](jlceda-design/references/cli.md) |
+| 准备 | [需求和选型](jlceda-design/references/intent.md) · [官方 CLI](jlceda-design/references/cli.md) · [改版与复验](jlceda-design/references/revision.md) |
 | 设计 | [原理图](jlceda-design/references/schematic.md) · [PCB](jlceda-design/references/layout.md) · [多层与 HDI](jlceda-design/references/stackup.md) |
 | 复杂主板 | [6 / 8 / 10 层](jlceda-design/references/layers.md) · [瑞芯微](jlceda-design/references/rockchip.md) · [DDR / LPDDR](jlceda-design/references/ddr.md) |
 | 可编程逻辑 | [FPGA 设计](jlceda-design/references/fpga.md) · [端口与板网四表核对](jlceda-design/references/fpga-check.md) |
 | 专项 | [电源](jlceda-design/references/power.md) · [高速](jlceda-design/references/speed.md) · [敏感电路](jlceda-design/references/sensitive.md) |
 | 验证 | [离线核查](jlceda-design/references/checks.md) · [制造与贴装](jlceda-design/references/release.md) · [首板与回归](jlceda-design/references/bringup.md) |
 
-按 `o200k_base` 对 UTF-8 文本分别计数再相加，入口约 **776 tokens**。入口加原理图专题约 1,807，入口加 PCB 专题约 2,089。实际调用另计工程数据、工具响应、其他专题及模型输出。只要相关输入没变，可复用原有证据，变动影响全局时扩大复核。
+按 `o200k_base` 对 UTF-8 文本分别计数再相加，入口约 **868 tokens**。入口加原理图专题约 2,080，入口加 PCB 专题约 2,181。实际调用另计工程数据、工具响应、其他专题及模型输出。只要相关输入没变，可复用原有证据，变动影响全局时扩大复核。
 
 ## 验证与贡献
 

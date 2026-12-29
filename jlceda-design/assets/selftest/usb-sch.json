@@ -1,0 +1,64 @@
+{
+  "jlcedaDesign": {
+    "version": 1,
+    "project": "usb-peer-demo",
+    "document": "page-1",
+    "schematic": "usb-sch",
+    "pcb": "usb-board"
+  },
+  "components": {
+    "J1": {
+      "props": {
+        "Designator": "J1"
+      },
+      "pinInfoMap": {
+        "A6": {
+          "number": "A6",
+          "net": "USB_DP"
+        },
+        "B6": {
+          "number": "B6",
+          "net": "USB_DP"
+        },
+        "A7": {
+          "number": "A7",
+          "net": "USB_DM"
+        },
+        "B7": {
+          "number": "B7",
+          "net": "USB_DM"
+        }
+      }
+    },
+    "ESD1": {
+      "props": {
+        "Designator": "ESD1"
+      },
+      "pinInfoMap": {
+        "1": {
+          "number": "1",
+          "net": "USB_D_P"
+        },
+        "2": {
+          "number": "2",
+          "net": "USB_DM"
+        }
+      }
+    },
+    "U1": {
+      "props": {
+        "Designator": "U1"
+      },
+      "pinInfoMap": {
+        "05": {
+          "number": "05",
+          "net": "USB_D_P"
+        },
+        "06": {
+          "number": "06",
+          "net": "USB_DM"
+        }
+      }
+    }
+  }
+}

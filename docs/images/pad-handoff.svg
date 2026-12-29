@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 546" width="1200" height="546" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" role="img">
+<title>转板核对  /  一个脚，两个焊盘</title><desc>J1.2    ·    原理图接 GND    ·    封装预期有两个同号接地焊盘</desc>
+<rect width="1200" height="546" rx="20" fill="#071926"/>
+<defs><pattern id="grid" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.1" fill="#244254"/></pattern></defs>
+<text x="38" y="54" fill="#f3f9fb" font-size="31" text-anchor="start" font-weight="700">转板核对  /  一个脚，两个焊盘</text>
+<text x="38" y="92" fill="#b5cbda" font-size="19" text-anchor="start" font-weight="400">J1.2    ·    原理图接 GND    ·    封装预期有两个同号接地焊盘</text>
+<text x="1160" y="52" fill="#5de3ba" font-size="19" text-anchor="end" font-weight="700">JLCEDA  /  改版预览</text>
+<text x="1160" y="92" fill="#b5cbda" font-size="18" text-anchor="end" font-weight="400">教学数据    /    两种故障</text>
+<g transform="translate(36 119)"><rect width="554" height="344" rx="15" fill="#0f2a3b"/><clipPath id="p0"><rect x="18" y="61" width="518" height="214"/></clipPath>
+<text x="24" y="39" fill="#f3f9fb" font-size="20" text-anchor="start" font-weight="700">01   网名正确</text>
+<text x="530" y="39" fill="#ff9184" font-size="22" text-anchor="end" font-weight="700">少一个焊盘</text>
+<text x="24" y="319" fill="#b5cbda" font-size="18" text-anchor="start" font-weight="400">6 / 6 个逻辑脚网名一致，J1.2 只读到一个盘。</text>
+<g clip-path="url(#p0)"><rect width="554" height="344" fill="url(#grid)"/>
+<text x="100" y="119" fill="#b5cbda" font-size="17" text-anchor="middle" font-weight="400">原理图</text>
+<text x="100" y="171" fill="#64c9ff" font-size="26" text-anchor="middle" font-weight="700">J1.2</text>
+<text x="100" y="201" fill="#5de3ba" font-size="20" text-anchor="middle" font-weight="700">GND</text>
+<line x1="172.00000" y1="168.00000" x2="210.00000" y2="168.00000" stroke="#b5cbda" stroke-width="2.00000" stroke-linecap="butt"/>
+<line x1="201.00000" y1="160.00000" x2="210.00000" y2="168.00000" stroke="#b5cbda" stroke-width="2.00000" stroke-linecap="butt"/>
+<line x1="201.00000" y1="176.00000" x2="210.00000" y2="168.00000" stroke="#b5cbda" stroke-width="2.00000" stroke-linecap="butt"/>
+<rect x="243" y="95" width="114" height="117" rx="12" stroke="#5de3ba" stroke-width="2.5" fill="#153f40"/>
+<text x="300" y="141" fill="#5de3ba" font-size="29" text-anchor="middle" font-weight="700">2</text>
+<text x="300" y="184" fill="#5de3ba" font-size="20" text-anchor="middle" font-weight="700">GND</text>
+<text x="300" y="244" fill="#b5cbda" font-size="17" text-anchor="middle" font-weight="400">J1-pad-2</text>
+<rect x="386" y="95" width="114" height="117" rx="12" stroke="#ff9184" stroke-width="2.5" fill="none" stroke-dasharray="6 5"/>
+<text x="443" y="141" fill="#ff9184" font-size="29" text-anchor="middle" font-weight="700">2</text>
+<text x="443" y="184" fill="#ff9184" font-size="20" text-anchor="middle" font-weight="700">缺失</text>
+<text x="443" y="244" fill="#b5cbda" font-size="17" text-anchor="middle" font-weight="400">预期焊盘</text>
+</g></g>
+<g transform="translate(610 119)"><rect width="554" height="344" rx="15" fill="#0f2a3b"/><clipPath id="p1"><rect x="18" y="61" width="518" height="214"/></clipPath>
+<text x="24" y="39" fill="#f3f9fb" font-size="20" text-anchor="start" font-weight="700">02   盘数正确</text>
+<text x="530" y="39" fill="#ff9184" font-size="22" text-anchor="end" font-weight="700">同号异网</text>
+<text x="24" y="319" fill="#b5cbda" font-size="18" text-anchor="start" font-weight="400">全板共 7 / 7 个盘，J1-pad-3 接到了 LED_A。</text>
+<g clip-path="url(#p1)"><rect width="554" height="344" fill="url(#grid)"/>
+<text x="100" y="119" fill="#b5cbda" font-size="17" text-anchor="middle" font-weight="400">原理图</text>
+<text x="100" y="171" fill="#64c9ff" font-size="26" text-anchor="middle" font-weight="700">J1.2</text>
+<text x="100" y="201" fill="#5de3ba" font-size="20" text-anchor="middle" font-weight="700">GND</text>
+<line x1="172.00000" y1="168.00000" x2="210.00000" y2="168.00000" stroke="#b5cbda" stroke-width="2.00000" stroke-linecap="butt"/>
+<line x1="201.00000" y1="160.00000" x2="210.00000" y2="168.00000" stroke="#b5cbda" stroke-width="2.00000" stroke-linecap="butt"/>
+<line x1="201.00000" y1="176.00000" x2="210.00000" y2="168.00000" stroke="#b5cbda" stroke-width="2.00000" stroke-linecap="butt"/>
+<rect x="243" y="95" width="114" height="117" rx="12" stroke="#5de3ba" stroke-width="2.5" fill="#153f40"/>
+<text x="300" y="141" fill="#5de3ba" font-size="29" text-anchor="middle" font-weight="700">2</text>
+<text x="300" y="184" fill="#5de3ba" font-size="20" text-anchor="middle" font-weight="700">GND</text>
+<text x="300" y="244" fill="#b5cbda" font-size="17" text-anchor="middle" font-weight="400">J1-pad-2</text>
+<rect x="386" y="95" width="114" height="117" rx="12" stroke="#ff9184" stroke-width="2.5" fill="#432f36"/>
+<text x="443" y="141" fill="#ff9184" font-size="29" text-anchor="middle" font-weight="700">2</text>
+<text x="443" y="184" fill="#ff9184" font-size="20" text-anchor="middle" font-weight="700">LED_A</text>
+<text x="443" y="244" fill="#b5cbda" font-size="17" text-anchor="middle" font-weight="400">J1-pad-3</text>
+</g></g>
+<text x="38" y="512" fill="#b5cbda" font-size="18" text-anchor="start" font-weight="400">按位号与脚号核对网名，再逐脚比较焊盘数。方框表示焊盘记录，图中不表示实际位置与铜连接。</text>
+</svg>

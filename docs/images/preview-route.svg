@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 546" width="1200" height="546" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" role="img">
+<title>原理图绕线前后对照</title><desc>源文件第 5 行  ·  同比例  ·  Y 向上  ·  坐标单位 0.01 英寸</desc>
+<rect width="1200" height="546" rx="20" fill="#071926"/>
+<defs><pattern id="grid" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.1" fill="#244254"/></pattern></defs>
+<text x="38" y="54" fill="#f3f9fb" font-size="31" text-anchor="start" font-weight="700">原理图绕线前后对照</text>
+<text x="38" y="92" fill="#b5cbda" font-size="19" text-anchor="start" font-weight="400">源文件第 5 行  ·  同比例  ·  Y 向上  ·  坐标单位 0.01 英寸</text>
+<text x="1160" y="52" fill="#5de3ba" font-size="19" text-anchor="end" font-weight="700">JLCEDA  /  改版预览</text>
+<text x="1160" y="92" fill="#b5cbda" font-size="18" text-anchor="end" font-weight="400">黄色为邻线，虚线框为保留区，阴影为外扩范围</text>
+<g transform="translate(36 119)"><rect width="554" height="344" rx="15" fill="#0f2a3b"/><clipPath id="p0"><rect x="18" y="61" width="518" height="214"/></clipPath>
+<text x="24" y="39" fill="#f3f9fb" font-size="20" text-anchor="start" font-weight="700">原始直线</text>
+<text x="530" y="39" fill="#64c9ff" font-size="22" text-anchor="end" font-weight="700">长度 20</text>
+<text x="24" y="319" fill="#b5cbda" font-size="18" text-anchor="start" font-weight="400">栅格 2    /    留距 1    /    窗内邻线 1 段</text>
+<g clip-path="url(#p0)"><rect width="554" height="344" fill="url(#grid)"/>
+<rect x="142.6000" y="72.0000" width="268.8000" height="192.0000" fill="none" stroke="#456578"/>
+<rect x="142.6000" y="139.2000" width="28.8000" height="57.6000" fill="#324b60" fill-opacity="0.78"/>
+<rect x="382.6000" y="139.2000" width="28.8000" height="57.6000" fill="#324b60" fill-opacity="0.78"/>
+<rect x="238.6000" y="129.6000" width="76.8000" height="105.6000" fill="#324b60" fill-opacity="0.78"/>
+<rect x="142.6000" y="148.8000" width="19.2000" height="38.4000" fill="#1c3548" stroke="#aec4d5" stroke-dasharray="4 3"/>
+<rect x="392.2000" y="148.8000" width="19.2000" height="38.4000" fill="#1c3548" stroke="#aec4d5" stroke-dasharray="4 3"/>
+<rect x="248.2000" y="139.2000" width="57.6000" height="86.4000" fill="#1c3548" stroke="#aec4d5" stroke-dasharray="4 3"/>
+<line x1="277.00000" y1="120.00000" x2="277.00000" y2="72.00000" stroke="#ffca6b" stroke-width="3.00000" stroke-linecap="round"/>
+<line x1="181.00000" y1="168.00000" x2="373.00000" y2="168.00000" stroke="#64c9ff" stroke-width="4.00000" stroke-linecap="round"/>
+<circle cx="181.00000" cy="168.00000" r="6.00000" fill="#64c9ff"/>
+<circle cx="181.00000" cy="168.00000" r="2.50000" fill="#0f2a3b"/>
+<circle cx="373.00000" cy="168.00000" r="6.00000" fill="#64c9ff"/>
+<circle cx="373.00000" cy="168.00000" r="2.50000" fill="#0f2a3b"/>
+</g></g>
+<g transform="translate(610 119)"><rect width="554" height="344" rx="15" fill="#0f2a3b"/><clipPath id="p1"><rect x="18" y="61" width="518" height="214"/></clipPath>
+<text x="24" y="39" fill="#f3f9fb" font-size="20" text-anchor="start" font-weight="700">拟改路线</text>
+<text x="530" y="39" fill="#5de3ba" font-size="22" text-anchor="end" font-weight="700">长度 36  ·  4 个折点</text>
+<text x="24" y="319" fill="#b5cbda" font-size="18" text-anchor="start" font-weight="400">原端点不变    /    长度增加 16</text>
+<g clip-path="url(#p1)"><rect width="554" height="344" fill="url(#grid)"/>
+<rect x="142.6000" y="72.0000" width="268.8000" height="192.0000" fill="none" stroke="#456578"/>
+<rect x="142.6000" y="139.2000" width="28.8000" height="57.6000" fill="#324b60" fill-opacity="0.78"/>
+<rect x="382.6000" y="139.2000" width="28.8000" height="57.6000" fill="#324b60" fill-opacity="0.78"/>
+<rect x="238.6000" y="129.6000" width="76.8000" height="105.6000" fill="#324b60" fill-opacity="0.78"/>
+<rect x="142.6000" y="148.8000" width="19.2000" height="38.4000" fill="#1c3548" stroke="#aec4d5" stroke-dasharray="4 3"/>
+<rect x="392.2000" y="148.8000" width="19.2000" height="38.4000" fill="#1c3548" stroke="#aec4d5" stroke-dasharray="4 3"/>
+<rect x="248.2000" y="139.2000" width="57.6000" height="86.4000" fill="#1c3548" stroke="#aec4d5" stroke-dasharray="4 3"/>
+<line x1="277.00000" y1="120.00000" x2="277.00000" y2="72.00000" stroke="#ffca6b" stroke-width="3.00000" stroke-linecap="round"/>
+<line x1="181.00000" y1="168.00000" x2="219.40000" y2="168.00000" stroke="#5de3ba" stroke-width="4.00000" stroke-linecap="round"/>
+<line x1="219.40000" y1="168.00000" x2="219.40000" y2="244.80000" stroke="#5de3ba" stroke-width="4.00000" stroke-linecap="round"/>
+<line x1="219.40000" y1="244.80000" x2="353.80000" y2="244.80000" stroke="#5de3ba" stroke-width="4.00000" stroke-linecap="round"/>
+<line x1="353.80000" y1="244.80000" x2="353.80000" y2="168.00000" stroke="#5de3ba" stroke-width="4.00000" stroke-linecap="round"/>
+<line x1="353.80000" y1="168.00000" x2="373.00000" y2="168.00000" stroke="#5de3ba" stroke-width="4.00000" stroke-linecap="round"/>
+<circle cx="181.00000" cy="168.00000" r="6.00000" fill="#5de3ba"/>
+<circle cx="181.00000" cy="168.00000" r="2.50000" fill="#0f2a3b"/>
+<circle cx="373.00000" cy="168.00000" r="6.00000" fill="#5de3ba"/>
+<circle cx="373.00000" cy="168.00000" r="2.50000" fill="#0f2a3b"/>
+</g></g>
+<text x="38" y="512" fill="#b5cbda" font-size="18" text-anchor="start" font-weight="400">仅显示规划窗口内的线段和指定障碍。笔画不代表实际线宽，未写入工程，仍需核实引脚、网表和 ERC。</text>
+</svg>

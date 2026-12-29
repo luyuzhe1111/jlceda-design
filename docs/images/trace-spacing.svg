@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1160" height="520" viewBox="0 0 1160 520" role="img" aria-labelledby="title desc">
+<title id="title">中心线没有相交，铜边仍可能接触</title>
+<desc id="desc">顶层 10 mil 电源线与 18 mil 地线。四个局部的铜边间隙为负一、零、五、六 mil。</desc>
+<style>text{font-family:"Microsoft YaHei","Noto Sans CJK SC",sans-serif;fill:#18324a} .sub{font-size:17px;fill:#466279} .strong{font-weight:700;font-size:22px}</style>
+<rect width="1160" height="520" rx="18" fill="#edf3f7"/>
+<text x="34" y="54" style="font-weight:700;font-size:32px">中心线没有相交，铜边仍可能接触</text>
+<text x="35" y="91" class="sub">顶层局部等比例放大　 /　 线间净距 = 中心距 − 两条线的半宽之和　 /　 本例下限 6 mil</text>
+<path d="M792 43h33" stroke="#3057ae" stroke-width="12"/><text x="834" y="49" class="sub">VCC_3V3 · 10 mil</text>
+<path d="M983 43h33" stroke="#007c71" stroke-width="12"/><text x="1026" y="49" class="sub">GND · 18 mil</text>
+<g transform="translate(32 120)">
+<rect width="265" height="328" rx="12" fill="#fff"/>
+<text x="17" y="34" class="sub">第 7 行　中心距 13 mil</text>
+<path d="M18 197h229" stroke="#3057ae" stroke-width="50"/>
+<path d="M18 132h229" stroke="#007c71" stroke-width="90"/>
+<path d="M18 132h229M18 197h229" stroke="white" stroke-width="2" stroke-dasharray="7 6" opacity=".88"/>
+<text x="17" y="268" class="strong" style="fill:#ab302e">铜边相叠</text>
+<text x="17" y="301" font-size="19">铜边间隙 −1 mil</text>
+<rect x="18" y="172" width="229" height="5" fill="#f45343"/>
+</g>
+<g transform="translate(309 120)">
+<rect width="265" height="328" rx="12" fill="#fff"/>
+<text x="17" y="34" class="sub">第 8 行　中心距 14 mil</text>
+<path d="M18 197h229" stroke="#3057ae" stroke-width="50"/>
+<path d="M18 127h229" stroke="#007c71" stroke-width="90"/>
+<path d="M18 127h229M18 197h229" stroke="white" stroke-width="2" stroke-dasharray="7 6" opacity=".88"/>
+<text x="17" y="268" class="strong" style="fill:#ab302e">铜边相切</text>
+<text x="17" y="301" font-size="19">铜边间隙 0 mil</text>
+<path d="M18 172h229" stroke="#ffa757" stroke-width="2"/>
+</g>
+<g transform="translate(586 120)">
+<rect width="265" height="328" rx="12" fill="#fff"/>
+<text x="17" y="34" class="sub">第 9 行　中心距 19 mil</text>
+<path d="M18 197h229" stroke="#3057ae" stroke-width="50"/>
+<path d="M18 102h229" stroke="#007c71" stroke-width="90"/>
+<path d="M18 102h229M18 197h229" stroke="white" stroke-width="2" stroke-dasharray="7 6" opacity=".88"/>
+<text x="17" y="268" class="strong" style="fill:#985000">间隙不足</text>
+<text x="17" y="301" font-size="19">铜边间隙 5 mil</text>
+</g>
+<g transform="translate(863 120)">
+<rect width="265" height="328" rx="12" fill="#fff"/>
+<text x="17" y="34" class="sub">第 10 行　中心距 20 mil</text>
+<path d="M18 197h229" stroke="#3057ae" stroke-width="50"/>
+<path d="M18 97h229" stroke="#007c71" stroke-width="90"/>
+<path d="M18 97h229M18 197h229" stroke="white" stroke-width="2" stroke-dasharray="7 6" opacity=".88"/>
+<text x="17" y="268" class="strong" style="fill:#00685f">恰好达标</text>
+<text x="17" y="301" font-size="19">铜边间隙 6 mil</text>
+</g>
+<text x="34" y="491" class="sub">虚线表示中心线。红带表示相叠，橙线表示相切。真实设计需按网络类别复核并运行整板 DRC。</text>
+</svg>

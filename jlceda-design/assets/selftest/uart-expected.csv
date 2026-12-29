@@ -1,0 +1,7 @@
+ref,pin,net
+J2,1,GND
+J2,2,MCU_TX
+J2,3,MCU_RX
+U1,4,GND
+U1,5,MCU_TX
+U1,6,MCU_RX

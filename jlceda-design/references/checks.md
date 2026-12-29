@@ -288,6 +288,19 @@ python -B scripts/check.py pin-map assets/selftest/usb-map.csv assets/selftest/u
 - 加 `--report local-pin-map.json` 输出到新文件。终端按 `--limit` 取差异样本，每个盘号最多列三个实体盘。完整 JSON 的 `mapped_pads` 保留每个盘号对应的逻辑脚、预期、来源和所有实体盘。对外分享前清理路径和器件信息。
 - 只在三方按表一致时退出 0，存在差异退出 1，表格冲突、重复输入、快照无关联或格式异常退出 2。缺行和空网分开处理。空网匹配仍需独立核实悬空依据。网名相同不能证明物理位置、铜连接或内部库映射正确，尤其是同网触点。对照封装方向逐层高亮实铜、核对飞线并运行 DRC。
 
+### 逐盘离线报告
+
+需要在评审时对照原理图和封装时，在技能目录运行下列命令。输出必须使用新的 HTML 文件名。无需连接编辑器，报告也可在离线浏览器中查看。
+
+```powershell
+python -B scripts/check.py pin-map assets/selftest/usb-map.csv assets/selftest/usb-map-sch.json assets/selftest/usb-map-swap.json --limit 0 --html local-pad-swap.html
+python -B scripts/check.py pin-map assets/selftest/usb-map.csv assets/selftest/usb-map-sch.json assets/selftest/usb-fixed-pads.json --limit 0 --html local-pad-ok.html
+```
+
+- 先打开 `local-pad-swap.html`，选“仅看差异”。B6、B7 两行置顶，分别对照独立预期、原理图网名及 PCB 实体盘。搜 `J1-B6` 看实体盘，清空筛选后搜 `J1.D+` 对照同一逻辑脚下的两个盘号。打开 `local-pad-ok.html` 查看四行一致的对照结果。两条命令依次退出 1、0。
+- 每个盘号显示所有实体盘的网名和 ID，另列多余逻辑脚。上方差异按逻辑脚或盘号分别计数。一个脚错网时会标出该脚涉及的每一行，因此筛选显示的行数可能比差异数多。空网和缺行分开显示。
+- `--limit 0` 只隐藏终端样本。打印会保留所有行。报告含输入文件名、映射依据、器件与网络信息，分享前先脱敏。表外、漏脚或空网须回查原始资料，不能根据报告自动补线或加 NC。
+
 ## 按清单核实悬空脚
 
 设计要求指明哪些引脚应当悬空时，在 handoff 后加 `--nc-list nc.json`。根据同一修订和变体的原厂资料或已确认接口定义独立列出，不从当前空网自动生成。此项同时适用于逻辑三表和实体焊盘模式。

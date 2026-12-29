@@ -25,7 +25,7 @@ description: 嘉立创 EDA 专业版（EasyEDA Pro）原理图与 PCB 设计、�
 | 变换器、大电流、PDN、隔离 | [电源](references/power.md) |
 | 差分、高速、内存 | [高速](references/speed.md) · [DDR](references/ddr.md) |
 | ADC 分压与采集时间、通道切换、开关纹波、晶振、精密模拟、射频 | [敏感电路](references/sensitive.md) |
-| 查外框碰撞、接线、单脚网、缺少对端、接口分组、网表、转板三方核对、逻辑脚与异号焊盘映射、引脚互换或多脚轮换、BOM、坐标 | [离线检查](references/checks.md) |
+| 查外框碰撞、接线、单脚网、缺少对端、接口分组、网表、转板三方核对、逻辑脚与异号焊盘映射、逐盘离线报告、引脚互换或多脚轮换、BOM、坐标 | [离线检查](references/checks.md) |
 | 投板、贴装、制造包 | [制造](references/release.md) |
 | 空片首烧、首板上电、软硬件联查、返修 | [首板与回归](references/bringup.md) |
 

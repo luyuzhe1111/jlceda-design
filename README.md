@@ -41,7 +41,7 @@ python jlceda-design/scripts/preview.py via examples/native/vias.epcb2 examples/
 | 加一个测试点，怎样保证支线接到主线？ | 避开文字与保留区，主线在 (56, 46) 拆段，三条折线共端点 | [接线图](docs/images/route-tee.svg) · [离线复现](examples/led/README.md#12-为-led-增加测试点) |
 | 如何区分 T 形接触与十字交叉？ | 端点停在线段中部时提示复核，两线中部相交只记位置 | [对照图](docs/images/wire-contacts.svg) · [命令](examples/native/README.md#10-端点接触与中部交叉) |
 | 工程改了网名，还能单独核对 SPI 的三组引脚吗？ | 按连接关系核对 6 脚，发现 3 对应同网却分开、3 对应分开却同网。修正后 3 组均匹配 | [连接对照图](docs/images/spi-links.svg) · [报告截图](docs/images/links-report.png) · [离线生成](jlceda-design/references/checks.md#按接口分组生成离线报告) |
-| 原理图两个数据脚，封装四个触点，怎么查接反？ | 用独立映射表核对 J1，四个焊盘都在，B6 和 B7 的网名却互换了 | [逐盘对照](docs/images/usb-pin-map.svg) · [离线复验](jlceda-design/references/checks.md#逻辑脚与异号焊盘映射) |
+| 原理图两个数据脚，封装四个触点，怎么查接反？ | 用独立映射表核对 J1，四个焊盘都在，B6 和 B7 的网名却互换了 | [逐盘对照](docs/images/usb-pin-map.svg) · [报告截图](docs/images/pin-map-report.png) · [离线复验](jlceda-design/references/checks.md#逐盘离线报告) |
 | USB-C 的 D+ 有两个脚，为什么还没接到控制器？ | A6、B6 只在 J1 上同网。独立接口表指出 ESD1.1 和 U1.05 的网名多了一个下划线 | [前后对照](docs/images/usb-peers.svg) · [离线复验](jlceda-design/references/checks.md#查找只涉及一个位号的多脚网) |
 | 手上只有一份网表，能先查什么？ | J2.2 有两个实体盘，却只有一个逻辑脚。U1.5 的网名与它相差一个字母的大小写 | [单脚网与网名复查](jlceda-design/references/checks.md#用单份网表查找缺少对端的网络) |
 | SPI 每个网都有两个端点，线序就一定对吗？ | 三方核对发现 J3 的时钟和两根数据线轮换。修正快照中 10 脚全部匹配 | [报告截图](docs/images/spi-cycle.png) · [三步复验](jlceda-design/references/checks.md#排查-spi-接口的多脚轮换) |
@@ -67,13 +67,13 @@ python jlceda-design/scripts/preview.py via examples/native/vias.epcb2 examples/
 python -B verify.py --offline
 ```
 
-预期 **PASS 60/60**。验收器会核对每次退出码及关键字段。故障案例要准确报出预置问题才算通过。打开[离线日志](docs/offline.json)或[逐项复验命令](docs/commands.md)查看证据。
+预期 **PASS 62/62**。验收器会核对每次退出码及关键字段。故障案例要准确报出预置问题才算通过。打开[离线日志](docs/offline.json)或[逐项复验命令](docs/commands.md)查看证据。
 
 | 想验证什么 | 运行命令 | 预期结果 |
 |---|---|---|
 | 快速检查 4 个基础目标 | `python -B verify.py` | PASS 5/5 |
 | 复现原演示视频，含官方校验 | `python -B verify.py --cli` | PASS 10/10 |
-| 运行全部 45 个目标，含官方校验 | `python -B verify.py --extended` | PASS 108/108 |
+| 运行全部 46 个目标，含官方校验 | `python -B verify.py --extended` | PASS 110/110 |
 
 后两项需安装[嘉立创 EDA 专业版](https://pro.lceda.cn/)，将 `lceda-pro` 或 `easyeda-pro` 所在目录加入 PATH。用 `lceda-pro format validate --help` 检查支持情况。验收只用教学输入，无需打开私人项目。可追加 `--report local-review.json` 另存日志。
 

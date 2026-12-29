@@ -100,3 +100,64 @@ class PinMapTests(unittest.TestCase):
         self.assertEqual(len(json.loads(first)["mapped_pads"]), 4)
         self.assertEqual(subprocess.run(args, capture_output=True, timeout=20).returncode, 2)
         self.assertEqual(output.read_bytes(), first)
+
+    def page(self, status=1):
+        path = self.work / "核对.html"
+        cmd = [sys.executable, "-B", SKILL / "scripts/check.py", "pin-map", *self.files(),
+               "--limit", "0", "--html", path]
+        proc = subprocess.run(cmd, capture_output=True, timeout=20)
+        self.assertEqual(proc.returncode, status, proc.stdout)
+        summary = json.loads(proc.stdout)
+        self.assertNotIn("differences_sample", summary)
+        return summary, path.read_text(encoding="utf8")
+
+    def test_map_report_includes_all_ids_and_multiple_flags(self):
+        for i in range(5):
+            self.pads.append(dict(self.pads[0], net="GND", id=f"extra-{i}"))
+        self.pcb["padCount"] += 5
+        r, html = self.page()
+        self.assertEqual(r["pad_number_errors"], 1)
+        self.assertIn('data-type="issue pad_count pad_net_conflict"', html)
+        self.assertIn("extra-4", html)
+        self.assertIn("6 / 1", html)
+        self.assertNotIn(str(self.work), html)
+        self.assertNotIn("https://", html)
+
+    def test_one_bad_pin_affects_two_rows_but_counts_once(self):
+        self.pins["D+"]["net"] = "GND"
+        r, html = self.page()
+        self.assertEqual((r["pin_errors"], r["pad_number_errors"]), (1, 0))
+        self.assertEqual(html.count('data-type="issue pin_net"'), 2)
+        self.assertEqual(html.count('data-type="ok"'), 2)
+
+    def test_missing_extra_and_blank_rows(self):
+        self.pins["D+"]["number"] = "ZZ"
+        self.pins["D+"]["net"] = ""
+        self.pads[1]["pin"] = "B06"
+        _, html = self.page()
+        self.assertEqual(html.count("<article "), 6)
+        for text in ["J1.ZZ", "J1.B06", "缺行", "空网", "表外", "无对应盘", "无对应脚",
+                     "issue missing_pin missing_pad", "issue extra_pin", "issue extra_pad"]:
+            self.assertIn(text, html)
+
+    def test_report_escapes_sources_and_pad_ids(self):
+        self.plan = self.plan.replace("教学连接器触点表 Rev A", "<b>Rev A & B</b>")
+        self.pads[0]["id"] = "<img src=x>"
+        _, html = self.page(0)
+        self.assertNotIn("<img", html)
+        self.assertIn("&lt;img src=x&gt;", html)
+        self.assertIn("&lt;b&gt;Rev A &amp; B&lt;/b&gt;", html)
+        self.assertEqual(html.count("<script>"), 1)
+
+    def test_no_overwrite_or_output_on_bad_pair(self):
+        output = self.work / "existing.html"
+        output.write_bytes(b"saved")
+        cmd = [sys.executable, "-B", SKILL / "scripts/check.py", "pin-map"]
+        def run(path):
+            return subprocess.run([*cmd, *self.files(), "--html", path],
+                                  capture_output=True, timeout=20).returncode
+        self.assertEqual(run(output), 2)
+        self.assertEqual(output.read_bytes(), b"saved")
+        self.pcb["project"] = "another"
+        self.assertEqual(run(self.work / "new.html"), 2)
+        self.assertFalse((self.work / "new.html").exists())

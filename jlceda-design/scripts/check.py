@@ -453,6 +453,7 @@ def main():
     topology.add_argument("expected", type=Path, help="独立连接预期或已核准的旧版网表")
     topology.add_argument("actual", type=Path, help="同范围的原理图或 PCB 逻辑针网表")
     mapping = sub.add_parser("pin-map", parents=[options], help="按独立映射逐项核对逻辑脚和异号焊盘")
+    mapping.add_argument("--html", type=Path, help="将全部映射及多余引脚写到新的离线 HTML 报告")
     mapping.add_argument("expected", type=Path, help="所选位号的完整 ref,pin,pad,net,count,source 映射表")
     mapping.add_argument("schematic", type=Path, help="带图板关联标记的原理图快照")
     mapping.add_argument("pcb", type=Path, help="同工程关联 PCB 的实体焊盘快照")
@@ -484,8 +485,9 @@ def main():
                 raise ValueError("离线报告需要新的 .html 文件")
             if html.exists() or (args.report and html.resolve() == args.report.resolve()):
                 raise ValueError("请选择未占用且与 JSON 不同的 HTML 文件")
-            page = (handoff_html.render_links(full) if args.mode == "links"
-                    else handoff_html.render(full))
+            renderer = {"links": handoff_html.render_links, "pin-map": handoff_html.render_pin_map,
+                        "handoff": handoff_html.render}
+            page = renderer[args.mode](full)
         if args.report:
             with args.report.open("x", encoding="utf-8") as f:
                 json.dump(full, f, ensure_ascii=False, indent=2, allow_nan=False)

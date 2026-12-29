@@ -415,6 +415,23 @@ def verify(cli, log, extended=False):
                         and saved == [(ROOT / f).read_bytes() for f in inputs])
 
             case("A45."+label, [S+"check.py", "pin-map", *inputs], code, mapped)
+            with tempfile.TemporaryDirectory() as tmp:
+                page = Path(tmp)/("local-pad-"+label+".html")
+
+                def map_page(r):
+                    html = page.read_text(encoding="utf8")
+                    return (r["match"] == (not code) and r["differences_count"] == 2*code
+                            and "differences_sample" not in r and html.count("<article ") == 4
+                            and html.count('data-type="issue pad_net"') == 2*code
+                            and html.count('data-type="ok"') == 4-2*code
+                            and all(t in html for t in ("J1.D+ → J1.B6", "J1.D- → J1.B7", "J1-B6", "J1-A7"))
+                            and str(ROOT) not in html and "https://" not in html
+                            and saved == [(ROOT / f).read_bytes() for f in inputs])
+
+                case("A46."+label, [S+"check.py", "pin-map", *inputs, "--limit", "0", "--html", str(page)],
+                     code, map_page)
+                log[-1]["command"][-1] = page.name
+                log[-1]["result"]["html"] = page.name
     if not cli:
         print("SKIP native CLI cases (add --cli or --extended to run JLCEDA Pro)")
         return

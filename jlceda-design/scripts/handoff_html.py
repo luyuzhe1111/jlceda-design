@@ -261,6 +261,110 @@ def link_cards(members):
                f'<div class="samples">未在分组表中列出的同网脚　{pin_list(pins)}</div></article>')
 
 
+MAP_LABELS = {
+    "ok": "一致", "pin_net": "原理图错网", "pad_net": "焊盘错网", "pad_count": "数量不符",
+    "pad_net_conflict": "同号异网", "missing_pin": "缺少引脚", "extra_pin": "表外引脚",
+    "missing_pad": "缺少焊盘", "extra_pad": "表外焊盘",
+}
+
+
+def map_cards(report):
+    """Show one row per pad number and an independent row for each unlisted logical pin."""
+    def cell(label, value, alert=False):
+        cls = ' class="alert"' if alert else ""
+        return f'<div{cls}><span>{label}</span>{value}</div>'
+
+    items = []
+    for r in report["mapped_pads"]:
+        flags = []
+        if r["pin"] is not None and r["schematic"] != r["expected"]:
+            flags.append("missing_pin" if r["schematic"] is None else "pin_net")
+        items.append((r, flags+r["pad_issues"]))
+    for change in report["differences"]:
+        if change["type"] == "extra_pin":
+            items.append((dict(change, pad=None, pads=[], source=None), ["extra_pin"]))
+
+    for r, flags in sorted(items, key=lambda pair: (not pair[1], pair[0]["ref"],
+                                                    pair[0]["pin"] or "", pair[0]["pad"] or "")):
+        tags = " ".join(f'<span class="tag {key}">{MAP_LABELS[key]}</span>' for key in flags or ["ok"])
+        kinds = "issue " + " ".join(flags) if flags else "ok"
+        ref = escape(r["ref"])
+        pin = ref+"."+escape(r["pin"]) if r["pin"] is not None else "未映射"
+        pad = ref+"."+escape(r["pad"]) if r["pad"] is not None else "未映射"
+        expected = net(r["expected"]) if r["expected"] is not None else "<em>表外</em>"
+        sch = net(r["schematic"]) if r["pin"] is not None else "<em>无对应脚</em>"
+        actual = "".join(f'<code>{net(p["net"])}</code><small>ID　{escape(p["id"])}</small>'
+                         for p in r["pads"])
+        if not actual:
+            actual = "<em>缺行</em>" if r["pad"] is not None else "<em>无对应盘</em>"
+        count = f'{r["actual_count"]} / {r["expected_count"]}' if r["pad"] is not None else "—"
+        source = escape(r["source"]) if r["source"] is not None else "映射表未列出"
+        body = [
+            cell("逻辑脚 → 盘号", f'<b>{pin} → {pad}</b><small>{source}</small>'),
+            cell("独立预期", f"<code>{expected}</code>"),
+            cell("原理图", f"<code>{sch}</code>", any(k in flags for k in ("missing_pin", "pin_net", "extra_pin"))),
+            cell("PCB 实体盘", actual, any(k in flags for k in ("pad_net", "pad_net_conflict", "missing_pad", "extra_pad"))),
+            cell("实有 / 应有", f"<code>{count}</code>", "pad_count" in flags),
+            cell("核对结果", tags),
+        ]
+        yield f'<article data-type="{kinds}">{"".join(body)}</article>'
+
+
+def render_pin_map(report):
+    cards = list(map_cards(report))
+    metrics = [
+        ("原理图脚差异", report["pin_errors"]), ("PCB 盘号差异", report["pad_number_errors"]),
+        ("原理图脚 · 实有 / 应有", f'{report["actual_pins"]} / {report["expected_pins"]}'),
+        ("实体焊盘 · 实有 / 应有", f'{report["actual_pads"]} / {report["expected_pads"]}'),
+    ]
+    stats = "".join(f'<div>{title}<strong class="{("warn" if n else "ok") if i < 2 else ""}">{n}</strong></div>'
+                    for i, (title, n) in enumerate(metrics))
+    options = "".join(f'<option value="{k}">{v}</option>' for k, v in MAP_LABELS.items())
+    files = "　·　".join(escape(Path(p).name) for p in report["inputs"])
+    digest = b64encode(sha256(SCRIPT.encode("utf-8")).digest()).decode("ascii")
+    return f"""<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'sha256-{digest}'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>原理图引脚与 PCB 焊盘映射</title><style>{STYLE}
+.scope{{display:flex;flex-wrap:wrap;gap:6px 26px;margin:16px 4px 0;color:#415f72}}
+.grid,article{{display:grid;grid-template-columns:26% 14% 14% 20% 12% 14%;overflow-wrap:anywhere}}
+.grid{{padding:11px 22px;background:#e7eff5;font-size:14px;color:#395369}}
+article>div{{min-width:0;padding-right:10px}}article>div>span:first-child{{display:none}}
+article small{{display:block;color:#567184;margin-top:4px}}article small+code{{display:block;margin-top:8px}}
+article[data-type~=issue]{{box-shadow:inset 4px 0 #e58445}}
+article[hidden]{{display:none}}
+@media print{{
+article,article[hidden]{{display:grid!important;padding:10px 12px}}
+.grid{{padding:10px 12px}}.grid,article,article code,.tag,.scope,.note{{font-size:12px}}
+.grid span,article>div{{padding-right:6px}}.sheet .tag{{padding:2px 4px}}
+}}
+.tag{{display:inline-block;margin-bottom:3px}}.tag.ok{{background:#dcf4ed;color:#00624e}}
+footer{{overflow-wrap:anywhere}}
+@media screen and (max-width:850px){{
+.grid{{display:none}}article{{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 6px}}
+article>div>span:first-child{{display:block;font-size:13px;color:#53687b;margin-bottom:4px}}
+}}
+</style></head><body><main>
+<header><div class="brand">JLCEDA DESIGN<span>图板关联标识已匹配</span></div>
+<h1>原理图引脚与 PCB 焊盘映射</h1><div class="stats">{stats}</div></header>
+<div class="scope"><span>已选 {report["selected_refs"]} 个位号</span>
+<span>范围外　{report["outside_pins"]} 个脚 · {report["outside_pads"]} 个实体盘</span>
+<span>预期空网　{report["expected_blank_pins"]} 个脚</span></div>
+<div class="tools"><h2>逐盘核对</h2><span id="shown" data-unit=" 行" aria-live="polite">{len(cards)} 行</span>
+<input id="query" type="search" placeholder="搜索位号、盘号、网名或 ID" aria-label="搜索映射">
+<select id="type" aria-label="按问题筛选"><option value="">全部结果</option><option value="issue">仅看差异</option>{options}</select>
+<button id="print" type="button">打印全部</button></div>
+<section class="sheet"><div class="grid"><span>逻辑脚 → 盘号</span><span>独立预期</span><span>原理图</span>
+<span>PCB 实体盘</span><span>实有 / 应有</span><span>核对结果</span></div>
+{"".join(cards)}<p id="empty" hidden>没有符合筛选条件的记录。</p></section>
+<div class="note"><p>每个盘号一行，同号实体盘逐个列出。表外逻辑脚单列。一个脚对应多个盘号时，原理图差异只统计一次。</p>
+<p>请核实装配版本、封装方向、空网依据和实铜连接。网名及数量一致仍需在编辑器内复查。</p></div>
+<footer>{files}<br>本地离线报告　·　筛选不改变统计，打印保留全部结果。</footer>
+</main><script>{SCRIPT}</script></body></html>
+"""
+
+
 def render_links(report):
     rows = report["link_members"]
     physical = "pads" in rows[0]

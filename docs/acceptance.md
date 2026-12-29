@@ -16,13 +16,13 @@
 
 ## 如何复查
 
-在仓库根目录执行 `python -B verify.py --cli`。7 个目标拆成 10 次调用，A1、A2、A7 各运行两次。A1.bad、A3、A4 和 A5 是故障样例，必须以退出码 1 报出指定对象。少报、误报、工具不可用均不能算通过。没有 CLI 时，`python -B verify.py` 仅检查 A4–A7 的 5 次调用。要运行所有无需客户端的案例，执行 `python -B verify.py --offline`，覆盖 A4–A7、A11、A13、A16–A18、A22、A24–A28、A30、A34–A39、A42–A45 共 60 次调用。见[离线实测](offline.json)。
+在仓库根目录执行 `python -B verify.py --cli`。7 个目标拆成 10 次调用，A1、A2、A7 各运行两次。A1.bad、A3、A4 和 A5 是故障样例，必须以退出码 1 报出指定对象。少报、误报、工具不可用均不能算通过。没有 CLI 时，`python -B verify.py` 仅检查 A4–A7 的 5 次调用。要运行所有无需客户端的案例，执行 `python -B verify.py --offline`，覆盖 A4–A7、A11、A13、A16–A18、A22、A24–A28、A30、A34–A39、A42–A46 共 62 次调用。见[离线实测](offline.json)。
 
 逐条命令见[复验清单](commands.md)，原始字段与退出码见 [实测记录](run.json)，模型如何做出取舍见 [Codex 开发自测](model-run.md)。A1–A3 使用最小原生文件，A4–A6 为独立对照案例，A7 使用 A2 的几何参数。它们没有组成一块经过整板 DRC 的实物板。
 
 ## 扩展验收
 
-`python -B verify.py --extended` 会启用官方 CLI，包含基础 10 次和扩展 98 次调用。[扩展实测 JSON](extended.json) 保存各次调用、退出码和结果，临时输出仅记录文件名。本次检查使用教学源文件，不涉及活动编辑器。下面的命令结果和[分步教程](../examples/native/README.md)可相互核对。
+`python -B verify.py --extended` 会启用官方 CLI，包含基础 10 次和扩展 100 次调用。[扩展实测 JSON](extended.json) 保存各次调用、退出码和结果，临时输出仅记录文件名。本次检查使用教学源文件，不涉及活动编辑器。下面的命令结果和[分步教程](../examples/native/README.md)可相互核对。
 
 | 编号 | 验收目标 | 故障或边界输入 | 对照与实测结果 |
 |---|---|---|---|
@@ -64,5 +64,6 @@
 | A43 | 干扰频率有范围时检查混叠 | [ADC 教学算例](../jlceda-design/references/sensitive.md#adc-读数里为什么有低频纹波) | A43.dc 的前两阶均可能落在目标频带。A43.outside 更换采样率后前两阶避开目标频带。A43.third 检出三次谐波落入 0–1000 Hz 的可能性 |
 | A44 | ADC 通道切换与首样建立 | [参数与手算](../jlceda-design/references/sensitive.md#adc-切换通道后的首样误差) | A44.short 的 47.5 周期超出 0.5 LSB，虽有可行备选仍退出 1。A44.long 延长至 59.5 周期，A44.small 仅把阶跃缩至 1/8，两者均退出 0 |
 | A45 | 一个逻辑脚对应多个不同盘号 | [独立映射](../jlceda-design/assets/selftest/usb-map.csv)、[图解](images/usb-pin-map.svg) | A45.swap 的两个原理图脚均正确，四个实体盘中 B6 和 B7 接反，退出 1。A45.ok 退出 0。两次均标明范围外各四个脚和盘 |
+| A46 | 生成逐盘离线报告 | [报告截图](images/pin-map-report.png)、[复验说明](../jlceda-design/references/checks.md#逐盘离线报告) | A46.swap 退出 1，A46.ok 退出 0。两次均不显示终端差异样本，HTML 保留四个盘号。故障样例有两行焊盘错网，对照四行一致 |
 
 扩展样例独立于早期的模型自测和视频。工具通过不代表新增目标已在所有模型或实际工程上验证。

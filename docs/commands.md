@@ -15,7 +15,7 @@
 | A6 装配核对 | `python jlceda-design/scripts/check.py assembly examples/led/bom.csv examples/led/cpl.csv --fitted examples/led/fitted.csv` | 退出 0，3 个应装位号，无差异 |
 | A7 单段铜压降 | `python jlceda-design/scripts/calc.py copper --amps 1 --temp-c 60 --section 10.16,0.4064,35` | 退出 0，约 14.25 mV，改前约 22.80 mV |
 
-## 扩展验收 A8–A49
+## 扩展验收 A8–A50
 
 **A8 导线组内断点**　下方第一条命令中，官方校验报告 0 错误，组内检查仍应退出 1。第 5、6 行的端点相差 0.01 英寸。第二条命令复验基准图页，应退出 0。[看坐标与判读方法](../examples/native/README.md)。
 
@@ -332,6 +332,14 @@ python -B jlceda-design/scripts/check.py endpoints jlceda-design/assets/selftest
 python -B jlceda-design/scripts/check.py handoff jlceda-design/assets/selftest/clock-expected.csv jlceda-design/assets/selftest/clock-sch.json jlceda-design/assets/selftest/clock-pads.json --physical --require-pair
 python -B jlceda-design/scripts/check.py endpoints jlceda-design/assets/selftest/clock-fixed-sch.json --two-pin
 python -B jlceda-design/scripts/check.py handoff jlceda-design/assets/selftest/clock-expected.csv jlceda-design/assets/selftest/clock-fixed-sch.json jlceda-design/assets/selftest/clock-fixed-pads.json --physical --require-pair
+```
+
+**A50 直连差分对极性**　依次检查图板同时反接、仅 PCB 反接以及图板均修正后的快照，预期退出码 1、1、0。见[极性图解](images/polarity.svg)和[结果说明](../jlceda-design/references/checks.md#直连差分对极性)。
+
+```powershell
+python -B jlceda-design/scripts/check.py polarity jlceda-design/assets/selftest/pair.csv jlceda-design/assets/selftest/pair-cross-sch.json jlceda-design/assets/selftest/pair-cross-pads.json
+python -B jlceda-design/scripts/check.py polarity jlceda-design/assets/selftest/pair.csv jlceda-design/assets/selftest/pair-sch.json jlceda-design/assets/selftest/pair-cross-pads.json
+python -B jlceda-design/scripts/check.py polarity jlceda-design/assets/selftest/pair.csv jlceda-design/assets/selftest/pair-sch.json jlceda-design/assets/selftest/pair-pads.json
 ```
 
 A1–A3 使用独立构造的 .esch2 和 .epcb2 源文件。脚本仅在新文件里生成候选，不回写已打开的工程。电气连通、净距、温升和制造状态需进一步验证。

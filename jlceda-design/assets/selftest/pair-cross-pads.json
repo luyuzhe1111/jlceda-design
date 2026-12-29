@@ -1,0 +1,41 @@
+{
+  "version": 1,
+  "kind": "pads",
+  "project": "pair-demo",
+  "document": "pair-board",
+  "padCount": 4,
+  "components": [
+    {
+      "id": "part-U1",
+      "ref": "U1",
+      "pads": [
+        {
+          "id": "U1-07",
+          "pin": "07",
+          "net": "D0_P"
+        },
+        {
+          "id": "U1-08",
+          "pin": "08",
+          "net": "D0_N"
+        }
+      ]
+    },
+    {
+      "id": "part-U2",
+      "ref": "U2",
+      "pads": [
+        {
+          "id": "U2-12",
+          "pin": "12",
+          "net": "D0_N"
+        },
+        {
+          "id": "U2-11",
+          "pin": "11",
+          "net": "D0_P"
+        }
+      ]
+    }
+  ]
+}

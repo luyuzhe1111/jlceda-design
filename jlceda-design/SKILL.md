@@ -1,6 +1,6 @@
 ---
 name: jlceda-design
-description: 嘉立创 EDA 专业版（EasyEDA Pro）原理图与 PCB 设计、改版、审查，含 .esch2 / .epcb2 原生校验、T 接图页副本、两脚器件同网排查、异号焊盘映射、双板线束逐芯核对、连接器屏蔽脚与固定脚检查、I²C 上拉、ADC 混叠与首样误差、调试器反灌、复位时序和单线加宽复核。含 FPGA、RK3566/RK3588、6/8/10 层、HDI、DDR、电源、高速与制造核对。
+description: 嘉立创 EDA 专业版（EasyEDA Pro）原理图与 PCB 设计、改版、审查，含 .esch2 / .epcb2 原生校验、T 接图页副本、差分对极性、两脚器件同网排查、异号焊盘映射、双板线束逐芯核对、连接器屏蔽脚与固定脚检查、I²C 上拉、ADC 混叠与首样误差、调试器反灌、复位时序和单线加宽复核。含 FPGA、RK3566/RK3588、6/8/10 层、HDI、DDR、电源、高速与制造核对。
 ---
 
 # 嘉立创电路设计
@@ -15,6 +15,7 @@ description: 嘉立创 EDA 专业版（EasyEDA Pro）原理图与 PCB 设计、�
 | 新板、需求变更、选型 | [需求与规则](references/intent.md) |
 | 增量改版、保护锁定对象、原生文件校验 | [改版与复验](references/revision.md) |
 | 操作客户端、保存、恢复 | [官方 CLI](references/cli.md) |
+| 差分对 P/N 反接、收发极性、查图板一致但接错的直连对 | [直连差分对极性](references/checks.md#直连差分对极性) |
 | 串联电阻疑似被旁路、两脚器件同网 | [按位号查两端网名](references/checks.md#两脚器件两端同网) |
 | 连接器固定片、同号屏蔽焊盘、仅封装有脚 | [固定脚与屏蔽脚](references/checks.md#连接器固定脚与屏蔽脚) |
 | 主板与面板串口不通、线束线序、图板与导通表比对 | [双板线束逐芯核对](references/checks.md#双板线束逐芯核对) |

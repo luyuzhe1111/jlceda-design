@@ -123,6 +123,30 @@ python -B scripts/check.py endpoints assets/selftest/uart-sch.json
 - `case_variants` 按 ASCII 字母大小写分组，每种拼写给出脚数和一个定位样本，跳过以 $ 开头的网名。保留不同拼写独立统计，两类提示可能重叠。
 - `blank_pins` 单列空网，不推断 NC。默认模式下，三类中有任何记录时 `review_needed=true`，退出 1。均无记录时退出 0。没有任何已命名引脚、格式错误或同号异网时退出 2。检查不能确认实铜连通、ERC、DRC 或硬件功能。
 
+## 直连差分对极性
+
+两个网络都存在，且每个网络都有两个端点，接收端仍可能把 P、N 接反。用独立的收发脚号定义，分别核对原理图与 PCB。适用范围为点到点直连、两网独立、每个逻辑脚对应一个同号实体盘。
+
+1. 按器件手册、封装视角和板卡版本填写[端点表](../assets/selftest/pair.csv)。每行 `pair,tx,tx_p,tx_n,rx,rx_p,rx_n,source`，依次写通道名、发送位号、发送正负脚号、接收位号、接收正负脚号、依据。脚号保留前导零，通道名和各端点不得重复。正负脚号来自接口定义，不从实际网络后缀推断。
+2. 在同一版本采集[关联原理图](cli.md#按关联板采集原理图网表)与[焊盘快照](cli.md#导出器件焊盘快照)。提供完整导出以核对额外端点。配对字段能核对板卡身份，时点另核。
+3. 从技能目录运行下列教学案例。U1.07 为发送正端，应去 U2.12。U1.08 为负端，应去 U2.11。
+
+```powershell
+python -B scripts/check.py polarity assets/selftest/pair.csv assets/selftest/pair-cross-sch.json assets/selftest/pair-cross-pads.json
+python -B scripts/check.py polarity assets/selftest/pair.csv assets/selftest/pair-sch.json assets/selftest/pair-cross-pads.json
+python -B scripts/check.py polarity assets/selftest/pair.csv assets/selftest/pair-sch.json assets/selftest/pair-pads.json
+```
+
+| 情况 | 原理图 | PCB | 如何复核 |
+|---|---|---|---|
+| 两侧共同反接，退出 1 | crossed | crossed | 两份快照都显示 U1.07 到 U2.11，回查独立脚序与接口定义 |
+| 仅 PCB 反接，退出 1 | straight | crossed | 查封装映射、转板变更和旧铜线。先核准修订版再修改 |
+| 对照，退出 0 | straight | straight | 两侧同极性直连，四个端点网名逐脚一致，未发现额外端点 |
+
+`missing` 表示缺脚或盘，`blank` 为空网，`merged` 表示某一端 P、N 同网，`split` 表示两端网络无法完整对应。`multiple_pads` 需另查[脚盘映射](#逻辑脚与异号焊盘映射)。多个问题可能并存，追加 `--report local-polarity.json` 在新文件的 `pair_checks` 中逐端查看网名、实体盘 ID 和依据。图板逐脚结果不同会提示 `snapshot_difference`。同网上有第三个逻辑端点时，`schematic_extra` 或 `pcb_extra` 按网名列出额外端点数，检查测试点、端接或误并入的另一通道。结果按通道计数。
+
+此命令只核对表内端点间的极性关系及图板一致性。双方同时换名仍可能通过，规定网名另用[三方核对](#转板三方核对)。串阻、AC 耦合、连接器换脚、多接收端及可编程翻转需按设计逐段核实。不要仅据反接提示自动换线。继续核对真实铜连接、回流、阻抗和[时延偏斜](speed.md)。
+
 ## 两脚器件两端同网
 
 时钟线上串联 R7，预期 U1.12 与 R7.1 接 SPI_CLK，R7.2 与 U2.5 接 SCLK_OUT。若两段都贴上 SPI_CLK，即使网络里还有其他器件，R7 两脚也会属于同一网络。转板可能把错误一并带过去。

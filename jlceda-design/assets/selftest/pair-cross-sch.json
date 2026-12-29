@@ -1,0 +1,41 @@
+{
+  "jlcedaDesign": {
+    "version": 1,
+    "project": "pair-demo",
+    "document": "pair-page",
+    "schematic": "pair-sch",
+    "pcb": "pair-board"
+  },
+  "components": {
+    "U1": {
+      "props": {
+        "Designator": "U1"
+      },
+      "pinInfoMap": {
+        "07": {
+          "number": "07",
+          "net": "D0_P"
+        },
+        "08": {
+          "number": "08",
+          "net": "D0_N"
+        }
+      }
+    },
+    "U2": {
+      "props": {
+        "Designator": "U2"
+      },
+      "pinInfoMap": {
+        "12": {
+          "number": "12",
+          "net": "D0_N"
+        },
+        "11": {
+          "number": "11",
+          "net": "D0_P"
+        }
+      }
+    }
+  }
+}

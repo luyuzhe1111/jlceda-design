@@ -134,7 +134,7 @@ def verify(cli, log, extended=False):
              and all(r["differences_sample"][0][k] is None for k in ("expected", "schematic", "pcb")))
         case("A24.install", [S+"selftest.py", "--json"], 0,
              lambda r: r["status"] == "passed" and r["scope"] == "offline_samples_only"
-             and r["package"]["files"] >= 109
+             and r["package"]["files"] >= 115
              and r["schematic"] == dict(length=36, bends=4, crossings=0)
              and r["handoff"] == dict(ref="D1", pin="2", type="shared_deviation",
                                        expected="LED_A", schematic="GND", pcb="GND")
@@ -506,6 +506,26 @@ def verify(cli, log, extended=False):
         case("A49.paired", compare_clock+clock[3:]+paired, 0,
              lambda r: r["pairing"] == "matched" and r["matching_pins"] == 4 and r["match"]
              and saved == [(ROOT / f).read_bytes() for f in clock])
+        for label, sch, pads, expected in [
+                ("both", "pair-cross-sch.json", "pair-cross-pads.json", ["schematic_crossed", "pcb_crossed"]),
+                ("pcb", "pair-sch.json", "pair-cross-pads.json", ["pcb_crossed", "snapshot_difference"]),
+                ("ok", "pair-sch.json", "pair-pads.json", [])]:
+            inputs = [data + name for name in ("pair.csv", sch, pads)]
+            saved = [(ROOT / f).read_bytes() for f in inputs]
+
+            def polarity(r):
+                if not (r["pairing"] == "matched" and r["pairs"] == 1 and r["match"] == (not expected)
+                        and r["matching_pairs"] == int(not expected) and r["differences_count"] == int(bool(expected))
+                        and saved == [(ROOT / f).read_bytes() for f in inputs]):
+                    return False
+                if not expected:
+                    return True
+                row = r["differences_sample"][0]
+                return (row["issues"] == expected and row["pair"] == "D0" and row["pcb"] == "crossed"
+                        and [e["pin"] for e in row["endpoints"]] == ["07", "08", "12", "11"]
+                        and row["endpoints"][2]["pad_nets"] == ["D0_N"])
+
+            case("A50."+label, [S+"check.py", "polarity", *inputs], int(bool(expected)), polarity)
     if not cli:
         print("SKIP native CLI cases (add --cli or --extended to run JLCEDA Pro)")
         return

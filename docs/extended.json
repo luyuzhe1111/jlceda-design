@@ -1,5 +1,5 @@
 {
-  "started": "2026-12-29T20:55:10.061481+00:00",
+  "started": "2026-12-29T21:59:50.088981+00:00",
   "python": "3.13.9",
   "platform": "Windows",
   "cli": "JLCEDA Pro 4.1.140.8cc86230",
@@ -881,7 +881,7 @@
         "status": "passed",
         "scope": "offline_samples_only",
         "package": {
-          "files": 109
+          "files": 115
         },
         "schematic": {
           "length": 36,
@@ -3762,6 +3762,191 @@
         "blank_pads": 0,
         "match": true,
         "mode": "handoff"
+      }
+    },
+    {
+      "case": "A50.both",
+      "command": [
+        "python",
+        "-B",
+        "jlceda-design/scripts/check.py",
+        "polarity",
+        "jlceda-design/assets/selftest/pair.csv",
+        "jlceda-design/assets/selftest/pair-cross-sch.json",
+        "jlceda-design/assets/selftest/pair-cross-pads.json"
+      ],
+      "expected_exit": 1,
+      "actual_exit": 1,
+      "passed": true,
+      "result": {
+        "pairing": "matched",
+        "project": "pair-demo",
+        "pcb_document": "pair-board",
+        "pairs": 1,
+        "matching_pairs": 0,
+        "differences_count": 1,
+        "differences_sample": [
+          {
+            "pair": "D0",
+            "schematic": "crossed",
+            "pcb": "crossed",
+            "issues": [
+              "schematic_crossed",
+              "pcb_crossed"
+            ],
+            "schematic_extra": {},
+            "pcb_extra": {},
+            "endpoints": [
+              {
+                "role": "tx_p",
+                "ref": "U1",
+                "pin": "07",
+                "schematic": "D0_P",
+                "pad_count": 1,
+                "pad_nets": [
+                  "D0_P"
+                ]
+              },
+              {
+                "role": "tx_n",
+                "ref": "U1",
+                "pin": "08",
+                "schematic": "D0_N",
+                "pad_count": 1,
+                "pad_nets": [
+                  "D0_N"
+                ]
+              },
+              {
+                "role": "rx_p",
+                "ref": "U2",
+                "pin": "12",
+                "schematic": "D0_N",
+                "pad_count": 1,
+                "pad_nets": [
+                  "D0_N"
+                ]
+              },
+              {
+                "role": "rx_n",
+                "ref": "U2",
+                "pin": "11",
+                "schematic": "D0_P",
+                "pad_count": 1,
+                "pad_nets": [
+                  "D0_P"
+                ]
+              }
+            ]
+          }
+        ],
+        "match": false,
+        "mode": "polarity"
+      }
+    },
+    {
+      "case": "A50.pcb",
+      "command": [
+        "python",
+        "-B",
+        "jlceda-design/scripts/check.py",
+        "polarity",
+        "jlceda-design/assets/selftest/pair.csv",
+        "jlceda-design/assets/selftest/pair-sch.json",
+        "jlceda-design/assets/selftest/pair-cross-pads.json"
+      ],
+      "expected_exit": 1,
+      "actual_exit": 1,
+      "passed": true,
+      "result": {
+        "pairing": "matched",
+        "project": "pair-demo",
+        "pcb_document": "pair-board",
+        "pairs": 1,
+        "matching_pairs": 0,
+        "differences_count": 1,
+        "differences_sample": [
+          {
+            "pair": "D0",
+            "schematic": "straight",
+            "pcb": "crossed",
+            "issues": [
+              "pcb_crossed",
+              "snapshot_difference"
+            ],
+            "schematic_extra": {},
+            "pcb_extra": {},
+            "endpoints": [
+              {
+                "role": "tx_p",
+                "ref": "U1",
+                "pin": "07",
+                "schematic": "D0_P",
+                "pad_count": 1,
+                "pad_nets": [
+                  "D0_P"
+                ]
+              },
+              {
+                "role": "tx_n",
+                "ref": "U1",
+                "pin": "08",
+                "schematic": "D0_N",
+                "pad_count": 1,
+                "pad_nets": [
+                  "D0_N"
+                ]
+              },
+              {
+                "role": "rx_p",
+                "ref": "U2",
+                "pin": "12",
+                "schematic": "D0_P",
+                "pad_count": 1,
+                "pad_nets": [
+                  "D0_N"
+                ]
+              },
+              {
+                "role": "rx_n",
+                "ref": "U2",
+                "pin": "11",
+                "schematic": "D0_N",
+                "pad_count": 1,
+                "pad_nets": [
+                  "D0_P"
+                ]
+              }
+            ]
+          }
+        ],
+        "match": false,
+        "mode": "polarity"
+      }
+    },
+    {
+      "case": "A50.ok",
+      "command": [
+        "python",
+        "-B",
+        "jlceda-design/scripts/check.py",
+        "polarity",
+        "jlceda-design/assets/selftest/pair.csv",
+        "jlceda-design/assets/selftest/pair-sch.json",
+        "jlceda-design/assets/selftest/pair-pads.json"
+      ],
+      "expected_exit": 0,
+      "actual_exit": 0,
+      "passed": true,
+      "result": {
+        "pairing": "matched",
+        "project": "pair-demo",
+        "pcb_document": "pair-board",
+        "pairs": 1,
+        "matching_pairs": 1,
+        "differences_count": 0,
+        "match": true,
+        "mode": "polarity"
       }
     },
     {

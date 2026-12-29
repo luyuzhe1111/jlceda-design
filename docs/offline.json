@@ -1,5 +1,5 @@
 {
-  "started": "2026-12-29T15:20:18.837287+00:00",
+  "started": "2026-12-29T16:07:56.363255+00:00",
   "python": "3.13.9",
   "platform": "Windows",
   "cli": null,
@@ -2761,6 +2761,216 @@
         ],
         "status": "review",
         "scope": "uniform per-channel sample rate, possible frequencies only, no amplitude estimate"
+      }
+    },
+    {
+      "case": "A44.short",
+      "command": [
+        "python",
+        "-B",
+        "jlceda-design/scripts/calc.py",
+        "adc-settle",
+        "--bits",
+        "12",
+        "--divider-ohm",
+        "100000,100000",
+        "--series-ohm",
+        "1000",
+        "--switch-ohm",
+        "1000",
+        "--sample-pf",
+        "10",
+        "--clock-mhz",
+        "12",
+        "--cycles",
+        "47.5",
+        "--step-fs",
+        "1",
+        "--budget-lsb",
+        "0.5",
+        "--alternatives",
+        "47.5",
+        "59.5"
+      ],
+      "expected_exit": 1,
+      "actual_exit": 1,
+      "passed": true,
+      "result": {
+        "source_ohm": 50000.0,
+        "total_ohm": 52000.0,
+        "tau_us": 0.52,
+        "initial_lsb": 4096.0,
+        "budget_lsb": 0.5,
+        "required_us": 4.685674940585231,
+        "selected": {
+          "cycles": 47.5,
+          "acquisition_us": 3.9583333333333335,
+          "margin_us": -0.727341607251897,
+          "residual_lsb": 2.025034382729133,
+          "residual_below_lsb": null,
+          "meets_budget": false
+        },
+        "options": [
+          {
+            "cycles": 47.5,
+            "acquisition_us": 3.9583333333333335,
+            "margin_us": -0.727341607251897,
+            "residual_lsb": 2.025034382729133,
+            "residual_below_lsb": null,
+            "meets_budget": false
+          },
+          {
+            "cycles": 59.5,
+            "acquisition_us": 4.958333333333333,
+            "margin_us": 0.27265839274810305,
+            "residual_lsb": 0.2959720533311863,
+            "residual_below_lsb": null,
+            "meets_budget": true
+          }
+        ],
+        "shortest_passing_cycles": 59.5,
+        "status": "review",
+        "scope": "single sampling capacitor, resistive drive, acquisition error only"
+      }
+    },
+    {
+      "case": "A44.long",
+      "command": [
+        "python",
+        "-B",
+        "jlceda-design/scripts/calc.py",
+        "adc-settle",
+        "--bits",
+        "12",
+        "--divider-ohm",
+        "100000,100000",
+        "--series-ohm",
+        "1000",
+        "--switch-ohm",
+        "1000",
+        "--sample-pf",
+        "10",
+        "--clock-mhz",
+        "12",
+        "--cycles",
+        "59.5",
+        "--step-fs",
+        "1",
+        "--budget-lsb",
+        "0.5",
+        "--alternatives",
+        "47.5",
+        "59.5"
+      ],
+      "expected_exit": 0,
+      "actual_exit": 0,
+      "passed": true,
+      "result": {
+        "source_ohm": 50000.0,
+        "total_ohm": 52000.0,
+        "tau_us": 0.52,
+        "initial_lsb": 4096.0,
+        "budget_lsb": 0.5,
+        "required_us": 4.685674940585231,
+        "selected": {
+          "cycles": 59.5,
+          "acquisition_us": 4.958333333333333,
+          "margin_us": 0.27265839274810305,
+          "residual_lsb": 0.2959720533311863,
+          "residual_below_lsb": null,
+          "meets_budget": true
+        },
+        "options": [
+          {
+            "cycles": 47.5,
+            "acquisition_us": 3.9583333333333335,
+            "margin_us": -0.727341607251897,
+            "residual_lsb": 2.025034382729133,
+            "residual_below_lsb": null,
+            "meets_budget": false
+          },
+          {
+            "cycles": 59.5,
+            "acquisition_us": 4.958333333333333,
+            "margin_us": 0.27265839274810305,
+            "residual_lsb": 0.2959720533311863,
+            "residual_below_lsb": null,
+            "meets_budget": true
+          }
+        ],
+        "shortest_passing_cycles": 59.5,
+        "status": "within_budget",
+        "scope": "single sampling capacitor, resistive drive, acquisition error only"
+      }
+    },
+    {
+      "case": "A44.small",
+      "command": [
+        "python",
+        "-B",
+        "jlceda-design/scripts/calc.py",
+        "adc-settle",
+        "--bits",
+        "12",
+        "--divider-ohm",
+        "100000,100000",
+        "--series-ohm",
+        "1000",
+        "--switch-ohm",
+        "1000",
+        "--sample-pf",
+        "10",
+        "--clock-mhz",
+        "12",
+        "--cycles",
+        "47.5",
+        "--step-fs",
+        "0.125",
+        "--budget-lsb",
+        "0.5",
+        "--alternatives",
+        "47.5",
+        "59.5"
+      ],
+      "expected_exit": 0,
+      "actual_exit": 0,
+      "passed": true,
+      "result": {
+        "source_ohm": 50000.0,
+        "total_ohm": 52000.0,
+        "tau_us": 0.52,
+        "initial_lsb": 512.0,
+        "budget_lsb": 0.5,
+        "required_us": 3.6043653389117156,
+        "selected": {
+          "cycles": 47.5,
+          "acquisition_us": 3.9583333333333335,
+          "margin_us": 0.35396799442161775,
+          "residual_lsb": 0.25312929784114163,
+          "residual_below_lsb": null,
+          "meets_budget": true
+        },
+        "options": [
+          {
+            "cycles": 47.5,
+            "acquisition_us": 3.9583333333333335,
+            "margin_us": 0.35396799442161775,
+            "residual_lsb": 0.25312929784114163,
+            "residual_below_lsb": null,
+            "meets_budget": true
+          },
+          {
+            "cycles": 59.5,
+            "acquisition_us": 4.958333333333333,
+            "margin_us": 1.3539679944216176,
+            "residual_lsb": 0.03699650666639829,
+            "residual_below_lsb": null,
+            "meets_budget": true
+          }
+        ],
+        "shortest_passing_cycles": 47.5,
+        "status": "within_budget",
+        "scope": "single sampling capacitor, resistive drive, acquisition error only"
       }
     }
   ]

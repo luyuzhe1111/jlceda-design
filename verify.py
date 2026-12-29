@@ -386,6 +386,19 @@ def verify(cli, log, extended=False):
                  and r["rows"][-1]["observed_hz"] == last
                  and r["rows"][-1]["includes_dc"] == bool(hits)
                  and r["rows"][-1]["overlap_hz"] == (["0", "1000"] if hits else None))
+        for label, cycles, step, code, residual, first in [
+                ("short", "47.5", "1", 1, 2.025034, 59.5),
+                ("long", "59.5", "1", 0, 0.295972, 59.5),
+                ("small", "47.5", "0.125", 0, 0.253129, 47.5)]:
+            case("A44."+label, [S+"calc.py", "adc-settle", "--bits", "12", "--divider-ohm",
+                               "100000,100000", "--series-ohm", "1000", "--switch-ohm", "1000",
+                               "--sample-pf", "10", "--clock-mhz", "12", "--cycles", cycles,
+                               "--step-fs", step, "--budget-lsb", "0.5", "--alternatives", "47.5", "59.5"],
+                 code, lambda r: r["total_ohm"] == 52000 and r["tau_us"] == 0.52
+                 and r["shortest_passing_cycles"] == first and len(r["options"]) == 2
+                 and r["selected"]["cycles"] == float(cycles)
+                 and r["selected"]["meets_budget"] == (code == 0)
+                 and abs(r["selected"]["residual_lsb"]-residual) < 1e-6)
     if not cli:
         print("SKIP native CLI cases (add --cli or --extended to run JLCEDA Pro)")
         return

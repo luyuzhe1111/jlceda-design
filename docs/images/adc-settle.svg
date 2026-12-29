@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="590" viewBox="0 0 1120 590" role="img" aria-labelledby="t desc">
+<title id="t">ADC 通道切换后的第一笔读数</title>
+<desc id="desc">两个 100 千欧电阻分压，串联 1 千欧接入采样开关。满跨度阶跃时，增加采集时间让建立误差小于 0.5 LSB。</desc>
+<style>text{font-family:"Microsoft YaHei","Noto Sans CJK SC",sans-serif;font-size:17px;fill:#1a3851}.main{font-size:30px;font-weight:bold}.note{font-size:16px;fill:#49657b}.label{font-weight:700;font-size:19px}.wire{fill:none;stroke:#274761;stroke-width:3;stroke-linejoin:round}</style>
+<rect width="1120" height="590" rx="16" fill="#eff4f8"/>
+<text x="34" y="48" class="main">ADC 切换通道后，采集时间够吗？</text>
+<text x="35" y="83" class="note">12 位教学模型　 /　 ADC 时钟 12 MHz　 /　 采样电容 10 pF　 /　 建立误差预算 0.5 LSB</text>
+<rect x="32" y="108" width="1056" height="202" rx="12" fill="white"/>
+<rect x="597" y="120" width="478" height="178" rx="10" fill="#e3f4f1" stroke="#77b2aa" stroke-dasharray="7 5"/>
+<text x="54" y="143" class="label">板上器件</text>
+<text x="618" y="149" class="label" style="fill:#126b64">U1 内部等效模型</text>
+<text x="53" y="202">输入</text>
+<path class="wire" d="M99 196H147v-9h72v18h-72v-9 M219 196H364v-9h72v18h-72v-9 M436 196H666m48 0H759v-9h72v18h-72v-9 M831 196H927v40m-22 0h44m-44 11h44m-22 0v25m-19 0h38m-31 7h24m-18 7h12M269 196v18h-9v38h18v-38h-9 M269 252v20m-19 0h38m-31 7h24m-18 7h12"/>
+<circle cx="269" cy="196" r="5" fill="#274761"/>
+<circle cx="597" cy="196" r="5" fill="#007a73"/>
+<circle cx="666" cy="196" r="4" fill="#274761"/><circle cx="714" cy="196" r="4" fill="#274761"/>
+<path d="M666 196H714" stroke="#007a73" stroke-width="4"/>
+<text x="128" y="172">R1　100 kΩ</text><text x="134" y="242">R2　100 kΩ</text><text x="357" y="172">R3　1 kΩ</text>
+<text x="498" y="226" class="note">ADC 输入脚</text>
+<text x="632" y="227" class="note">开关闭合</text>
+<text x="750" y="173">导通电阻</text><text x="775" y="227">1 kΩ</text>
+<text x="959" y="247">10 pF</text>
+<text x="346" y="277" class="note">R1 ∥ R2 = 50 kΩ</text>
+<text x="54" y="348" class="label">输入阶跃</text>
+<text x="207" y="348" class="label">采集周期</text>
+<text x="360" y="348" class="label">残余误差（LSB）</text>
+<rect x="32" y="363" width="1056" height="156" rx="12" fill="#fff"/>
+<text x="55" y="393">满跨度</text><text x="213" y="393">47.5</text><rect x="362" y="377" height="19" width="486.008" rx="4" fill="#c04629"/><text x="909" y="393" style="fill:#c04629;font-weight:700">2.025　超出</text>
+<text x="55" y="444">满跨度</text><text x="213" y="444">59.5</text><rect x="362" y="428" height="19" width="71.033" rx="4" fill="#00766b"/><text x="909" y="444" style="fill:#00766b;font-weight:700">0.296　达标</text>
+<text x="55" y="495">1/8 跨度</text><text x="213" y="495">47.5</text><rect x="362" y="479" height="19" width="60.751" rx="4" fill="#00766b"/><text x="909" y="495" style="fill:#00766b;font-weight:700">0.253　达标</text>
+<path d="M482 362V520" stroke="#8d661c" stroke-width="2" stroke-dasharray="6 5"/>
+<text x="497" y="392" fill="#fff" style="fill:white;font-size:14px">0.5</text>
+<text x="35" y="562" class="note">虚线为预算上限。仅估算一阶 RC 建立误差。实际选档还要核实手册、通道顺序、采样吞吐量与波形。</text></svg>

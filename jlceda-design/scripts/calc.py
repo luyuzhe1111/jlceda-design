@@ -151,6 +151,43 @@ def alias_band(args):
                 scope="uniform per-channel sample rate, possible frequencies only, no amplitude estimate")
 
 
+def adc_settle(args):
+    """Single-pole acquisition after a mux step. Only the selected window controls exit."""
+    if not 1 <= args.bits <= 32 or not 0 <= args.step_fs <= 1:
+        raise ValueError("bits must be 1..32 and step-fs in [0,1]")
+    if args.budget_lsb >= 2**args.bits:
+        raise ValueError("settling budget must be below the full input span")
+    options = sorted(set([args.cycles, *args.alternatives]))
+    if len(options) > 64:
+        raise ValueError("at most 64 distinct sample settings")
+    source = args.source_ohm
+    if args.divider_ohm:
+        top, bottom = args.divider_ohm
+        source = top*bottom/(top+bottom)
+    total = source + args.series_ohm + args.switch_ohm
+    tau = total*args.sample_pf/D(1000000)  # ohm * pF -> microseconds
+    initial = args.step_fs*2**args.bits
+    required = tau*(initial/args.budget_lsb).ln() if initial > args.budget_lsb else D(0)
+
+    def estimate(cycles):
+        window = cycles/args.clock_mhz
+        ratio = window/tau
+        # For at most 32 bits, even a full-scale step is below 1e-75 LSB after 200 tau.
+        tiny = initial > 0 and ratio >= 200
+        residual = None if tiny else initial*(-ratio).exp() if initial else D(0)
+        return dict(cycles=cycles, acquisition_us=window, margin_us=window-required,
+                    residual_lsb=residual, residual_below_lsb=D("1e-75") if tiny else None,
+                    meets_budget=window >= required)
+
+    rows = [estimate(n) for n in options]
+    selected = next(row for row in rows if row["cycles"] == args.cycles)
+    return dict(source_ohm=source, total_ohm=total, tau_us=tau, initial_lsb=initial,
+                budget_lsb=args.budget_lsb, required_us=required, selected=selected, options=rows,
+                shortest_passing_cycles=next((r["cycles"] for r in rows if r["meets_budget"]), None),
+                status="within_budget" if selected["meets_budget"] else "review",
+                scope="single sampling capacitor, resistive drive, acquisition error only")
+
+
 def main():
     p = argparse.ArgumentParser(description=__doc__, allow_abbrev=False)
     sub = p.add_subparsers(dest="command", required=True)
@@ -179,12 +216,21 @@ def main():
     alias.add_argument("--source-hz", type=fields(positive, positive), required=True, metavar="min,max")
     alias.add_argument("--band-hz", type=fields(nonnegative, nonnegative), required=True, metavar="min,max")
     alias.add_argument("--harmonics", type=int, required=True, help="include orders 1 through N (1..64)")
+    adc = sub.add_parser("adc-settle", allow_abbrev=False, help="check ADC acquisition after channel changes")
+    source = adc.add_mutually_exclusive_group(required=True)
+    source.add_argument("--source-ohm", type=nonnegative, help="Thevenin resistance before series resistor")
+    source.add_argument("--divider-ohm", type=fields(positive, positive), metavar="top,bottom")
+    adc.add_argument("--bits", type=int, required=True)
+    for name in ("series-ohm", "switch-ohm", "sample-pf", "clock-mhz", "cycles", "step-fs", "budget-lsb"):
+        adc.add_argument("--"+name, required=True,
+                         type=nonnegative if name in ("series-ohm", "step-fs") else positive)
+    adc.add_argument("--alternatives", nargs="+", type=positive, default=[], metavar="cycles")
     args = p.parse_args()
     try:
         with localcontext() as ctx:
             ctx.prec = 220
             result = {"copper": copper, "escape": escape, "delay": delay, "i2c": i2c,
-                      "alias-band": alias_band}[args.command](args)
+                      "alias-band": alias_band, "adc-settle": adc_settle}[args.command](args)
         print(json.dumps(result, default=float, allow_nan=False, separators=(",", ":")))
         if result.get("status") == "review":
             raise SystemExit(1)

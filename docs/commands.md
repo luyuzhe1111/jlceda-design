@@ -15,7 +15,7 @@
 | A6 装配核对 | `python jlceda-design/scripts/check.py assembly examples/led/bom.csv examples/led/cpl.csv --fitted examples/led/fitted.csv` | 退出 0，3 个应装位号，无差异 |
 | A7 单段铜压降 | `python jlceda-design/scripts/calc.py copper --amps 1 --temp-c 60 --section 10.16,0.4064,35` | 退出 0，约 14.25 mV，改前约 22.80 mV |
 
-## 扩展验收 A8–A43
+## 扩展验收 A8–A44
 
 **A8 导线组内断点**　下方第一条命令中，官方校验报告 0 错误，组内检查仍应退出 1。第 5、6 行的端点相差 0.01 英寸。第二条命令复验基准图页，应退出 0。[看坐标与判读方法](../examples/native/README.md)。
 
@@ -283,6 +283,14 @@ python -B jlceda-design/scripts/calc.py i2c --signal SCL --vmax-v 3.6 --vol-v 0.
 python -B jlceda-design/scripts/calc.py alias-band --sample-hz 50000 --source-hz 399500,400500 --band-hz 0,1000 --harmonics 2
 python -B jlceda-design/scripts/calc.py alias-band --sample-hz 48000 --source-hz 399500,400500 --band-hz 0,1000 --harmonics 2
 python -B jlceda-design/scripts/calc.py alias-band --sample-hz 48000 --source-hz 399500,400500 --band-hz 0,1000 --harmonics 3
+```
+
+**A44 切换 ADC 通道后的首样误差**　无需客户端。预期依次退出 1、0、0。第二次延长采样时间，第三次仅缩小前一通道到目标通道的电压阶跃。[分压与采集窗口](../jlceda-design/references/sensitive.md#adc-切换通道后的首样误差)
+
+```powershell
+python -B jlceda-design/scripts/calc.py adc-settle --bits 12 --divider-ohm 100000,100000 --series-ohm 1000 --switch-ohm 1000 --sample-pf 10 --clock-mhz 12 --cycles 47.5 --step-fs 1 --budget-lsb 0.5 --alternatives 47.5 59.5
+python -B jlceda-design/scripts/calc.py adc-settle --bits 12 --divider-ohm 100000,100000 --series-ohm 1000 --switch-ohm 1000 --sample-pf 10 --clock-mhz 12 --cycles 59.5 --step-fs 1 --budget-lsb 0.5 --alternatives 47.5 59.5
+python -B jlceda-design/scripts/calc.py adc-settle --bits 12 --divider-ohm 100000,100000 --series-ohm 1000 --switch-ohm 1000 --sample-pf 10 --clock-mhz 12 --cycles 47.5 --step-fs 0.125 --budget-lsb 0.5 --alternatives 47.5 59.5
 ```
 
 A1–A3 使用独立构造的 .esch2 和 .epcb2 源文件。脚本仅在新文件里生成候选，不回写已打开的工程。电气连通、净距、温升和制造状态需进一步验证。

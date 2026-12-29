@@ -78,6 +78,45 @@ class TestCalc(unittest.TestCase):
             self.run_cli("alias-band", "--sample-hz", rate, "--source-hz", source,
                          "--band-hz", band, "--harmonics", orders, fail=True)
 
+    def adc_args(self, step="1", cycles="1"):
+        return ["adc-settle", "--bits", "12", "--series-ohm", "0", "--switch-ohm", "1000",
+                "--sample-pf", "10", "--clock-mhz", "1", "--cycles", cycles,
+                "--step-fs", step, "--budget-lsb", "0.5"]
+
+    def test_adc_parallel_source_and_time_units(self):
+        r = self.run_cli(*self.adc_args(), "--divider-ohm", "3000,6000")
+        equivalent = self.run_cli(*self.adc_args(), "--source-ohm", "2000")
+        self.assertEqual(r, equivalent)
+        self.assertAlmostEqual(r["required_us"], 0.2703274004183787)
+        self.assertAlmostEqual(r["selected"]["margin_us"], 1-r["required_us"])
+
+    def test_adc_zero_and_tiny_residual(self):
+        r = self.run_cli(*self.adc_args(step="0"), "--source-ohm", "0")
+        self.assertEqual((r["required_us"], r["selected"]["residual_lsb"]), (0, 0))
+        r = self.run_cli(*self.adc_args(cycles="2"), "--source-ohm", "0")
+        self.assertIsNone(r["selected"]["residual_lsb"])
+        self.assertEqual(r["selected"]["residual_below_lsb"], 1e-75)
+
+    def test_adc_alternatives_do_not_mask_failure(self):
+        for options, passing in [(["1", "0.01", "1", "0.02"], 1), (["0.02"], None)]:
+            proc = subprocess.run([sys.executable, "-I", str(SCRIPT), *self.adc_args(cycles="0.01"),
+                                   "--source-ohm", "0", "--alternatives", *options],
+                                  timeout=10, capture_output=True)
+            self.assertEqual(proc.returncode, 1)
+            r = json.loads(proc.stdout)
+            self.assertEqual(r["shortest_passing_cycles"], passing)
+            self.assertFalse(r["selected"]["meets_budget"])
+            self.assertAlmostEqual(r["selected"]["residual_lsb"], 1506.834190998)
+            self.assertEqual([x["cycles"] for x in r["options"]], sorted({0.01, *map(float, options)}))
+
+    def test_adc_invalid_conditions(self):
+        self.run_cli(*self.adc_args(), fail=True)
+        self.run_cli(*self.adc_args(), "--divider-ohm", "0,10", fail=True)
+        for extra in [("--divider-ohm", "1,2"), ("--bits", "33"), ("--step-fs", "1.01"),
+                      ("--sample-pf", "0"), ("--clock-mhz", "0"), ("--budget-lsb", "4096"),
+                      ("--alternatives", "0"), ("--series-ohm", "-1"), ("--switch-ohm", "0")]:
+            self.run_cli(*self.adc_args(), "--source-ohm", "1", *extra, fail=True)
+
     def test_copper_series(self):
         data = self.run_cli("copper", "--amps", "2", "--temp-c", "20",
                             "--section", "50,2,50", "--section", "25,1,50",

@@ -15,7 +15,9 @@ SAMPLES = ("neighbor.esch2 reroute.json expected.csv wrong.csv pcb-wrong.csv "
 UART = ["uart-expected.csv", "uart-sch.json", "uart-pads.json"]
 SPI = ["spi-expected.csv", "spi-sch.json", "spi-pads.json", "spi-fixed-sch.json", "spi-fixed-pads.json"]
 USB = ["usb-expected.csv", "usb-sch.json", "usb-pads.json", "usb-fixed-sch.json", "usb-fixed-pads.json"]
-MODULES = ("bounds calc check dc_path design_fields eda fpga handoff_html mux native pad_snapshot pcb_corner pin_map "
+HARNESS = ("harness.json harness-cross.csv harness-ok.csv main-sch.json main-pads.json "
+           "panel-sch.json panel-pads.json panel-pads-bad.json").split()
+MODULES = ("bounds calc check dc_path design_fields eda fpga harness handoff_html mux native pad_snapshot pcb_corner pin_map "
            "preview route schematic_snapshot selftest trace_bends trace_spacing wire_contacts wire_groups vendor/__init__ "
            "vendor/check_exports vendor/check_wires").split()
 TOPICS = ("bringup electrical checks cli ddr fpga-check fpga intent layers layout power release revision "
@@ -27,7 +29,7 @@ def resources():
              "scripts/probe.js", "scripts/vendor/LICENSE"]
             + ["scripts/" + name + ".py" for name in MODULES]
             + ["references/" + name + ".md" for name in TOPICS]
-            + ["assets/selftest/" + name for name in SAMPLES + UART + SPI + USB + [
+            + ["assets/selftest/" + name for name in SAMPLES + UART + SPI + USB + HARNESS + [
                 "uart-case.json", "tee.json", "usb-links.csv", "spi-links.csv",
                 "usb-map.csv", "usb-map-sch.json", "usb-map-swap.json"]])
 

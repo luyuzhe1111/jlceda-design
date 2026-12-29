@@ -1,0 +1,35 @@
+{
+  "kind": "pads",
+  "version": 1,
+  "project": "harness-demo",
+  "document": "main-board",
+  "padCount": 4,
+  "components": [
+    {
+      "id": "main-header",
+      "ref": "J1",
+      "pads": [
+        {
+          "id": "main-01",
+          "pin": "01",
+          "net": "GND"
+        },
+        {
+          "id": "main-02",
+          "pin": "02",
+          "net": "MCU_TX"
+        },
+        {
+          "id": "main-03",
+          "pin": "03",
+          "net": "MCU_RX"
+        },
+        {
+          "id": "main-04",
+          "pin": "04",
+          "net": "VCC_3V3"
+        }
+      ]
+    }
+  ]
+}

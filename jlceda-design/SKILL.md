@@ -1,6 +1,6 @@
 ---
 name: jlceda-design
-description: 嘉立创 EDA 专业版（EasyEDA Pro）原理图与 PCB 设计、改版、审查，含 .esch2 / .epcb2 原生校验、T 接图页副本、异号焊盘映射、I²C 上拉、ADC 混叠与首样误差、调试器反灌、复位时序和单线加宽复核。含 FPGA、RK3566/RK3588、6/8/10 层、HDI、DDR、电源、高速与制造核对。
+description: 嘉立创 EDA 专业版（EasyEDA Pro）原理图与 PCB 设计、改版、审查，含 .esch2 / .epcb2 原生校验、T 接图页副本、异号焊盘映射、双板线束逐芯核对、I²C 上拉、ADC 混叠与首样误差、调试器反灌、复位时序和单线加宽复核。含 FPGA、RK3566/RK3588、6/8/10 层、HDI、DDR、电源、高速与制造核对。
 ---
 
 # 嘉立创电路设计
@@ -15,6 +15,7 @@ description: 嘉立创 EDA 专业版（EasyEDA Pro）原理图与 PCB 设计、�
 | 新板、需求变更、选型 | [需求与规则](references/intent.md) |
 | 增量改版、保护锁定对象、原生文件校验 | [改版与复验](references/revision.md) |
 | 操作客户端、保存、恢复 | [官方 CLI](references/cli.md) |
+| 主板与面板串口不通、线束线序、图板与导通表比对 | [双板线束逐芯核对](references/checks.md#双板线束逐芯核对) |
 | I²C 上拉、调试器反灌、复位误触发、去耦回流、双板线束 | [接口与上电复核](references/electrical.md) |
 | 画图、改图、三脚 T 接、逐脚审查 | [原理图](references/schematic.md) |
 | 转板、摆件、布线、转角检查、同层异网交叉、T 接与铜边净距、PCB 倒角、覆铜 | [PCB](references/layout.md) |

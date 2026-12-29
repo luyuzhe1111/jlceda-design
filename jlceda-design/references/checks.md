@@ -301,6 +301,32 @@ python -B scripts/check.py pin-map assets/selftest/usb-map.csv assets/selftest/u
 - 每个盘号显示所有实体盘的网名和 ID，另列多余逻辑脚。上方差异按逻辑脚或盘号分别计数。一个脚错网时会标出该脚涉及的每一行，因此筛选显示的行数可能比差异数多。空网和缺行分开显示。
 - `--limit 0` 只隐藏终端样本。打印会保留所有行。报告含输入文件名、映射依据、器件与网络信息，分享前先脱敏。表外、漏脚或空网须回查原始资料，不能根据报告自动补线或加 NC。
 
+## 双板线束逐芯核对
+
+主板 J1.02 发出 MCU_TX，面板 J2.03 应接 PANEL_RX。两张原理图与各自的 PCB 都一致时，若线束把 J1.02 接到 J2.02，两个发送端仍会相连。先断电并断开线束，按连接器手册确认两端插合面、定位键、1 脚及线端视角。发现电源、地或输出端冲突时，先复查，暂缓上电。
+
+1. 由确认过的接口图和线束规格独立填写[线束定义](../assets/selftest/harness.json)。保留 `version: 1`，用 `source` 写明图纸版本及观察方向。两端 `a`、`b` 各填工程 UUID `project`、PCB 文档 UUID `pcb` 和连接器位号 `ref`。两块 PCB 必须可区分。每芯的 `id`、`a_pin`、`b_pin` 各自唯一，`a_net`、`b_net` 分别使用板内预期网名。保留脚号前导零和网名大小写，均用非空字符串。允许两板网名不同，也允许多芯同名地。
+2. 分别采集 A、B 两端的[关联原理图](cli.md#按关联板采集原理图网表)和[焊盘快照](cli.md#导出器件焊盘快照)。检查导出时点和板卡修订号。脚本按工程与板卡匹配，无法判断快照是否过期。
+3. 从脱板线束的独立测试记录整理 [CSV](../assets/selftest/harness-ok.csv)，表头 `a_pin,b_pin`，每个实际导通对一行，至少一行。保留多通和意外触点，重复记录同一对会报输入错误。不要从预期表反推测试记录。缺记录须补测，不能直接判为断路。若没有导通记录，仅逐板查图板一致性，明确标为线序待测。
+
+从技能目录依次运行三组教学数据。只替换导通记录或面板焊盘快照，其他输入固定。
+
+```powershell
+python -B scripts/check.py harness assets/selftest/harness.json assets/selftest/harness-cross.csv assets/selftest/main-sch.json assets/selftest/main-pads.json assets/selftest/panel-sch.json assets/selftest/panel-pads.json
+python -B scripts/check.py harness assets/selftest/harness.json assets/selftest/harness-ok.csv assets/selftest/main-sch.json assets/selftest/main-pads.json assets/selftest/panel-sch.json assets/selftest/panel-pads-bad.json
+python -B scripts/check.py harness assets/selftest/harness.json assets/selftest/harness-ok.csv assets/selftest/main-sch.json assets/selftest/main-pads.json assets/selftest/panel-sch.json assets/selftest/panel-pads.json
+```
+
+| 样例 | 预期现象 | 下一步 |
+|---|---|---|
+| 线序接反，退出 1 | 缺少 02→03、03→02，多出 02→02、03→03。`cable_affected_cores=2`，板端异常为零 | 按插合面复查压接和线号 |
+| 面板错网，退出 1 | 导通记录与定义相符，J2.02、J2.03 出现 `b_pad_net`，`board_endpoint_errors=2` | 回查面板封装、网名与转板记录 |
+| 对照，退出 0 | `matching_cores=4` 且 `match=true` | 另核通信电平、供电压降、铜连接和实物 |
+
+追加 `--report local-harness.json` 保存到新文件，查看 `core_checks` 里的预期网、原理图网、实体盘 ID 和导通对端。`observed_b` 由 A 端查 B 端，`observed_a` 为反向查询。差异列表按异常芯、未列触点和额外导通对分别记录，条数可能多于异常芯数。即使计划内全部匹配，也要看 `match`。输入无效或图板不配对时退出 2。
+
+仅覆盖一对一线束，每端逻辑脚号与单个实体盘同号。未列出的固定脚、屏蔽脚和备用脚也提示人工复核。遇到分支、同号多盘或异号映射，分开用[逐盘映射](#逻辑脚与异号焊盘映射)和接线图审查。脚本不会测量线束、推断 TX/RX 方向、检测同端绝缘或验证整板 DRC。报告含工程标识和文件路径，公开前脱敏。
+
 ## 按清单核实悬空脚
 
 设计要求指明哪些引脚应当悬空时，在 handoff 后加 `--nc-list nc.json`。根据同一修订和变体的原厂资料或已确认接口定义独立列出，不从当前空网自动生成。此项同时适用于逻辑三表和实体焊盘模式。

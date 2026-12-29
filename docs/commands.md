@@ -15,7 +15,7 @@
 | A6 装配核对 | `python jlceda-design/scripts/check.py assembly examples/led/bom.csv examples/led/cpl.csv --fitted examples/led/fitted.csv` | 退出 0，3 个应装位号，无差异 |
 | A7 单段铜压降 | `python jlceda-design/scripts/calc.py copper --amps 1 --temp-c 60 --section 10.16,0.4064,35` | 退出 0，约 14.25 mV，改前约 22.80 mV |
 
-## 扩展验收 A8–A46
+## 扩展验收 A8–A47
 
 **A8 导线组内断点**　下方第一条命令中，官方校验报告 0 错误，组内检查仍应退出 1。第 5、6 行的端点相差 0.01 英寸。第二条命令复验基准图页，应退出 0。[看坐标与判读方法](../examples/native/README.md)。
 
@@ -305,6 +305,14 @@ python -B jlceda-design/scripts/check.py pin-map jlceda-design/assets/selftest/u
 ```powershell
 python -B jlceda-design/scripts/check.py pin-map jlceda-design/assets/selftest/usb-map.csv jlceda-design/assets/selftest/usb-map-sch.json jlceda-design/assets/selftest/usb-map-swap.json --limit 0 --html local-pad-swap.html
 python -B jlceda-design/scripts/check.py pin-map jlceda-design/assets/selftest/usb-map.csv jlceda-design/assets/selftest/usb-map-sch.json jlceda-design/assets/selftest/usb-fixed-pads.json --limit 0 --html local-pad-ok.html
+```
+
+**A47 双板线束逐芯核对**　依次为线束接反、面板错网、四芯匹配，退出码为 1、1、0。见[线序图](images/harness.svg)和[输入说明](../jlceda-design/references/checks.md#双板线束逐芯核对)。
+
+```powershell
+python -B jlceda-design/scripts/check.py harness jlceda-design/assets/selftest/harness.json jlceda-design/assets/selftest/harness-cross.csv jlceda-design/assets/selftest/main-sch.json jlceda-design/assets/selftest/main-pads.json jlceda-design/assets/selftest/panel-sch.json jlceda-design/assets/selftest/panel-pads.json
+python -B jlceda-design/scripts/check.py harness jlceda-design/assets/selftest/harness.json jlceda-design/assets/selftest/harness-ok.csv jlceda-design/assets/selftest/main-sch.json jlceda-design/assets/selftest/main-pads.json jlceda-design/assets/selftest/panel-sch.json jlceda-design/assets/selftest/panel-pads-bad.json
+python -B jlceda-design/scripts/check.py harness jlceda-design/assets/selftest/harness.json jlceda-design/assets/selftest/harness-ok.csv jlceda-design/assets/selftest/main-sch.json jlceda-design/assets/selftest/main-pads.json jlceda-design/assets/selftest/panel-sch.json jlceda-design/assets/selftest/panel-pads.json
 ```
 
 A1–A3 使用独立构造的 .esch2 和 .epcb2 源文件。脚本仅在新文件里生成候选，不回写已打开的工程。电气连通、净距、温升和制造状态需进一步验证。

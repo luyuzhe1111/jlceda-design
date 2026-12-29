@@ -134,7 +134,7 @@ def verify(cli, log, extended=False):
              and all(r["differences_sample"][0][k] is None for k in ("expected", "schematic", "pcb")))
         case("A24.install", [S+"selftest.py", "--json"], 0,
              lambda r: r["status"] == "passed" and r["scope"] == "offline_samples_only"
-             and r["package"]["files"] >= 91
+             and r["package"]["files"] >= 100
              and r["schematic"] == dict(length=36, bends=4, crossings=0)
              and r["handoff"] == dict(ref="D1", pin="2", type="shared_deviation",
                                        expected="LED_A", schematic="GND", pcb="GND")
@@ -432,6 +432,31 @@ def verify(cli, log, extended=False):
                      code, map_page)
                 log[-1]["command"][-1] = page.name
                 log[-1]["result"]["html"] = page.name
+        for label, cable, panel, code in [("cross", "cross", "panel-pads.json", 1),
+                                          ("pcb", "ok", "panel-pads-bad.json", 1),
+                                          ("ok", "ok", "panel-pads.json", 0)]:
+            inputs = [data + f for f in ("harness.json", f"harness-{cable}.csv", "main-sch.json",
+                                         "main-pads.json", "panel-sch.json", panel)]
+            saved = [(ROOT / f).read_bytes() for f in inputs]
+
+            def wiring(r):
+                if not (r["match"] == (code == 0) and r["cores"] == r["observed_pairs"] == 4
+                        and r["unlisted_contacts"] == 0 and r["matching_cores"] == (2 if code else 4)
+                        and saved == [(ROOT / f).read_bytes() for f in inputs]):
+                    return False
+                cross = 2 if label == "cross" else 0
+                if not (r["missing_pairs"] == r["unexpected_pairs"] == r["cable_affected_cores"] == cross
+                        and r["board_endpoint_errors"] == (2 if label == "pcb" else 0)
+                        and r["differences_count"] == (2 * code + cross)):
+                    return False
+                if code:
+                    rows = r["differences_sample"][:2]
+                    flags = ["pair_not_recorded", "unexpected_peer"] if cross else ["b_pad_net"]
+                    return ([x["id"] for x in rows] == ["to-panel", "to-main"]
+                            and all(x["issues"] == flags for x in rows))
+                return True
+
+            case("A47."+label, [S+"check.py", "harness", *inputs], code, wiring)
     if not cli:
         print("SKIP native CLI cases (add --cli or --extended to run JLCEDA Pro)")
         return

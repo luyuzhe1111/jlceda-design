@@ -1,0 +1,44 @@
+{
+  "version": 1,
+  "source": "教学线束 H1 / Rev A / 两端均按插合面编号",
+  "cores": [
+    {
+      "id": "return",
+      "a_pin": "01",
+      "a_net": "GND",
+      "b_pin": "04",
+      "b_net": "GND"
+    },
+    {
+      "id": "to-panel",
+      "a_pin": "02",
+      "a_net": "MCU_TX",
+      "b_pin": "03",
+      "b_net": "PANEL_RX"
+    },
+    {
+      "id": "to-main",
+      "a_pin": "03",
+      "a_net": "MCU_RX",
+      "b_pin": "02",
+      "b_net": "PANEL_TX"
+    },
+    {
+      "id": "supply",
+      "a_pin": "04",
+      "a_net": "VCC_3V3",
+      "b_pin": "01",
+      "b_net": "PANEL_3V3"
+    }
+  ],
+  "a": {
+    "project": "harness-demo",
+    "pcb": "main-board",
+    "ref": "J1"
+  },
+  "b": {
+    "project": "harness-demo",
+    "pcb": "panel-board",
+    "ref": "J2"
+  }
+}

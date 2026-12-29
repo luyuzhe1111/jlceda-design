@@ -1,5 +1,5 @@
 {
-  "started": "2026-12-29T18:03:12.613293+00:00",
+  "started": "2026-12-29T19:02:28.451448+00:00",
   "python": "3.13.9",
   "platform": "Windows",
   "cli": "JLCEDA Pro 4.1.140.8cc86230",
@@ -881,7 +881,7 @@
         "status": "passed",
         "scope": "offline_samples_only",
         "package": {
-          "files": 91
+          "files": 100
         },
         "schematic": {
           "length": 36,
@@ -3157,6 +3157,207 @@
         "match": true,
         "mode": "pin-map",
         "html": "local-pad-ok.html"
+      }
+    },
+    {
+      "case": "A47.cross",
+      "command": [
+        "python",
+        "-B",
+        "jlceda-design/scripts/check.py",
+        "harness",
+        "jlceda-design/assets/selftest/harness.json",
+        "jlceda-design/assets/selftest/harness-cross.csv",
+        "jlceda-design/assets/selftest/main-sch.json",
+        "jlceda-design/assets/selftest/main-pads.json",
+        "jlceda-design/assets/selftest/panel-sch.json",
+        "jlceda-design/assets/selftest/panel-pads.json"
+      ],
+      "expected_exit": 1,
+      "actual_exit": 1,
+      "passed": true,
+      "result": {
+        "source": "教学线束 H1 / Rev A / 两端均按插合面编号",
+        "connector_a": "J1",
+        "connector_b": "J2",
+        "project_a": "harness-demo",
+        "pcb_a": "main-board",
+        "project_b": "harness-demo",
+        "pcb_b": "panel-board",
+        "cores": 4,
+        "observed_pairs": 4,
+        "missing_pairs": 2,
+        "unexpected_pairs": 2,
+        "cable_affected_cores": 2,
+        "board_endpoint_errors": 0,
+        "unlisted_contacts": 0,
+        "matching_cores": 2,
+        "differences_count": 4,
+        "differences_sample": [
+          {
+            "type": "core",
+            "id": "to-panel",
+            "a_pin": "02",
+            "b_pin": "03",
+            "issues": [
+              "pair_not_recorded",
+              "unexpected_peer"
+            ],
+            "observed_b": [
+              "02"
+            ],
+            "observed_a": [
+              "03"
+            ]
+          },
+          {
+            "type": "core",
+            "id": "to-main",
+            "a_pin": "03",
+            "b_pin": "02",
+            "issues": [
+              "pair_not_recorded",
+              "unexpected_peer"
+            ],
+            "observed_b": [
+              "03"
+            ],
+            "observed_a": [
+              "02"
+            ]
+          },
+          {
+            "type": "unexpected_pair",
+            "a_pin": "02",
+            "b_pin": "02"
+          }
+        ],
+        "match": false,
+        "mode": "harness"
+      }
+    },
+    {
+      "case": "A47.pcb",
+      "command": [
+        "python",
+        "-B",
+        "jlceda-design/scripts/check.py",
+        "harness",
+        "jlceda-design/assets/selftest/harness.json",
+        "jlceda-design/assets/selftest/harness-ok.csv",
+        "jlceda-design/assets/selftest/main-sch.json",
+        "jlceda-design/assets/selftest/main-pads.json",
+        "jlceda-design/assets/selftest/panel-sch.json",
+        "jlceda-design/assets/selftest/panel-pads-bad.json"
+      ],
+      "expected_exit": 1,
+      "actual_exit": 1,
+      "passed": true,
+      "result": {
+        "source": "教学线束 H1 / Rev A / 两端均按插合面编号",
+        "connector_a": "J1",
+        "connector_b": "J2",
+        "project_a": "harness-demo",
+        "pcb_a": "main-board",
+        "project_b": "harness-demo",
+        "pcb_b": "panel-board",
+        "cores": 4,
+        "observed_pairs": 4,
+        "missing_pairs": 0,
+        "unexpected_pairs": 0,
+        "cable_affected_cores": 0,
+        "board_endpoint_errors": 2,
+        "unlisted_contacts": 0,
+        "matching_cores": 2,
+        "differences_count": 2,
+        "differences_sample": [
+          {
+            "type": "core",
+            "id": "to-panel",
+            "a_pin": "02",
+            "b_pin": "03",
+            "issues": [
+              "b_pad_net"
+            ],
+            "observed_b": [
+              "03"
+            ],
+            "observed_a": [
+              "02"
+            ],
+            "b": {
+              "expected": "PANEL_RX",
+              "schematic": "PANEL_RX",
+              "pad_count": 1,
+              "pad_nets": [
+                "PANEL_TX"
+              ]
+            }
+          },
+          {
+            "type": "core",
+            "id": "to-main",
+            "a_pin": "03",
+            "b_pin": "02",
+            "issues": [
+              "b_pad_net"
+            ],
+            "observed_b": [
+              "02"
+            ],
+            "observed_a": [
+              "03"
+            ],
+            "b": {
+              "expected": "PANEL_TX",
+              "schematic": "PANEL_TX",
+              "pad_count": 1,
+              "pad_nets": [
+                "PANEL_RX"
+              ]
+            }
+          }
+        ],
+        "match": false,
+        "mode": "harness"
+      }
+    },
+    {
+      "case": "A47.ok",
+      "command": [
+        "python",
+        "-B",
+        "jlceda-design/scripts/check.py",
+        "harness",
+        "jlceda-design/assets/selftest/harness.json",
+        "jlceda-design/assets/selftest/harness-ok.csv",
+        "jlceda-design/assets/selftest/main-sch.json",
+        "jlceda-design/assets/selftest/main-pads.json",
+        "jlceda-design/assets/selftest/panel-sch.json",
+        "jlceda-design/assets/selftest/panel-pads.json"
+      ],
+      "expected_exit": 0,
+      "actual_exit": 0,
+      "passed": true,
+      "result": {
+        "source": "教学线束 H1 / Rev A / 两端均按插合面编号",
+        "connector_a": "J1",
+        "connector_b": "J2",
+        "project_a": "harness-demo",
+        "pcb_a": "main-board",
+        "project_b": "harness-demo",
+        "pcb_b": "panel-board",
+        "cores": 4,
+        "observed_pairs": 4,
+        "missing_pairs": 0,
+        "unexpected_pairs": 0,
+        "cable_affected_cores": 0,
+        "board_endpoint_errors": 0,
+        "unlisted_contacts": 0,
+        "matching_cores": 4,
+        "differences_count": 0,
+        "match": true,
+        "mode": "harness"
       }
     },
     {

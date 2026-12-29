@@ -370,7 +370,9 @@ def run(args):
         report = bounds.analyze(plan) if args.mode == "bounds" else wires.analyze(plan)
         failed = not report["geometry_ok"]
     else:
-        if args.mode in ("handoff", "pin-map"):
+        if args.mode == "harness":
+            paths = [args.plan, args.continuity, args.sch_a, args.pads_a, args.sch_b, args.pads_b]
+        elif args.mode in ("handoff", "pin-map"):
             paths = [args.expected, args.schematic, args.pcb]
             nc_list = getattr(args, "nc_list", None)
             if nc_list:
@@ -384,6 +386,9 @@ def run(args):
                 exports.require(not f.samefile(other), "需要独立输入，不能重复使用同一文件")
         if args.mode == "nets":
             report = exports.check_nets(args)
+        elif args.mode == "harness":
+            import harness
+            report = harness.compare(*paths)
         elif args.mode == "pin-map":
             import pin_map
             report = pin_map.compare(*paths)
@@ -407,7 +412,7 @@ def run(args):
 def brief(report, limit):
     result = {}
     for key, value in report.items():
-        if key in ("inputs", "link_members", "mapped_pads"):
+        if key in ("inputs", "link_members", "mapped_pads", "core_checks"):
             continue
         if isinstance(value, (list, dict)):
             result[key + "_count"] = len(value)
@@ -436,6 +441,12 @@ def main():
     wire.add_argument("plan", type=Path)
     boxes = sub.add_parser("bounds", parents=[options], help="原理图或 PCB 外框、越界与禁布预检")
     boxes.add_argument("plan", type=Path)
+    harness = sub.add_parser("harness", parents=[options], help="按两端图板快照及独立导通表核对双板线束")
+    harness.add_argument("plan", type=Path, help="经确认的一对一线束定义 JSON")
+    harness.add_argument("continuity", type=Path, help="独立导通记录 a_pin,b_pin")
+    for side in ("a", "b"):
+        harness.add_argument("sch_"+side, type=Path, help=side.upper()+" 端关联原理图快照")
+        harness.add_argument("pads_"+side, type=Path, help=side.upper()+" 端 PCB 焊盘快照")
     endpoints = sub.add_parser("endpoints", parents=[options], help="单份网表排查单脚网、大小写变体及空网")
     endpoints.add_argument("--device-peers", action="store_true", help="另查多个逻辑脚都属于同一位号的网络")
     endpoints.add_argument("export", type=Path, help="原理图网表、逻辑脚表或实体焊盘表")

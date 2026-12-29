@@ -1,0 +1,34 @@
+{
+  "jlcedaDesign": {
+    "version": 1,
+    "project": "harness-demo",
+    "document": "main-page",
+    "schematic": "main-sch",
+    "pcb": "main-board"
+  },
+  "components": {
+    "J1": {
+      "props": {
+        "Designator": "J1"
+      },
+      "pinInfoMap": {
+        "01": {
+          "number": "01",
+          "net": "GND"
+        },
+        "02": {
+          "number": "02",
+          "net": "MCU_TX"
+        },
+        "03": {
+          "number": "03",
+          "net": "MCU_RX"
+        },
+        "04": {
+          "number": "04",
+          "net": "VCC_3V3"
+        }
+      }
+    }
+  }
+}

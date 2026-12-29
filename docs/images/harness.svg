@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="520" viewBox="0 0 1200 520" role="img" aria-labelledby="title desc">
+<title id="title">四芯线束的串口收发核对</title>
+<desc id="desc">左图主板 02 到面板 02，两个 TX 相连。右图主板 02 到面板 03，TX 接 RX。插合面编号，按接口定义排列。</desc>
+<style>text{font-family:"Microsoft YaHei","Noto Sans CJK SC",sans-serif} .mono{font-family:Consolas,monospace;font-weight:700}</style>
+<rect width="1200" height="520" fill="#eff4f8"/>
+<text x="34" y="48" fill="#183650" font-size="30" text-anchor="start" font-weight="700">两块板都接对了，串口为什么还不通？</text>
+<text x="1160" y="46" fill="#486481" font-size="19" text-anchor="end" class="mono">A47   /   UART   ·   H1   REV A</text>
+<text x="36" y="82" fill="#465e72" font-size="18" text-anchor="start" >两端均按插合面编号，面板按预期配对倒序排列。连线表示独立导通记录，交叉点不相连。</text>
+<g transform="translate(30 106)"><rect width="560" height="348" fill="#fff" rx="16"/>
+<text x="25" y="40" fill="#b83c25" font-size="22" text-anchor="start" font-weight="700">故障样例    发送端接到发送端</text>
+<text x="25" y="80" fill="#506982" font-size="17" text-anchor="start" >主板   J1</text>
+<text x="535" y="80" fill="#506982" font-size="17" text-anchor="end" >面板   J2</text>
+<path d="M 185 116 L 205 116 L 355 116 L 375 116" fill="none" stroke="#ffffff" stroke-width="12"/>
+<path d="M 185 116 L 205 116 L 355 116 L 375 116" fill="none" stroke="#57718c" stroke-width="4"/>
+<circle cx="168" cy="116" r="18" fill="#57718c"/>
+<text x="168" y="122" fill="white" font-size="18" text-anchor="middle" class="mono">01</text>
+<text x="25" y="122" fill="#57718c" font-size="19" text-anchor="start" class="mono">GND</text>
+<circle cx="392" cy="116" r="18" fill="#57718c"/>
+<text x="392" y="122" fill="white" font-size="18" text-anchor="middle" class="mono">04</text>
+<text x="535" y="122" fill="#57718c" font-size="19" text-anchor="end" class="mono">GND</text>
+<path d="M 185 166 L 205 166 L 355 216 L 375 216" fill="none" stroke="#ffffff" stroke-width="12"/>
+<path d="M 185 166 L 205 166 L 355 216 L 375 216" fill="none" stroke="#b83c25" stroke-width="4"/>
+<circle cx="168" cy="166" r="18" fill="#b83c25"/>
+<text x="168" y="172" fill="white" font-size="18" text-anchor="middle" class="mono">02</text>
+<text x="25" y="172" fill="#b83c25" font-size="19" text-anchor="start" class="mono">MCU_TX</text>
+<circle cx="392" cy="166" r="18" fill="#b83c25"/>
+<text x="392" y="172" fill="white" font-size="18" text-anchor="middle" class="mono">03</text>
+<text x="535" y="172" fill="#b83c25" font-size="19" text-anchor="end" class="mono">PANEL_RX</text>
+<path d="M 185 216 L 205 216 L 355 166 L 375 166" fill="none" stroke="#ffffff" stroke-width="12"/>
+<path d="M 185 216 L 205 216 L 355 166 L 375 166" fill="none" stroke="#b83c25" stroke-width="4"/>
+<circle cx="168" cy="216" r="18" fill="#b83c25"/>
+<text x="168" y="222" fill="white" font-size="18" text-anchor="middle" class="mono">03</text>
+<text x="25" y="222" fill="#b83c25" font-size="19" text-anchor="start" class="mono">MCU_RX</text>
+<circle cx="392" cy="216" r="18" fill="#b83c25"/>
+<text x="392" y="222" fill="white" font-size="18" text-anchor="middle" class="mono">02</text>
+<text x="535" y="222" fill="#b83c25" font-size="19" text-anchor="end" class="mono">PANEL_TX</text>
+<path d="M 185 266 L 205 266 L 355 266 L 375 266" fill="none" stroke="#ffffff" stroke-width="12"/>
+<path d="M 185 266 L 205 266 L 355 266 L 375 266" fill="none" stroke="#57718c" stroke-width="4"/>
+<circle cx="168" cy="266" r="18" fill="#57718c"/>
+<text x="168" y="272" fill="white" font-size="18" text-anchor="middle" class="mono">04</text>
+<text x="25" y="272" fill="#57718c" font-size="19" text-anchor="start" class="mono">VCC_3V3</text>
+<circle cx="392" cy="266" r="18" fill="#57718c"/>
+<text x="392" y="272" fill="white" font-size="18" text-anchor="middle" class="mono">01</text>
+<text x="535" y="272" fill="#57718c" font-size="19" text-anchor="end" class="mono">PANEL_3V3</text>
+<text x="25" y="324" fill="#b83c25" font-size="18" text-anchor="start" font-weight="700">02 → 02    /    03 → 03      两芯接反</text>
+</g>
+<g transform="translate(610 106)"><rect width="560" height="348" fill="#fff" rx="16"/>
+<text x="25" y="40" fill="#037663" font-size="22" text-anchor="start" font-weight="700">对照样例    发送端接到接收端</text>
+<text x="25" y="80" fill="#506982" font-size="17" text-anchor="start" >主板   J1</text>
+<text x="535" y="80" fill="#506982" font-size="17" text-anchor="end" >面板   J2</text>
+<path d="M 185 116 L 205 116 L 355 116 L 375 116" fill="none" stroke="#ffffff" stroke-width="12"/>
+<path d="M 185 116 L 205 116 L 355 116 L 375 116" fill="none" stroke="#57718c" stroke-width="4"/>
+<circle cx="168" cy="116" r="18" fill="#57718c"/>
+<text x="168" y="122" fill="white" font-size="18" text-anchor="middle" class="mono">01</text>
+<text x="25" y="122" fill="#57718c" font-size="19" text-anchor="start" class="mono">GND</text>
+<circle cx="392" cy="116" r="18" fill="#57718c"/>
+<text x="392" y="122" fill="white" font-size="18" text-anchor="middle" class="mono">04</text>
+<text x="535" y="122" fill="#57718c" font-size="19" text-anchor="end" class="mono">GND</text>
+<path d="M 185 166 L 205 166 L 355 166 L 375 166" fill="none" stroke="#ffffff" stroke-width="12"/>
+<path d="M 185 166 L 205 166 L 355 166 L 375 166" fill="none" stroke="#037663" stroke-width="4"/>
+<circle cx="168" cy="166" r="18" fill="#037663"/>
+<text x="168" y="172" fill="white" font-size="18" text-anchor="middle" class="mono">02</text>
+<text x="25" y="172" fill="#037663" font-size="19" text-anchor="start" class="mono">MCU_TX</text>
+<circle cx="392" cy="166" r="18" fill="#037663"/>
+<text x="392" y="172" fill="white" font-size="18" text-anchor="middle" class="mono">03</text>
+<text x="535" y="172" fill="#037663" font-size="19" text-anchor="end" class="mono">PANEL_RX</text>
+<path d="M 185 216 L 205 216 L 355 216 L 375 216" fill="none" stroke="#ffffff" stroke-width="12"/>
+<path d="M 185 216 L 205 216 L 355 216 L 375 216" fill="none" stroke="#037663" stroke-width="4"/>
+<circle cx="168" cy="216" r="18" fill="#037663"/>
+<text x="168" y="222" fill="white" font-size="18" text-anchor="middle" class="mono">03</text>
+<text x="25" y="222" fill="#037663" font-size="19" text-anchor="start" class="mono">MCU_RX</text>
+<circle cx="392" cy="216" r="18" fill="#037663"/>
+<text x="392" y="222" fill="white" font-size="18" text-anchor="middle" class="mono">02</text>
+<text x="535" y="222" fill="#037663" font-size="19" text-anchor="end" class="mono">PANEL_TX</text>
+<path d="M 185 266 L 205 266 L 355 266 L 375 266" fill="none" stroke="#ffffff" stroke-width="12"/>
+<path d="M 185 266 L 205 266 L 355 266 L 375 266" fill="none" stroke="#57718c" stroke-width="4"/>
+<circle cx="168" cy="266" r="18" fill="#57718c"/>
+<text x="168" y="272" fill="white" font-size="18" text-anchor="middle" class="mono">04</text>
+<text x="25" y="272" fill="#57718c" font-size="19" text-anchor="start" class="mono">VCC_3V3</text>
+<circle cx="392" cy="266" r="18" fill="#57718c"/>
+<text x="392" y="272" fill="white" font-size="18" text-anchor="middle" class="mono">01</text>
+<text x="535" y="272" fill="#57718c" font-size="19" text-anchor="end" class="mono">PANEL_3V3</text>
+<text x="25" y="324" fill="#037663" font-size="18" text-anchor="start" font-weight="700">02 → 03    /    03 → 02      四芯匹配</text>
+</g>
+<text x="36" y="495" fill="#465e72" font-size="18" text-anchor="start" >两图的原理图与 PCB 快照保持不变。若线序匹配但出现 b_pad_net，请回查面板 J2 的焊盘网名。</text>
+</svg>

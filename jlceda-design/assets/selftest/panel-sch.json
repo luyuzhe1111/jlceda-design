@@ -1,0 +1,34 @@
+{
+  "jlcedaDesign": {
+    "version": 1,
+    "project": "harness-demo",
+    "document": "panel-page",
+    "schematic": "panel-sch",
+    "pcb": "panel-board"
+  },
+  "components": {
+    "J2": {
+      "props": {
+        "Designator": "J2"
+      },
+      "pinInfoMap": {
+        "01": {
+          "number": "01",
+          "net": "PANEL_3V3"
+        },
+        "02": {
+          "number": "02",
+          "net": "PANEL_TX"
+        },
+        "03": {
+          "number": "03",
+          "net": "PANEL_RX"
+        },
+        "04": {
+          "number": "04",
+          "net": "GND"
+        }
+      }
+    }
+  }
+}

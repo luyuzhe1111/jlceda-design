@@ -1,5 +1,5 @@
 {
-  "started": "2026-12-29T14:18:09.367760+00:00",
+  "started": "2026-12-29T15:20:18.837287+00:00",
   "python": "3.13.9",
   "platform": "Windows",
   "cli": null,
@@ -2569,6 +2569,198 @@
         "issues": [],
         "status": "positive_margins",
         "scope": "one passive rail, 30-70 percent RC, excludes leakage, buffers and logic thresholds"
+      }
+    },
+    {
+      "case": "A43.dc",
+      "command": [
+        "python",
+        "-B",
+        "jlceda-design/scripts/calc.py",
+        "alias-band",
+        "--sample-hz",
+        "50000",
+        "--source-hz",
+        "399500,400500",
+        "--band-hz",
+        "0,1000",
+        "--harmonics",
+        "2"
+      ],
+      "expected_exit": 1,
+      "actual_exit": 1,
+      "passed": true,
+      "result": {
+        "sample_hz": "50000",
+        "source_hz": [
+          "399500",
+          "400500"
+        ],
+        "band_hz": [
+          "0",
+          "1000"
+        ],
+        "rows": [
+          {
+            "harmonic": 1,
+            "observed_hz": [
+              "0",
+              "500"
+            ],
+            "overlap_hz": [
+              "0",
+              "500"
+            ],
+            "includes_dc": true,
+            "includes_nyquist": false
+          },
+          {
+            "harmonic": 2,
+            "observed_hz": [
+              "0",
+              "1000"
+            ],
+            "overlap_hz": [
+              "0",
+              "1000"
+            ],
+            "includes_dc": true,
+            "includes_nyquist": false
+          }
+        ],
+        "in_band": [
+          1,
+          2
+        ],
+        "status": "review",
+        "scope": "uniform per-channel sample rate, possible frequencies only, no amplitude estimate"
+      }
+    },
+    {
+      "case": "A43.outside",
+      "command": [
+        "python",
+        "-B",
+        "jlceda-design/scripts/calc.py",
+        "alias-band",
+        "--sample-hz",
+        "48000",
+        "--source-hz",
+        "399500,400500",
+        "--band-hz",
+        "0,1000",
+        "--harmonics",
+        "2"
+      ],
+      "expected_exit": 0,
+      "actual_exit": 0,
+      "passed": true,
+      "result": {
+        "sample_hz": "48000",
+        "source_hz": [
+          "399500",
+          "400500"
+        ],
+        "band_hz": [
+          "0",
+          "1000"
+        ],
+        "rows": [
+          {
+            "harmonic": 1,
+            "observed_hz": [
+              "15500",
+              "16500"
+            ],
+            "overlap_hz": null,
+            "includes_dc": false,
+            "includes_nyquist": false
+          },
+          {
+            "harmonic": 2,
+            "observed_hz": [
+              "15000",
+              "17000"
+            ],
+            "overlap_hz": null,
+            "includes_dc": false,
+            "includes_nyquist": false
+          }
+        ],
+        "in_band": [],
+        "status": "outside_band",
+        "scope": "uniform per-channel sample rate, possible frequencies only, no amplitude estimate"
+      }
+    },
+    {
+      "case": "A43.third",
+      "command": [
+        "python",
+        "-B",
+        "jlceda-design/scripts/calc.py",
+        "alias-band",
+        "--sample-hz",
+        "48000",
+        "--source-hz",
+        "399500,400500",
+        "--band-hz",
+        "0,1000",
+        "--harmonics",
+        "3"
+      ],
+      "expected_exit": 1,
+      "actual_exit": 1,
+      "passed": true,
+      "result": {
+        "sample_hz": "48000",
+        "source_hz": [
+          "399500",
+          "400500"
+        ],
+        "band_hz": [
+          "0",
+          "1000"
+        ],
+        "rows": [
+          {
+            "harmonic": 1,
+            "observed_hz": [
+              "15500",
+              "16500"
+            ],
+            "overlap_hz": null,
+            "includes_dc": false,
+            "includes_nyquist": false
+          },
+          {
+            "harmonic": 2,
+            "observed_hz": [
+              "15000",
+              "17000"
+            ],
+            "overlap_hz": null,
+            "includes_dc": false,
+            "includes_nyquist": false
+          },
+          {
+            "harmonic": 3,
+            "observed_hz": [
+              "0",
+              "1500"
+            ],
+            "overlap_hz": [
+              "0",
+              "1000"
+            ],
+            "includes_dc": true,
+            "includes_nyquist": false
+          }
+        ],
+        "in_band": [
+          3
+        ],
+        "status": "review",
+        "scope": "uniform per-channel sample rate, possible frequencies only, no amplitude estimate"
       }
     }
   ]

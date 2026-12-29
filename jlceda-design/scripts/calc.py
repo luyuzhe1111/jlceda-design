@@ -108,6 +108,49 @@ def i2c(args):
                 scope="one passive rail, 30-70 percent RC, excludes leakage, buffers and logic thresholds")
 
 
+def alias_band(args):
+    """Fold a closed source range at every turning point of the alias map."""
+    fs = args.sample_hz
+    nyquist = fs / 2
+    low, high = args.source_hz
+    start, end = args.band_hz
+    if low > high or start > end or end > nyquist:
+        raise ValueError("order the bounds and keep the observed band in [0, fs/2]")
+    if not 1 <= args.harmonics <= 64:
+        raise ValueError("harmonics must be in 1..64")
+
+    def folded(f):
+        r = f % fs
+        return min(r, fs-r)
+
+    def interval(a, b):
+        # Look for an interior k*fs (DC) or (k+1/2)*fs (Nyquist).
+        x, y = sorted((folded(a), folded(b)))
+        phase = a % fs
+        if phase == 0 or b-a >= fs-phase:
+            x = D(0)
+        if b-a >= (nyquist+fs-phase) % fs:
+            y = nyquist
+        return x, y
+
+    def hz(x):
+        return format(x.normalize() if x else D(0), "f")
+
+    rows, hits = [], []
+    for h in range(1, args.harmonics+1):
+        x, y = interval(h*low, h*high)
+        overlap = max(x, start), min(y, end)
+        hit = overlap[0] <= overlap[1]
+        if hit:
+            hits.append(h)
+        rows.append(dict(harmonic=h, observed_hz=[hz(x), hz(y)],
+                         overlap_hz=list(map(hz, overlap)) if hit else None,
+                         includes_dc=x == 0, includes_nyquist=y == nyquist))
+    return dict(sample_hz=hz(fs), source_hz=[hz(low), hz(high)], band_hz=[hz(start), hz(end)],
+                rows=rows, in_band=hits, status="review" if hits else "outside_band",
+                scope="uniform per-channel sample rate, possible frequencies only, no amplitude estimate")
+
+
 def main():
     p = argparse.ArgumentParser(description=__doc__, allow_abbrev=False)
     sub = p.add_subparsers(dest="command", required=True)
@@ -131,11 +174,17 @@ def main():
         bus.add_argument("--"+name, required=True, type=positive)
     bus.add_argument("--pullup", type=fields(positive, nonnegative), action="append",
                      required=True, metavar="ohm,tolerance_percent")
+    alias = sub.add_parser("alias-band", allow_abbrev=False, help="fold switching ripple into a sampled band")
+    alias.add_argument("--sample-hz", type=positive, required=True, help="actual uniform rate of one channel")
+    alias.add_argument("--source-hz", type=fields(positive, positive), required=True, metavar="min,max")
+    alias.add_argument("--band-hz", type=fields(nonnegative, nonnegative), required=True, metavar="min,max")
+    alias.add_argument("--harmonics", type=int, required=True, help="include orders 1 through N (1..64)")
     args = p.parse_args()
     try:
         with localcontext() as ctx:
             ctx.prec = 220
-            result = {"copper": copper, "escape": escape, "delay": delay, "i2c": i2c}[args.command](args)
+            result = {"copper": copper, "escape": escape, "delay": delay, "i2c": i2c,
+                      "alias-band": alias_band}[args.command](args)
         print(json.dumps(result, default=float, allow_nan=False, separators=(",", ":")))
         if result.get("status") == "review":
             raise SystemExit(1)

@@ -49,6 +49,7 @@ python jlceda-design/scripts/preview.py via examples/native/vias.epcb2 examples/
 | 邻线净距合格后，供电压降够低吗？ | 两块板的邻线净距都是 83 mil，回路压降分别为 56.05 和 44.65 mV，只有后者符合 50 mV 预算 | [对照实验](examples/native/README.md#9-把回流也算进压降) |
 | 过孔净距够了，焊盘也安全吗？ | 先比较五档退距。30 mil 时距地焊盘只有 7.73 mil，20 mil 时为 14.80 mil | [五档试算](docs/images/preview-chamfer.svg) · [几何图](docs/images/corner-pad.svg) · [试算并复验](examples/native/README.md#17-焊盘旁的倒角退多少) |
 | 直角改为两次 45° 转向，退多少合适？ | 同一过孔旁各退 50 mil 时净距不足，各退 30 mil 时生成可复验的 PCB 副本 | [同尺度图](docs/images/corner.svg) · [生成与复验](examples/native/README.md#16-倒角后还能避开过孔吗) |
+| Buck 在 400 kHz 附近开关，ADC 为什么看到低频？ | 比较两档采样率，定位三次谐波折入 0–1 kHz 的可能性 | [计算和板端排查](jlceda-design/references/sensitive.md#adc-读数里为什么有低频纹波) |
 | 加了扩展板，I²C 为什么反而读不到？ | SDA 并联上拉过强，SCL 上升过慢。分开计算并定位板端测点 | [上拉阻值图](docs/images/i2c.svg) · [实例和命令](jlceda-design/references/electrical.md) |
 | 两条平行走线为什么会短路？ | 把线宽算进去，区分铜边相叠、相切、间隙不足和恰好达标 | [四种间距](docs/images/trace-spacing.svg) · [复验](examples/native/README.md#19-中心线分离时检查铜边净距) |
 | 转角都正常，还可能短路吗？ | 顶层电源与地相交，按网名、行号和坐标定位，单独列出同网 T 接和重叠 | [局部放大图](docs/images/trace-contacts.svg) · [复验](examples/native/README.md#18-转角正常时检查异网交叉) |
@@ -64,13 +65,13 @@ python jlceda-design/scripts/preview.py via examples/native/vias.epcb2 examples/
 python -B verify.py --offline
 ```
 
-预期 **PASS 52/52**。验收器会核对每次退出码及关键字段。故障案例要准确报出预置问题才算通过。打开[离线日志](docs/offline.json)或[逐项复验命令](docs/commands.md)查看证据。
+预期 **PASS 55/55**。验收器会核对每次退出码及关键字段。故障案例要准确报出预置问题才算通过。打开[离线日志](docs/offline.json)或[逐项复验命令](docs/commands.md)查看证据。
 
 | 想验证什么 | 运行命令 | 预期结果 |
 |---|---|---|
 | 快速检查 4 个基础目标 | `python -B verify.py` | PASS 5/5 |
 | 复现原演示视频，含官方校验 | `python -B verify.py --cli` | PASS 10/10 |
-| 运行全部 42 个目标，含官方校验 | `python -B verify.py --extended` | PASS 100/100 |
+| 运行全部 43 个目标，含官方校验 | `python -B verify.py --extended` | PASS 103/103 |
 
 后两项需安装[嘉立创 EDA 专业版](https://pro.lceda.cn/)，将 `lceda-pro` 或 `easyeda-pro` 所在目录加入 PATH。用 `lceda-pro format validate --help` 检查支持情况。验收只用教学输入，无需打开私人项目。可追加 `--report local-review.json` 另存日志。
 
@@ -174,7 +175,7 @@ python jlceda-design/scripts/check.py nets examples/led/expected.csv examples/le
 | [native.py](jlceda-design/scripts/native.py) | `validate`、`wire-groups`、`repair-wire`、`audit-wire`、`reroute-wire`、`audit-route`、`bends`、`spacing`、`chamfer-options`、`chamfer`、`audit-chamfer`、`audit`、`widen`、`width-options` | 官方 CLI 校验、图页组内端点与同页导线接触检查、端点修复、同页避障与三脚 T 接副本、PCB 转角、中心线接触与铜边净距复查、局部倒角及单线改版差异、新副本与可选的异网直线、过孔外环、独立贴片焊盘净距预检，供电和回流路径压降估算与线宽比较 |
 | [route.py](jlceda-design/scripts/route.py) | `route.json plan.json` | 单页两脚正交避障，另可用 `--tee` 规划三脚 T 接，输出 JSON 供复核 |
 | [check.py](jlceda-design/scripts/check.py) | `bounds`、`wires`、`endpoints`、`links`、`nets`、`topology`、`handoff`、`assembly` | 外框与禁区、接线端点、单网对端与接口分组、逐脚网名、改名与拆并网分析、图板三方核对、悬空清单、实体盘数量、离线 HTML 报告、BOM 与坐标 |
-| [calc.py](jlceda-design/scripts/calc.py) | `escape`、`delay`、`copper`、`i2c` | I²C 并联上拉和上升时间、等径焊盘之间可过线数的几何上界、两路径分段时延、串联铜线直流损耗 |
+| [calc.py](jlceda-design/scripts/calc.py) | `escape`、`delay`、`copper`、`i2c`、`alias-band` | ADC 混叠频带、I²C 并联上拉和上升时间、等径焊盘之间可过线数的几何上界、两路径分段时延、串联铜线直流损耗 |
 | [fpga.py](jlceda-design/scripts/fpga.py) | `plan fitted rails board --ref U1` | 按端口核球位、Bank、标准、供电表与板网，列未覆盖球位。输入须从独立来源整理 |
 | [mux.py](jlceda-design/scripts/mux.py) | `inventory allocation` | 按同时工作组合核对独占资源、模式及重复占用。可用于 PHY、复用脚或功能互斥 |
 | [eda.py](jlceda-design/scripts/eda.py) | `doctor`、`api`、`probe`、`stack`、`enet`、`pads` | 客户端诊断、API 签名、严格 DRC、PCB 全分页飞线。`stack` 核对铜层数，`enet` 和 `pads` 分别只读采集原理图网络与 PCB 焊盘，供[图板身份核对](examples/led/README.md#10-引脚全对也可能选错板) |

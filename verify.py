@@ -375,6 +375,17 @@ def verify(cli, log, extended=False):
                  and (r["sink_margin_ma"] < 0) == (issue == "sink")
                  and (r["rise_margin_ns"] < 0) == (issue == "rise")
                  and 1066 < r["allowed_min_ohm"] < 1067 and 3540 < r["allowed_max_ohm"] < 3541)
+        for label, rate, orders, hits, last in [
+                ("dc", 50000, 2, [1, 2], ["0", "1000"]),
+                ("outside", 48000, 2, [], ["15000", "17000"]),
+                ("third", 48000, 3, [3], ["0", "1500"])]:
+            case("A43."+label, [S+"calc.py", "alias-band", "--sample-hz", str(rate),
+                               "--source-hz", "399500,400500", "--band-hz", "0,1000",
+                               "--harmonics", str(orders)], int(bool(hits)),
+                 lambda r: r["in_band"] == hits and len(r["rows"]) == orders
+                 and r["rows"][-1]["observed_hz"] == last
+                 and r["rows"][-1]["includes_dc"] == bool(hits)
+                 and r["rows"][-1]["overlap_hz"] == (["0", "1000"] if hits else None))
     if not cli:
         print("SKIP native CLI cases (add --cli or --extended to run JLCEDA Pro)")
         return

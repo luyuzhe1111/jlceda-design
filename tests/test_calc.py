@@ -47,6 +47,37 @@ class TestCalc(unittest.TestCase):
             self.run_cli(*base, "--pullup", bad, fail=True)
         self.run_cli(*base, "--pullup", "2200,5", "--vol-v", "3.6", fail=True)
 
+    def test_alias_interior_turns_and_multiple_periods(self):
+        for source, expected in [("95,106", ["0", "6"]), ("147,154", ["46", "50"]),
+                                 ("101,401", ["0", "50"]), ("49.99,49.99", ["49.99", "49.99"]),
+                                 ("1,2", ["1", "2"])]:
+            result = subprocess.run([sys.executable, "-I", str(SCRIPT), "alias-band",
+                                     "--sample-hz", "100", "--source-hz", source,
+                                     "--band-hz", "0,50", "--harmonics", "1"],
+                                    capture_output=True, timeout=10)
+            self.assertEqual(result.returncode, 1, result.stderr)
+            row, = json.loads(result.stdout)["rows"]
+            self.assertEqual(row["observed_hz"], expected)
+            self.assertEqual(row["includes_nyquist"], expected[1] == "50")
+            self.assertEqual(row["includes_dc"], expected[0] == "0")
+
+    def test_alias_exact_fractional_boundary(self):
+        args = ["alias-band", "--sample-hz", "100", "--band-hz", "0,1", "--harmonics", "1"]
+        v = self.run_cli(*args, "--source-hz", "101.00000000000000000001,102")
+        self.assertEqual(v["rows"][0]["observed_hz"], ["1.00000000000000000001", "2"])
+        self.assertIsNone(v["rows"][0]["overlap_hz"])
+        p = subprocess.run([sys.executable, "-I", str(SCRIPT), *args, "--source-hz", "101,102"],
+                           capture_output=True, timeout=10)
+        self.assertEqual(p.returncode, 1)
+        self.assertEqual(json.loads(p.stdout)["rows"][0]["overlap_hz"], ["1", "1"])
+
+    def test_alias_invalid_windows(self):
+        for rate, source, band, orders in [("0", "1,2", "0,1", "1"), ("10", "2,1", "0,1", "1"),
+                                            ("10", "1,2", "0,6", "1"), ("10", "1,2", "4,1", "1"),
+                                            ("10", "1,2", "1,2", "65"), ("10", "1,2", "1,2", "0")]:
+            self.run_cli("alias-band", "--sample-hz", rate, "--source-hz", source,
+                         "--band-hz", band, "--harmonics", orders, fail=True)
+
     def test_copper_series(self):
         data = self.run_cli("copper", "--amps", "2", "--temp-c", "20",
                             "--section", "50,2,50", "--section", "25,1,50",

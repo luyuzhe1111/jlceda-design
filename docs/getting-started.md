@@ -83,7 +83,7 @@ python --version
 python jlceda-design/scripts/check.py nets examples/led/expected.csv examples/led/readback.enet
 ```
 
-在完整仓库运行 `python -B verify.py --offline` 可一次检查 52 个离线用例，预期 PASS 52/52。单独安装包自带上述自检用例，完整验收器和其余教学工程在仓库中。要试用可筛选的本地报告，见[LED 教程](../examples/led/README.md#9-生成可筛选的离线报告)。
+在完整仓库运行 `python -B verify.py --offline` 可一次检查 55 个离线用例，预期 PASS 55/55。单独安装包自带上述自检用例，完整验收器和其余教学工程在仓库中。要试用可筛选的本地报告，见[LED 教程](../examples/led/README.md#9-生成可筛选的离线报告)。
 
 ## 2. 安装到 Codex
 

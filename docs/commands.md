@@ -15,7 +15,7 @@
 | A6 装配核对 | `python jlceda-design/scripts/check.py assembly examples/led/bom.csv examples/led/cpl.csv --fitted examples/led/fitted.csv` | 退出 0，3 个应装位号，无差异 |
 | A7 单段铜压降 | `python jlceda-design/scripts/calc.py copper --amps 1 --temp-c 60 --section 10.16,0.4064,35` | 退出 0，约 14.25 mV，改前约 22.80 mV |
 
-## 扩展验收 A8–A42
+## 扩展验收 A8–A43
 
 **A8 导线组内断点**　下方第一条命令中，官方校验报告 0 错误，组内检查仍应退出 1。第 5、6 行的端点相差 0.01 英寸。第二条命令复验基准图页，应退出 0。[看坐标与判读方法](../examples/native/README.md)。
 
@@ -275,6 +275,14 @@ python -B jlceda-design/scripts/native.py spacing examples/native/spacing-ok.epc
 python -B jlceda-design/scripts/calc.py i2c --signal SDA --vmax-v 3.6 --vol-v 0.4 --sink-ma 3 --cap-pf 100 --rise-ns 300 --pullup 1800,5 --pullup 1800,5
 python -B jlceda-design/scripts/calc.py i2c --signal SCL --vmax-v 3.6 --vol-v 0.4 --sink-ma 3 --cap-pf 100 --rise-ns 300 --pullup 4700,5
 python -B jlceda-design/scripts/calc.py i2c --signal SCL --vmax-v 3.6 --vol-v 0.4 --sink-ma 3 --cap-pf 100 --rise-ns 300 --pullup 2200,5
+```
+
+**A43 ADC 混叠与开关频率范围**　离线执行，预期分别退出 1、0、1。第三条将三次谐波纳入复核。[原理图与 PCB 排查](../jlceda-design/references/sensitive.md#adc-读数里为什么有低频纹波)
+
+```powershell
+python -B jlceda-design/scripts/calc.py alias-band --sample-hz 50000 --source-hz 399500,400500 --band-hz 0,1000 --harmonics 2
+python -B jlceda-design/scripts/calc.py alias-band --sample-hz 48000 --source-hz 399500,400500 --band-hz 0,1000 --harmonics 2
+python -B jlceda-design/scripts/calc.py alias-band --sample-hz 48000 --source-hz 399500,400500 --band-hz 0,1000 --harmonics 3
 ```
 
 A1–A3 使用独立构造的 .esch2 和 .epcb2 源文件。脚本仅在新文件里生成候选，不回写已打开的工程。电气连通、净距、温升和制造状态需进一步验证。

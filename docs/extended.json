@@ -1,5 +1,5 @@
 {
-  "started": "2026-12-29T23:56:59.208922+00:00",
+  "started": "2026-12-30T00:55:30.251404+00:00",
   "python": "3.13.9",
   "platform": "Windows",
   "cli": "JLCEDA Pro 4.1.140.8cc86230",
@@ -881,7 +881,7 @@
         "status": "passed",
         "scope": "offline_samples_only",
         "package": {
-          "files": 125
+          "files": 127
         },
         "schematic": {
           "length": 36,
@@ -6849,6 +6849,361 @@
           "max_delta_mil": "10",
           "margin_mil": 10.0,
           "status": "within_limit"
+        }
+      }
+    },
+    {
+      "case": "A53.equal",
+      "command": [
+        "python",
+        "-B",
+        "jlceda-design/scripts/native.py",
+        "pair-length",
+        "jlceda-design/assets/selftest/length-ok.epcb2",
+        "jlceda-design/assets/selftest/skew.json"
+      ],
+      "expected_exit": 1,
+      "actual_exit": 1,
+      "passed": true,
+      "result": {
+        "mode": "pair-length",
+        "source": "length-ok.epcb2",
+        "baseline": {
+          "ok": true,
+          "records": 7,
+          "errors": 0,
+          "warnings": 0,
+          "info": 2,
+          "problems": [
+            {
+              "severity": "info",
+              "code": "REF_UNVERIFIABLE",
+              "fileLine": 2,
+              "field": "board",
+              "id": "META"
+            },
+            {
+              "severity": "info",
+              "code": "REF_UNVERIFIABLE",
+              "fileLine": 2,
+              "field": "parent",
+              "id": "META"
+            }
+          ]
+        },
+        "pair_length": {
+          "scope": "Outer-layer LINEs and declared delay bounds only, no SI simulation or DRC",
+          "document": "d123456789abcdef",
+          "layer": 1,
+          "source": "Teaching example D0 / Rev A",
+          "p": {
+            "net": "D0_P",
+            "segments": 1,
+            "segment_sample": [
+              {
+                "id": "d000000000000006",
+                "fileLine": 6,
+                "locked": false
+              }
+            ],
+            "axial_mil": "400",
+            "diagonal_projection_mil": "0",
+            "length_mil": 400.0
+          },
+          "n": {
+            "net": "D0_N",
+            "segments": 1,
+            "segment_sample": [
+              {
+                "id": "d000000000000007",
+                "fileLine": 7,
+                "locked": false
+              }
+            ],
+            "axial_mil": "400",
+            "diagonal_projection_mil": "0",
+            "length_mil": 400.0
+          },
+          "longer": "equal",
+          "delta_mil": 0.0,
+          "max_delta_mil": "10",
+          "margin_mil": 10.0,
+          "status": "over_limit",
+          "length_status": "within_limit",
+          "timing": {
+            "source": "Demo layer and package ranges / Rev A",
+            "shared_ps_per_mm": [
+              "5.8",
+              "6.2"
+            ],
+            "p_fixed_ps": [
+              "4",
+              "5"
+            ],
+            "n_fixed_ps": [
+              "7",
+              "8"
+            ],
+            "p_minus_n_ps": [
+              -4.0,
+              -2.0
+            ],
+            "worst_later": "n",
+            "worst_skew_ps": 4.0,
+            "max_skew_ps": "3",
+            "margin_ps": -1.0,
+            "status": "over_limit"
+          }
+        }
+      }
+    },
+    {
+      "case": "A53.long",
+      "command": [
+        "python",
+        "-B",
+        "jlceda-design/scripts/native.py",
+        "pair-length",
+        "jlceda-design/assets/selftest/length.epcb2",
+        "jlceda-design/assets/selftest/skew.json"
+      ],
+      "expected_exit": 1,
+      "actual_exit": 1,
+      "passed": true,
+      "result": {
+        "mode": "pair-length",
+        "source": "length.epcb2",
+        "baseline": {
+          "ok": true,
+          "records": 11,
+          "errors": 0,
+          "warnings": 0,
+          "info": 2,
+          "problems": [
+            {
+              "severity": "info",
+              "code": "REF_UNVERIFIABLE",
+              "fileLine": 2,
+              "field": "board",
+              "id": "META"
+            },
+            {
+              "severity": "info",
+              "code": "REF_UNVERIFIABLE",
+              "fileLine": 2,
+              "field": "parent",
+              "id": "META"
+            }
+          ]
+        },
+        "pair_length": {
+          "scope": "Outer-layer LINEs and declared delay bounds only, no SI simulation or DRC",
+          "document": "d123456789abcdef",
+          "layer": 1,
+          "source": "Teaching example D0 / Rev A",
+          "p": {
+            "net": "D0_P",
+            "segments": 5,
+            "segment_sample": [
+              {
+                "id": "d000000000000006",
+                "fileLine": 6,
+                "locked": false
+              },
+              {
+                "id": "d000000000000007",
+                "fileLine": 7,
+                "locked": false
+              },
+              {
+                "id": "d000000000000008",
+                "fileLine": 8,
+                "locked": false
+              },
+              {
+                "id": "d000000000000009",
+                "fileLine": 9,
+                "locked": false
+              },
+              {
+                "id": "d00000000000000a",
+                "fileLine": 10,
+                "locked": false
+              }
+            ],
+            "axial_mil": "360",
+            "diagonal_projection_mil": "40",
+            "length_mil": 416.5685424949238
+          },
+          "n": {
+            "net": "D0_N",
+            "segments": 1,
+            "segment_sample": [
+              {
+                "id": "d00000000000000b",
+                "fileLine": 11,
+                "locked": false
+              }
+            ],
+            "axial_mil": "400",
+            "diagonal_projection_mil": "0",
+            "length_mil": 400.0
+          },
+          "longer": "p",
+          "delta_mil": 16.5685424949238,
+          "max_delta_mil": "10",
+          "margin_mil": -6.568542494923802,
+          "status": "over_limit",
+          "length_status": "over_limit",
+          "timing": {
+            "source": "Demo layer and package ranges / Rev A",
+            "shared_ps_per_mm": [
+              "5.8",
+              "6.2"
+            ],
+            "p_fixed_ps": [
+              "4",
+              "5"
+            ],
+            "n_fixed_ps": [
+              "7",
+              "8"
+            ],
+            "p_minus_n_ps": [
+              -1.5591223196478254,
+              0.6092140721006003
+            ],
+            "worst_later": "n",
+            "worst_skew_ps": 1.5591223196478254,
+            "max_skew_ps": "3",
+            "margin_ps": 1.4408776803521746,
+            "status": "within_limit"
+          }
+        }
+      }
+    },
+    {
+      "case": "A53.both",
+      "command": [
+        "python",
+        "-B",
+        "jlceda-design/scripts/native.py",
+        "pair-length",
+        "jlceda-design/assets/selftest/skew.epcb2",
+        "jlceda-design/assets/selftest/skew.json"
+      ],
+      "expected_exit": 0,
+      "actual_exit": 0,
+      "passed": true,
+      "result": {
+        "mode": "pair-length",
+        "source": "skew.epcb2",
+        "baseline": {
+          "ok": true,
+          "records": 11,
+          "errors": 0,
+          "warnings": 0,
+          "info": 2,
+          "problems": [
+            {
+              "severity": "info",
+              "code": "REF_UNVERIFIABLE",
+              "fileLine": 2,
+              "field": "board",
+              "id": "META"
+            },
+            {
+              "severity": "info",
+              "code": "REF_UNVERIFIABLE",
+              "fileLine": 2,
+              "field": "parent",
+              "id": "META"
+            }
+          ]
+        },
+        "pair_length": {
+          "scope": "Outer-layer LINEs and declared delay bounds only, no SI simulation or DRC",
+          "document": "d123456789abcdef",
+          "layer": 1,
+          "source": "Teaching example D0 / Rev A",
+          "p": {
+            "net": "D0_P",
+            "segments": 5,
+            "segment_sample": [
+              {
+                "id": "d000000000000006",
+                "fileLine": 6,
+                "locked": false
+              },
+              {
+                "id": "d000000000000007",
+                "fileLine": 7,
+                "locked": false
+              },
+              {
+                "id": "d000000000000008",
+                "fileLine": 8,
+                "locked": false
+              },
+              {
+                "id": "d000000000000009",
+                "fileLine": 9,
+                "locked": false
+              },
+              {
+                "id": "d00000000000000a",
+                "fileLine": 10,
+                "locked": false
+              }
+            ],
+            "axial_mil": "380",
+            "diagonal_projection_mil": "20",
+            "length_mil": 408.2842712474619
+          },
+          "n": {
+            "net": "D0_N",
+            "segments": 1,
+            "segment_sample": [
+              {
+                "id": "d00000000000000b",
+                "fileLine": 11,
+                "locked": false
+              }
+            ],
+            "axial_mil": "400",
+            "diagonal_projection_mil": "0",
+            "length_mil": 400.0
+          },
+          "longer": "p",
+          "delta_mil": 8.2842712474619,
+          "max_delta_mil": "10",
+          "margin_mil": 1.715728752538099,
+          "status": "within_limit",
+          "length_status": "within_limit",
+          "timing": {
+            "source": "Demo layer and package ranges / Rev A",
+            "shared_ps_per_mm": [
+              "5.8",
+              "6.2"
+            ],
+            "p_fixed_ps": [
+              "4",
+              "5"
+            ],
+            "n_fixed_ps": [
+              "7",
+              "8"
+            ],
+            "p_minus_n_ps": [
+              -2.779561159823913,
+              -0.6953929639496998
+            ],
+            "worst_later": "n",
+            "worst_skew_ps": 2.779561159823913,
+            "max_skew_ps": "3",
+            "margin_ps": 0.22043884017608725,
+            "status": "within_limit"
+          }
         }
       }
     },

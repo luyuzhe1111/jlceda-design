@@ -100,3 +100,83 @@ class LengthTests(unittest.TestCase):
         self.spec["n"]["start"][1] = self.spec["n"]["end"][1] = 194
         with self.assertRaisesRegex(ValueError, "铜接触"):
             self.inspect()
+
+    def timed(self, board="length-ok.epcb2"):
+        self.rows = dict(native.records((DATA / board).read_bytes()))
+        self.spec = native.decoder.decode((DATA / "skew.json").read_text(encoding="utf8"))
+        return self.spec["timing"]
+
+    def test_without_timing_the_old_result_is_preserved(self):
+        r = self.inspect()
+        self.assertNotIn("timing", r)
+        self.assertNotIn("length_status", r)
+
+    def test_equal_lengths_shared_rate_cancels(self):
+        timing = self.timed()
+        timing["shared_ps_per_mm"] = [1, 100]
+        r = self.inspect()
+        self.assertEqual((r["length_status"], r["status"]), ("within_limit", "over_limit"))
+        self.assertEqual(r["timing"]["p_minus_n_ps"], [-4, -2])
+        self.assertEqual(r["timing"]["margin_ps"], -1)
+
+    def test_positive_and_negative_length_delta(self):
+        timing = self.timed("skew.epcb2")
+        t = self.inspect()["timing"]
+        self.assertEqual(t["worst_later"], "n")
+        self.assertAlmostEqual(t["worst_skew_ps"], 2.779561159823913)
+        self.spec["p"], self.spec["n"] = self.spec["n"], self.spec["p"]
+        timing["p_fixed_ps"], timing["n_fixed_ps"] = timing["n_fixed_ps"], timing["p_fixed_ps"]
+        reverse = self.inspect()["timing"]
+        self.assertEqual(reverse["worst_later"], "p")
+        self.assertEqual(reverse["p_minus_n_ps"], [-x for x in reversed(t["p_minus_n_ps"])])
+
+    def test_compare_all_eight_corners(self):
+        from itertools import product
+        timing = self.timed("length.epcb2")
+        r = self.inspect()
+        corners = [r["delta_mil"]*0.0254*float(rate) + p - n
+                   for rate, p, n in product(timing["shared_ps_per_mm"], timing["p_fixed_ps"], timing["n_fixed_ps"])]
+        low, high = r["timing"]["p_minus_n_ps"]
+        self.assertAlmostEqual(low, min(corners))
+        self.assertAlmostEqual(high, max(corners))
+        self.assertLess(low, 0)
+        self.assertGreater(high, 0)
+        self.assertEqual(r["timing"]["status"], "within_limit")
+        self.assertEqual(r["status"], "over_limit")
+
+    def test_exact_zero_and_tied_worst_corners(self):
+        timing = self.timed()
+        timing.update(p_fixed_ps=[1, 4], n_fixed_ps=[1, 4])
+        r = self.inspect()
+        self.assertEqual((r["timing"]["worst_later"], r["status"]), ("tie", "at_limit"))
+        timing.update(p_fixed_ps=[1, 1], n_fixed_ps=[1, 1], max_skew_ps=0)
+        r = self.inspect()
+        self.assertEqual((r["timing"]["worst_later"], r["status"]), ("equal", "at_limit"))
+
+    def test_skew_decision_is_not_rounded_to_display(self):
+        timing = self.timed("skew.epcb2")
+        timing["max_skew_ps"] = D("2.7795611598239127")
+        lo = self.inspect()["timing"]
+        timing["max_skew_ps"] = D("2.7795611598239128")
+        hi = self.inspect()["timing"]
+        self.assertEqual((lo["status"], hi["status"]), ("over_limit", "within_limit"))
+
+    def test_missing_bounds_never_assume_zero(self):
+        timing = self.timed()
+        for key in list(timing):
+            with self.subTest(key=key), self.assertRaises(ValueError):
+                self.spec["timing"] = {k: v for k, v in timing.items() if k != key}
+                self.inspect()
+        for bad in (None, False, {}, dict(timing, extra=0)):
+            with self.assertRaises(ValueError):
+                self.spec["timing"] = bad
+                self.inspect()
+
+    def test_invalid_timing_ranges(self):
+        timing = self.timed()
+        for key, value in (("source", " "), ("max_skew_ps", -1), ("max_skew_ps", True),
+                           ("p_fixed_ps", [1]), ("n_fixed_ps", [-1, 1]), ("n_fixed_ps", [4, 3]),
+                           ("shared_ps_per_mm", [0, 1]), ("shared_ps_per_mm", ["5", "6"])):
+            with self.subTest(key=key, value=value), self.assertRaises(ValueError):
+                self.spec["timing"] = dict(timing, **{key: value})
+                self.inspect()

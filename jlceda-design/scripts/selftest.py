@@ -34,7 +34,7 @@ def resources():
             + ["scripts/" + name + ".py" for name in MODULES]
             + ["references/" + name + ".md" for name in TOPICS]
             + ["assets/selftest/" + name for name in SAMPLES + UART + SPI + USB + HARNESS + CLOCK + PAIRS + SERIES + [
-                "length.epcb2", "length-ok.epcb2", "length.json",
+                "length.epcb2", "length-ok.epcb2", "length.json", "skew.json", "skew.epcb2",
                 "uart-case.json", "tee.json", "usb-links.csv", "spi-links.csv",
                 "usb-map.csv", "usb-map-sch.json", "usb-map-swap.json"]])
 

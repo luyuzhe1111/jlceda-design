@@ -36,7 +36,38 @@ python -B scripts/native.py pair-length assets/selftest/length-ok.epcb2 assets/s
 2. 查看 `pair_length`。每路先按端点排序，长度为水平垂直段总长加 45° 段单轴投影总长乘 √2。绕行例为 360 + 40√2 mil。判定使用精确比较，屏幕数值仅作展示。`segment_sample` 最多列出路径前十段的 ID、行号和锁定状态。
 3. `delta_mil` 为绝对差，`margin_mil` 为上限减绝对差。`within_limit`、`at_limit` 退出 0，`over_limit` 退出 1。先看 `baseline`，有格式错误或警告也会退出 1 并停止量取。输入不符、缺少 CLI 或超出模型范围退出 2。
 4. 仅量取同一外层、各自不超过 400 段的水平、垂直和 45° LINE。遇到分支、断点、折返、非相邻段自接触、两路铜接触或目标网含带网名的过孔、焊盘、圆弧等其他图元，停止并人工复核。不要删掉不支持的图元来取得通过结果。
-5. 仅核对声明端点之间的几何长度。脚号与端点坐标的对应关系、第三方网络净距、焊盘内部、实际回流、阻抗及 DRC 仍需另查。过孔、封装和器件延迟按实际路径加入上方时延计算。优先检查长路能否缩短，再考虑给短路补长。
+5. 未提供 `timing` 时只核对声明端点之间的几何长度。脚号与端点坐标的对应关系、第三方网络净距、焊盘内部、实际回流、阻抗及 DRC 仍需另查。过孔、封装和器件延迟按实际路径加入上方时延计算。优先检查长路能否缩短，再考虑给短路补长。
+
+## 线长差与时延偏斜一起检查
+
+等长时，封装等附加延迟仍可能让一路晚到。对符合上节条件的两条 LINE 路径，可在[预算 JSON](../assets/selftest/skew.json)中增加 `timing` 对象。保留原来的端点、板卡、层和长度差上限。先从接口规范和叠层求解结果核实下表，未知项不要填零。
+
+| 字段 | 单位与含义 | 教学输入 |
+|---|---|---|
+| `source` | 记录叠层、封装和预算的版本依据 | Demo layer and package ranges / Rev A |
+| `shared_ps_per_mm` | 两路共用的单位长度传播延迟范围，正数，ps/mm | [5.8, 6.2] |
+| `p_fixed_ps`、`n_fixed_ps` | 两路各自未计入所量走线的附加延迟范围，非负，ps | [4, 5]、[7, 8] |
+| `max_skew_ps` | 允许的最大绝对到达时间差，非负，ps | 3 |
+
+范围统一写成 `[下限,上限]`，确定值重复两次。按同一参考点计算，避免重复计入已包含在接口预算中的封装延迟。设两路长度为 Lp、Ln（mil），共同单位长度延迟为 r，两路附加延迟为 Fp、Fn（ps）。按 `P − N = (Lp − Ln) × 0.0254 × r + Fp − Fn` 计算。r 在同一工况取相同值，Fp、Fn 独立取界。若两路单位长度延迟无法共用，改用分段数据和对应的仿真结果。
+
+在技能目录使用专业版 CLI 复验。三份教学快照的声明端点相同，长度差上限 10 mil，偏斜上限 3 ps。
+
+```powershell
+python -B scripts/native.py pair-length assets/selftest/length-ok.epcb2 assets/selftest/skew.json
+python -B scripts/native.py pair-length assets/selftest/length.epcb2 assets/selftest/skew.json
+python -B scripts/native.py pair-length assets/selftest/skew.epcb2 assets/selftest/skew.json
+```
+
+| 走线 | 长度差 mil | P 减 N 范围 ps | 最坏偏斜 ps | 结果 |
+|---|---:|---:|---:|---|
+| 等长 | 0.00 | −4.00 至 −2.00 | 4.00 | 偏斜超限，退出 1 |
+| P 线大幅绕行 | 16.57 | −1.56 至 +0.61 | 1.56 | 长度差超限，退出 1 |
+| P 线小幅绕行 | 8.28 | −2.78 至 −0.70 | 2.78 | 两项均满足，退出 0 |
+
+- 查看 `pair_length.length_status` 和 `pair_length.timing.status`。总状态 `pair_length.status` 取较严结果。恰好到达上限标为 `at_limit`，不留余量。输入错误退出 2。官方格式校验的停止条件与上节一致。
+- `timing.p_minus_n_ps` 小于零表示 N 较晚。取两端绝对值较大者得到 `worst_skew_ps`，`margin_ps` 为上限减最坏值。`worst_later` 标出最坏情况下较晚的一路，`tie` 表示两种方向同样极端，`equal` 表示范围恒为零。
+- 以上仅在声明的延迟范围与共用传播条件下成立。不能据此认定实际接口通过时序或信号完整性验证。调整前核对回流、耦合和绝对时延要求，避免单为补偿封装差而破坏阻抗。过孔、连接器和多层走线仍需单独建模。
 
 ## 按接口选约束
 

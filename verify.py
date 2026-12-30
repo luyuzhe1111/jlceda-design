@@ -134,7 +134,7 @@ def verify(cli, log, extended=False):
              and all(r["differences_sample"][0][k] is None for k in ("expected", "schematic", "pcb")))
         case("A24.install", [S+"selftest.py", "--json"], 0,
              lambda r: r["status"] == "passed" and r["scope"] == "offline_samples_only"
-             and r["package"]["files"] >= 125
+             and r["package"]["files"] >= 127
              and r["schematic"] == dict(length=36, bends=4, crossings=0)
              and r["handoff"] == dict(ref="D1", pin="2", type="shared_deviation",
                                        expected="LED_A", schematic="GND", pcb="GND")
@@ -764,6 +764,30 @@ def verify(cli, log, extended=False):
                         and info["delta_mil"] == 0 and info["margin_mil"] == 10)
 
             case("A52."+label, tool+["pair-length", *inputs], code, check_lengths)
+
+        for label, file, code, length_over, skew_over, delta in [
+                ("equal", "length-ok.epcb2", 1, False, True, 0),
+                ("long", "length.epcb2", 1, True, False, 16.5685424949238),
+                ("both", "skew.epcb2", 0, False, False, 8.2842712474619)]:
+            inputs = [data+file, data+"skew.json"]
+            saved = [(ROOT / f).read_bytes() for f in inputs]
+
+            def check_skew(r):
+                result = r["pair_length"]
+                t = result["timing"]
+                low, high = t["p_minus_n_ps"]
+                return (r["baseline"]["ok"] and not r["baseline"]["warnings"]
+                        and result["status"] == ("over_limit" if code else "within_limit")
+                        and result["length_status"] == ("over_limit" if length_over else "within_limit")
+                        and t["status"] == ("over_limit" if skew_over else "within_limit")
+                        and t["worst_later"] == "n" and t["max_skew_ps"] == "3"
+                        and abs(low - (delta * 0.0254 * 5.8 - 4)) < 1e-12
+                        and abs(high - (delta * 0.0254 * 6.2 - 2)) < 1e-12
+                        and abs(t["worst_skew_ps"] + low) < 1e-12
+                        and abs(t["margin_ps"] - (3 + low)) < 1e-12
+                        and saved == [(ROOT / f).read_bytes() for f in inputs])
+
+            case("A53."+label, tool+["pair-length", *inputs], code, check_skew)
 
         corner = N+"corner.epcb2"
         original_corner = (ROOT / corner).read_bytes()

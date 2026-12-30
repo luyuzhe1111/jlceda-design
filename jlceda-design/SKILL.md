@@ -1,6 +1,6 @@
 ---
 name: jlceda-design
-description: 嘉立创 EDA 专业版（EasyEDA Pro）原理图与 PCB 设计、改版、审查，含 .esch2 / .epcb2 原生校验、T 接图页副本、直连与串联差分对极性、同层走线长度差、两脚器件同网排查、异号焊盘映射、双板线束逐芯核对、连接器屏蔽脚与固定脚检查、I²C 上拉、ADC 混叠与首样误差、调试器反灌、复位时序和单线加宽复核。含 FPGA、RK3566/RK3588、6/8/10 层、HDI、DDR、电源、高速与制造核对。
+description: 嘉立创 EDA 专业版（EasyEDA Pro）原理图与 PCB 设计、改版、审查，含 .esch2 / .epcb2 原生校验、T 接图页副本、直连与串联差分对极性、同层走线长度差与时延偏斜、两脚器件同网排查、异号焊盘映射、双板线束逐芯核对、连接器屏蔽脚与固定脚检查、I²C 上拉、ADC 混叠与首样误差、调试器反灌、复位时序和单线加宽复核。含 FPGA、RK3566/RK3588、6/8/10 层、HDI、DDR、电源、高速与制造核对。
 ---
 
 # 嘉立创电路设计
@@ -28,7 +28,7 @@ description: 嘉立创 EDA 专业版（EasyEDA Pro）原理图与 PCB 设计、�
 | FPGA、Bank、约束 | [FPGA](references/fpga.md) · [四表核对](references/fpga-check.md) |
 | 瑞芯微、核心板、底板 | [RK 系列](references/rockchip.md) |
 | 变换器、大电流、PDN、隔离 | [电源](references/power.md) |
-| 从 .epcb2 量取同层差分走线长度差、复核等长预算 | [原生走线测量](references/speed.md#从原生走线核对差分线长差) |
+| 从 .epcb2 量取差分走线、核对等长与时延预算 | [线长差](references/speed.md#从原生走线核对差分线长差) · [最坏偏斜](references/speed.md#线长差与时延偏斜一起检查) |
 | 差分、高速、内存 | [高速](references/speed.md) · [DDR](references/ddr.md) |
 | ADC 分压与采集时间、通道切换、开关纹波、晶振、精密模拟、射频 | [敏感电路](references/sensitive.md) |
 | 查外框碰撞、接线、单脚网、缺少对端、接口分组、网表、转板三方核对、逻辑脚与异号焊盘映射、逐盘离线报告、引脚互换或多脚轮换、BOM、坐标 | [离线检查](references/checks.md) |

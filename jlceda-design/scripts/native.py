@@ -706,7 +706,7 @@ def main():
                        ("chamfer-options", "只读比较不同倒角退距的铜边净距"),
                        ("chamfer", "另存一个 PCB 直角改成两个 135 度内角的副本"),
                        ("audit-chamfer", "只读核对 PCB 倒角副本"),
-                       ("pair-length", "只读核对同一外层两条直线链的中心线长度差"),
+                       ("pair-length", "核对同一外层两条直线链的长度差与可选时延偏斜预算"),
                        ("spacing", "按指定净距只读检查外层异网直线的铜边"),
                        ("bends", "只读检查外层同网直线的共端点转角"),
                        ("repair-wire", "另存一处原理图端点修复副本"),
@@ -719,7 +719,7 @@ def main():
         sub = cmd.add_parser(name, help=desc)
         sub.add_argument("source", type=Path)
         if name == "pair-length":
-            sub.add_argument("request", type=Path, help="指定文档、层、两路端点和线长差上限的 JSON")
+            sub.add_argument("request", type=Path, help="指定文档、层、端点、线长差上限和可选 timing 的 JSON")
         if name == "spacing":
             sub.add_argument("--min-clearance-mil", required=True, help="本次筛查的统一铜边净距，正数 mil")
         if name == "bends":

@@ -1,0 +1,108 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="520" viewBox="0 0 1200 520" role="img" aria-labelledby="title desc">
+<title id="title">差分走线与最坏偏斜预算对照</title>
+<desc id="desc">三份样例中，等长的偏斜超限，大幅绕行的长度差超限，小幅绕行同时满足两项要求。</desc>
+<style>text{font-family:"Microsoft YaHei","Noto Sans CJK SC",sans-serif} .mono{font-family:Consolas,monospace;font-weight:700}</style>
+<rect width="1200" height="520" fill="#eff4f8"/>
+<text x="34" y="48" fill="#183650" font-size="30" text-anchor="start" font-weight="700">同一组端点，哪条路径同时满足两项预算？</text>
+<text x="1160" y="46" fill="#486481" font-size="19" text-anchor="end" class="mono">A53   /   D0   ·   TOP LAYER</text>
+<text x="36" y="82" fill="#465e72" font-size="18" text-anchor="start" >教学上限为 10 mil 和 3 ps。两路共用 5.8 至 6.2 ps/mm 的传播延迟，P 路另加 4 至 5 ps，N 路另加 7 至 8 ps。</text>
+<g transform="translate(30 106)"><rect width="370" height="350" fill="#fff" rx="16"/>
+<text x="22" y="40" fill="#183650" font-size="21" text-anchor="start" font-weight="700">01   两路等长</text>
+<path d="M44 78h304" stroke="#e1eaf2" stroke-width="1"/>
+<path d="M44 95h304" stroke="#e1eaf2" stroke-width="1"/>
+<path d="M44 112h304" stroke="#e1eaf2" stroke-width="1"/>
+<path d="M44 129h304" stroke="#e1eaf2" stroke-width="1"/>
+<path d="M44 146h304" stroke="#e1eaf2" stroke-width="1"/>
+<path d="M44.0 69v84" stroke="#e1eaf2" stroke-width="1"/>
+<path d="M74.4 69v84" stroke="#e1eaf2" stroke-width="1"/>
+<path d="M104.8 69v84" stroke="#e1eaf2" stroke-width="1"/>
+<path d="M135.2 69v84" stroke="#e1eaf2" stroke-width="1"/>
+<path d="M165.6 69v84" stroke="#e1eaf2" stroke-width="1"/>
+<path d="M196.0 69v84" stroke="#e1eaf2" stroke-width="1"/>
+<path d="M226.39999999999998 69v84" stroke="#e1eaf2" stroke-width="1"/>
+<path d="M256.79999999999995 69v84" stroke="#e1eaf2" stroke-width="1"/>
+<path d="M287.2 69v84" stroke="#e1eaf2" stroke-width="1"/>
+<path d="M317.59999999999997 69v84" stroke="#e1eaf2" stroke-width="1"/>
+<path d="M348.0 69v84" stroke="#e1eaf2" stroke-width="1"/>
+<path d="M44.0 95.0L348.0 95.0" stroke="#1d5899" stroke-width="4.56" stroke-linecap="round"/>
+<path d="M348.0 125.4L44.0 125.4" stroke="#8153a0" stroke-width="4.56" stroke-linecap="round"/>
+<text x="20" y="101" fill="#1d5899" font-size="18" text-anchor="start" class="mono">P</text>
+<text x="20" y="132" fill="#8153a0" font-size="18" text-anchor="start" class="mono">N</text>
+<text x="22" y="191" fill="#486481" font-size="17" text-anchor="start" >长度差</text>
+<text x="347" y="191" fill="#027565" font-size="19" text-anchor="end" class="mono">0.00 mil</text>
+<rect x="22" y="201" width="325" height="8" fill="#e4ebf2" rx="4"/><rect x="22" y="201" width="0.0" height="8" rx="4" fill="#027565"/><path d="M202 197v16" stroke="#183650" stroke-width="2"/>
+<text x="22" y="252" fill="#486481" font-size="17" text-anchor="start" >最坏偏斜</text>
+<text x="347" y="252" fill="#b83c25" font-size="19" text-anchor="end" class="mono">4.00 ps</text>
+<rect x="22" y="262" width="325" height="8" fill="#e4ebf2" rx="4"/><rect x="22" y="262" width="240.0" height="8" rx="4" fill="#b83c25"/><path d="M202 258v16" stroke="#183650" stroke-width="2"/>
+<text x="22" y="322" fill="#b83c25" font-size="19" text-anchor="start" font-weight="700">偏斜超出 1.00 ps</text>
+</g>
+<g transform="translate(415 106)"><rect width="370" height="350" fill="#fff" rx="16"/>
+<text x="22" y="40" fill="#183650" font-size="21" text-anchor="start" font-weight="700">02   P 线大幅绕行</text>
+<path d="M44 78h304" stroke="#e1eaf2" stroke-width="1"/>
+<path d="M44 95h304" stroke="#e1eaf2" stroke-width="1"/>
+<path d="M44 112h304" stroke="#e1eaf2" stroke-width="1"/>
+<path d="M44 129h304" stroke="#e1eaf2" stroke-width="1"/>
+<path d="M44 146h304" stroke="#e1eaf2" stroke-width="1"/>
+<path d="M44.0 69v84" stroke="#e1eaf2" stroke-width="1"/>
+<path d="M74.4 69v84" stroke="#e1eaf2" stroke-width="1"/>
+<path d="M104.8 69v84" stroke="#e1eaf2" stroke-width="1"/>
+<path d="M135.2 69v84" stroke="#e1eaf2" stroke-width="1"/>
+<path d="M165.6 69v84" stroke="#e1eaf2" stroke-width="1"/>
+<path d="M196.0 69v84" stroke="#e1eaf2" stroke-width="1"/>
+<path d="M226.39999999999998 69v84" stroke="#e1eaf2" stroke-width="1"/>
+<path d="M256.79999999999995 69v84" stroke="#e1eaf2" stroke-width="1"/>
+<path d="M287.2 69v84" stroke="#e1eaf2" stroke-width="1"/>
+<path d="M317.59999999999997 69v84" stroke="#e1eaf2" stroke-width="1"/>
+<path d="M348.0 69v84" stroke="#e1eaf2" stroke-width="1"/>
+<path d="M44.0 95.0L120.0 95.0" stroke="#1d5899" stroke-width="4.56" stroke-linecap="round"/>
+<path d="M120.0 95.0L135.2 79.8" stroke="#1d5899" stroke-width="4.56" stroke-linecap="round"/>
+<path d="M135.2 79.8L256.8 79.8" stroke="#1d5899" stroke-width="4.56" stroke-linecap="round"/>
+<path d="M256.8 79.8L272.0 95.0" stroke="#1d5899" stroke-width="4.56" stroke-linecap="round"/>
+<path d="M272.0 95.0L348.0 95.0" stroke="#1d5899" stroke-width="4.56" stroke-linecap="round"/>
+<path d="M348.0 125.4L44.0 125.4" stroke="#8153a0" stroke-width="4.56" stroke-linecap="round"/>
+<text x="20" y="101" fill="#1d5899" font-size="18" text-anchor="start" class="mono">P</text>
+<text x="20" y="132" fill="#8153a0" font-size="18" text-anchor="start" class="mono">N</text>
+<text x="22" y="191" fill="#486481" font-size="17" text-anchor="start" >长度差</text>
+<text x="347" y="191" fill="#b83c25" font-size="19" text-anchor="end" class="mono">16.57 mil</text>
+<rect x="22" y="201" width="325" height="8" fill="#e4ebf2" rx="4"/><rect x="22" y="201" width="298.2337649086284" height="8" rx="4" fill="#b83c25"/><path d="M202 197v16" stroke="#183650" stroke-width="2"/>
+<text x="22" y="252" fill="#486481" font-size="17" text-anchor="start" >最坏偏斜</text>
+<text x="347" y="252" fill="#027565" font-size="19" text-anchor="end" class="mono">1.56 ps</text>
+<rect x="22" y="262" width="325" height="8" fill="#e4ebf2" rx="4"/><rect x="22" y="262" width="93.54733917886954" height="8" rx="4" fill="#027565"/><path d="M202 258v16" stroke="#183650" stroke-width="2"/>
+<text x="22" y="322" fill="#b83c25" font-size="19" text-anchor="start" font-weight="700">长度差超出 6.57 mil</text>
+</g>
+<g transform="translate(800 106)"><rect width="370" height="350" fill="#fff" rx="16"/>
+<text x="22" y="40" fill="#183650" font-size="21" text-anchor="start" font-weight="700">03   P 线小幅绕行</text>
+<path d="M44 78h304" stroke="#e1eaf2" stroke-width="1"/>
+<path d="M44 95h304" stroke="#e1eaf2" stroke-width="1"/>
+<path d="M44 112h304" stroke="#e1eaf2" stroke-width="1"/>
+<path d="M44 129h304" stroke="#e1eaf2" stroke-width="1"/>
+<path d="M44 146h304" stroke="#e1eaf2" stroke-width="1"/>
+<path d="M44.0 69v84" stroke="#e1eaf2" stroke-width="1"/>
+<path d="M74.4 69v84" stroke="#e1eaf2" stroke-width="1"/>
+<path d="M104.8 69v84" stroke="#e1eaf2" stroke-width="1"/>
+<path d="M135.2 69v84" stroke="#e1eaf2" stroke-width="1"/>
+<path d="M165.6 69v84" stroke="#e1eaf2" stroke-width="1"/>
+<path d="M196.0 69v84" stroke="#e1eaf2" stroke-width="1"/>
+<path d="M226.39999999999998 69v84" stroke="#e1eaf2" stroke-width="1"/>
+<path d="M256.79999999999995 69v84" stroke="#e1eaf2" stroke-width="1"/>
+<path d="M287.2 69v84" stroke="#e1eaf2" stroke-width="1"/>
+<path d="M317.59999999999997 69v84" stroke="#e1eaf2" stroke-width="1"/>
+<path d="M348.0 69v84" stroke="#e1eaf2" stroke-width="1"/>
+<path d="M44.0 95.0L120.0 95.0" stroke="#1d5899" stroke-width="4.56" stroke-linecap="round"/>
+<path d="M120.0 95.0L127.6 87.4" stroke="#1d5899" stroke-width="4.56" stroke-linecap="round"/>
+<path d="M127.6 87.4L264.4 87.4" stroke="#1d5899" stroke-width="4.56" stroke-linecap="round"/>
+<path d="M264.4 87.4L272.0 95.0" stroke="#1d5899" stroke-width="4.56" stroke-linecap="round"/>
+<path d="M272.0 95.0L348.0 95.0" stroke="#1d5899" stroke-width="4.56" stroke-linecap="round"/>
+<path d="M348.0 125.4L44.0 125.4" stroke="#8153a0" stroke-width="4.56" stroke-linecap="round"/>
+<text x="20" y="101" fill="#1d5899" font-size="18" text-anchor="start" class="mono">P</text>
+<text x="20" y="132" fill="#8153a0" font-size="18" text-anchor="start" class="mono">N</text>
+<text x="22" y="191" fill="#486481" font-size="17" text-anchor="start" >长度差</text>
+<text x="347" y="191" fill="#027565" font-size="19" text-anchor="end" class="mono">8.28 mil</text>
+<rect x="22" y="201" width="325" height="8" fill="#e4ebf2" rx="4"/><rect x="22" y="201" width="149.1168824543142" height="8" rx="4" fill="#027565"/><path d="M202 197v16" stroke="#183650" stroke-width="2"/>
+<text x="22" y="252" fill="#486481" font-size="17" text-anchor="start" >最坏偏斜</text>
+<text x="347" y="252" fill="#027565" font-size="19" text-anchor="end" class="mono">2.78 ps</text>
+<rect x="22" y="262" width="325" height="8" fill="#e4ebf2" rx="4"/><rect x="22" y="262" width="166.77366958943477" height="8" rx="4" fill="#027565"/><path d="M202 258v16" stroke="#183650" stroke-width="2"/>
+<text x="22" y="322" fill="#027565" font-size="19" text-anchor="start" font-weight="700">两项均满足，偏斜余量 0.22 ps</text>
+</g>
+<text x="36" y="495" fill="#486481" font-size="18" text-anchor="start" >短竖线标出各项上限。数字由教学走线和给定延迟范围计算，实际布线还要检查耦合、回流与阻抗。</text>
+</svg>

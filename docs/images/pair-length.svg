@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="520" viewBox="0 0 1200 520" role="img" aria-labelledby="title desc">
+<title id="title">端点相同的差分走线长度对照</title>
+<desc id="desc">左图 P 线绕行，长度 416.57 mil，比 N 线长 16.57 mil。右图两路直走，长度均为 400 mil。</desc>
+<style>text{font-family:"Microsoft YaHei","Noto Sans CJK SC",sans-serif} .mono{font-family:Consolas,monospace;font-weight:700}</style>
+<rect width="1200" height="520" fill="#eff4f8"/>
+<text x="34" y="48" fill="#183650" font-size="30" text-anchor="start" font-weight="700">端点间距相同，走线就等长吗？</text>
+<text x="1160" y="46" fill="#486481" font-size="19" text-anchor="end" class="mono">A52   /   D0   ·   TOP LAYER</text>
+<text x="36" y="82" fill="#465e72" font-size="18" text-anchor="start" >从两份 .epcb2 快照按相同比例绘制。两路起点与终点相距 400 mil，教学样例的长度差上限为 10 mil。</text>
+<g transform="translate(30 106)"><rect width="560" height="350" fill="#fff" rx="16"/>
+<text x="24" y="40" fill="#b83c25" font-size="22" text-anchor="start" font-weight="700">绕行    P 线含两段 45° 斜线</text>
+<path d="M40 100v106" stroke="#e1eaf2" stroke-width="1"/>
+<path d="M88 100v106" stroke="#e1eaf2" stroke-width="1"/>
+<path d="M136 100v106" stroke="#e1eaf2" stroke-width="1"/>
+<path d="M184 100v106" stroke="#e1eaf2" stroke-width="1"/>
+<path d="M232 100v106" stroke="#e1eaf2" stroke-width="1"/>
+<path d="M280 100v106" stroke="#e1eaf2" stroke-width="1"/>
+<path d="M328 100v106" stroke="#e1eaf2" stroke-width="1"/>
+<path d="M376 100v106" stroke="#e1eaf2" stroke-width="1"/>
+<path d="M424 100v106" stroke="#e1eaf2" stroke-width="1"/>
+<path d="M472 100v106" stroke="#e1eaf2" stroke-width="1"/>
+<path d="M520 100v106" stroke="#e1eaf2" stroke-width="1"/>
+<path d="M40 114h480" stroke="#e1eaf2" stroke-width="1"/>
+<path d="M40 138h480" stroke="#e1eaf2" stroke-width="1"/>
+<path d="M40 162h480" stroke="#e1eaf2" stroke-width="1"/>
+<path d="M40 186h480" stroke="#e1eaf2" stroke-width="1"/>
+<path d="M40.0 138.0L160.0 138.0" stroke="#1d5899" stroke-width="7.2" stroke-linecap="round"/>
+<path d="M160.0 138.0L184.0 114.0" stroke="#1d5899" stroke-width="7.2" stroke-linecap="round"/>
+<path d="M184.0 114.0L376.0 114.0" stroke="#1d5899" stroke-width="7.2" stroke-linecap="round"/>
+<path d="M376.0 114.0L400.0 138.0" stroke="#1d5899" stroke-width="7.2" stroke-linecap="round"/>
+<path d="M400.0 138.0L520.0 138.0" stroke="#1d5899" stroke-width="7.2" stroke-linecap="round"/>
+<path d="M520.0 186.0L40.0 186.0" stroke="#8153a0" stroke-width="7.2" stroke-linecap="round"/>
+<text x="36" y="84" fill="#1d5899" font-size="19" text-anchor="start" class="mono">D0_P</text>
+<text x="524" y="84" fill="#1d5899" font-size="19" text-anchor="end" class="mono">416.57 mil</text>
+<text x="36" y="232" fill="#8153a0" font-size="19" text-anchor="start" class="mono">D0_N</text>
+<text x="524" y="232" fill="#8153a0" font-size="19" text-anchor="end" class="mono">400.00 mil</text>
+<text x="25" y="286" fill="#b83c25" font-size="21" text-anchor="start" font-weight="700">长度差   16.57 mil</text>
+<text x="535" y="286" fill="#b83c25" font-size="19" text-anchor="end" >超出   6.57 mil</text>
+<text x="25" y="324" fill="#486481" font-size="17" text-anchor="start" >P 线长度 = 360 + 40 × √2 mil</text>
+</g>
+<g transform="translate(610 106)"><rect width="560" height="350" fill="#fff" rx="16"/>
+<text x="24" y="40" fill="#027565" font-size="22" text-anchor="start" font-weight="700">直走    两路均为单段直线</text>
+<path d="M40 100v106" stroke="#e1eaf2" stroke-width="1"/>
+<path d="M88 100v106" stroke="#e1eaf2" stroke-width="1"/>
+<path d="M136 100v106" stroke="#e1eaf2" stroke-width="1"/>
+<path d="M184 100v106" stroke="#e1eaf2" stroke-width="1"/>
+<path d="M232 100v106" stroke="#e1eaf2" stroke-width="1"/>
+<path d="M280 100v106" stroke="#e1eaf2" stroke-width="1"/>
+<path d="M328 100v106" stroke="#e1eaf2" stroke-width="1"/>
+<path d="M376 100v106" stroke="#e1eaf2" stroke-width="1"/>
+<path d="M424 100v106" stroke="#e1eaf2" stroke-width="1"/>
+<path d="M472 100v106" stroke="#e1eaf2" stroke-width="1"/>
+<path d="M520 100v106" stroke="#e1eaf2" stroke-width="1"/>
+<path d="M40 114h480" stroke="#e1eaf2" stroke-width="1"/>
+<path d="M40 138h480" stroke="#e1eaf2" stroke-width="1"/>
+<path d="M40 162h480" stroke="#e1eaf2" stroke-width="1"/>
+<path d="M40 186h480" stroke="#e1eaf2" stroke-width="1"/>
+<path d="M40.0 138.0L520.0 138.0" stroke="#1d5899" stroke-width="7.2" stroke-linecap="round"/>
+<path d="M520.0 186.0L40.0 186.0" stroke="#8153a0" stroke-width="7.2" stroke-linecap="round"/>
+<text x="36" y="84" fill="#1d5899" font-size="19" text-anchor="start" class="mono">D0_P</text>
+<text x="524" y="84" fill="#1d5899" font-size="19" text-anchor="end" class="mono">400.00 mil</text>
+<text x="36" y="232" fill="#8153a0" font-size="19" text-anchor="start" class="mono">D0_N</text>
+<text x="524" y="232" fill="#8153a0" font-size="19" text-anchor="end" class="mono">400.00 mil</text>
+<text x="25" y="286" fill="#027565" font-size="21" text-anchor="start" font-weight="700">长度差   0.00 mil</text>
+<text x="535" y="286" fill="#027565" font-size="19" text-anchor="end" >余量   10.00 mil</text>
+<text x="25" y="324" fill="#486481" font-size="17" text-anchor="start" >两路长度均为 400 mil</text>
+</g>
+<text x="36" y="495" fill="#486481" font-size="18" text-anchor="start" >仅比较同层直线段的中心线长度。真实设计还需检查参考面、阻抗、过孔和封装延迟。</text>
+</svg>

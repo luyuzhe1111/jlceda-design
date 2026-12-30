@@ -572,6 +572,15 @@ def run(args, exe):
     require(source.read_bytes() == data, "校验期间源文件发生变化")
     if not report["baseline"]["ok"] or report["baseline"]["warnings"]:
         return report, 1
+    if args.mode == "pair-length":
+        import pair_length
+        require(source.suffix.lower() == ".epcb2", "差分线长需要 PCB 快照")
+        raw = args.request.read_bytes()
+        spec = decoder.decode(raw.decode("utf-8-sig").strip())
+        result = pair_length.inspect(dict(records(data)), spec, squared_distance)
+        require(source.read_bytes() == data and raw == args.request.read_bytes(), "检查期间输入发生变化")
+        report["pair_length"] = result
+        return report, int(result["status"] == "over_limit")
     if args.mode == "spacing":
         import trace_spacing
         require(source.suffix.lower() == ".epcb2", "线间净距检查需要 PCB 快照")
@@ -697,6 +706,7 @@ def main():
                        ("chamfer-options", "只读比较不同倒角退距的铜边净距"),
                        ("chamfer", "另存一个 PCB 直角改成两个 135 度内角的副本"),
                        ("audit-chamfer", "只读核对 PCB 倒角副本"),
+                       ("pair-length", "只读核对同一外层两条直线链的中心线长度差"),
                        ("spacing", "按指定净距只读检查外层异网直线的铜边"),
                        ("bends", "只读检查外层同网直线的共端点转角"),
                        ("repair-wire", "另存一处原理图端点修复副本"),
@@ -708,6 +718,8 @@ def main():
                        ("audit", "只读复核单线加宽副本")]:
         sub = cmd.add_parser(name, help=desc)
         sub.add_argument("source", type=Path)
+        if name == "pair-length":
+            sub.add_argument("request", type=Path, help="指定文档、层、两路端点和线长差上限的 JSON")
         if name == "spacing":
             sub.add_argument("--min-clearance-mil", required=True, help="本次筛查的统一铜边净距，正数 mil")
         if name == "bends":

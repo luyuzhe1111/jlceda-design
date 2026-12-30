@@ -134,7 +134,7 @@ def verify(cli, log, extended=False):
              and all(r["differences_sample"][0][k] is None for k in ("expected", "schematic", "pcb")))
         case("A24.install", [S+"selftest.py", "--json"], 0,
              lambda r: r["status"] == "passed" and r["scope"] == "offline_samples_only"
-             and r["package"]["files"] >= 121
+             and r["package"]["files"] >= 125
              and r["schematic"] == dict(length=36, bends=4, crossings=0)
              and r["handoff"] == dict(ref="D1", pin="2", type="shared_deviation",
                                        expected="LED_A", schematic="GND", pcb="GND")
@@ -745,6 +745,25 @@ def verify(cli, log, extended=False):
                         and [hit["segments"][1]["fileLine"] for hit in hits] == [7, 8, 9, 10])
 
             case("A41."+name, tool+["spacing", src, "--min-clearance-mil", "6"], code, spacing_check)
+
+        for label, file, code in [("detour", "length.epcb2", 1), ("ok", "length-ok.epcb2", 0)]:
+            inputs = [data+file, data+"length.json"]
+            saved = [(ROOT / f).read_bytes() for f in inputs]
+
+            def check_lengths(r):
+                info = r["pair_length"]
+                if not (r["baseline"]["ok"] and not r["baseline"]["warnings"]
+                        and info["n"]["length_mil"] == 400 and info["max_delta_mil"] == "10"
+                        and saved == [(ROOT / f).read_bytes() for f in inputs]):
+                    return False
+                if code:
+                    return (info["status"] == "over_limit" and info["longer"] == "p"
+                            and info["p"]["segments"] == 5 and info["p"]["diagonal_projection_mil"] == "40"
+                            and abs(info["delta_mil"] - 16.568542494924) < 1e-10)
+                return (info["status"] == "within_limit" and info["longer"] == "equal"
+                        and info["delta_mil"] == 0 and info["margin_mil"] == 10)
+
+            case("A52."+label, tool+["pair-length", *inputs], code, check_lengths)
 
         corner = N+"corner.epcb2"
         original_corner = (ROOT / corner).read_bytes()

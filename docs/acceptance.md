@@ -22,7 +22,7 @@
 
 ## 扩展验收
 
-`python -B verify.py --extended` 会启用官方 CLI，包含基础 10 次和扩展 119 次调用。[扩展实测 JSON](extended.json) 保存各次调用、退出码和结果，临时输出仅记录文件名。本次检查使用教学源文件，不涉及活动编辑器。下面的命令结果和[分步教程](../examples/native/README.md)可相互核对。
+`python -B verify.py --extended` 会启用官方 CLI，包含基础 10 次和扩展 121 次调用。[扩展实测 JSON](extended.json) 保存各次调用、退出码和结果，临时输出仅记录文件名。本次检查使用教学源文件，不涉及活动编辑器。下面的命令结果和[分步教程](../examples/native/README.md)可相互核对。
 
 | 编号 | 验收目标 | 故障或边界输入 | 对照与实测结果 |
 |---|---|---|---|
@@ -70,5 +70,6 @@
 | A49 | 串联电阻两端同网 | [独立预期](../jlceda-design/assets/selftest/clock-expected.csv)、[示意图](images/two-pin.svg) | A49.base 退出 0。A49.sch 和 A49.pcb 均定位 R7，A49.shared 定位 R7.2 和 U2.5，三次退出 1。A49.fixed 和 A49.paired 退出 0 |
 | A50 | 直连差分对极性 | [脚序表](../jlceda-design/assets/selftest/pair.csv)、[图解](images/polarity.svg) | A50.both 图板同时反接、A50.pcb 仅 PCB 反接，两次均退出 1。A50.ok 四个端点匹配，退出 0 |
 | A51 | 经串联器件的差分对 | [器件脚号表](../jlceda-design/assets/selftest/series.csv)、[图解](images/series.svg) | A51.cross 后段反接，A51.double 前后各反接一次，A51.bypass 两段共用 TX_P，三次均退出 1。A51.ok 八个端点符合定义，退出 0 |
+| A52 | 同层差分走线长度差 | [端点与预算](../jlceda-design/assets/selftest/length.json)、[对照图](images/pair-length.svg) | A52.detour 的 P 线比 N 线长约 16.5685 mil，超过样例上限 10 mil，退出 1。A52.ok 两路均为 400 mil，退出 0。需要专业版 CLI |
 
 扩展样例独立于早期的模型自测和视频。工具通过不代表新增目标已在所有模型或实际工程上验证。

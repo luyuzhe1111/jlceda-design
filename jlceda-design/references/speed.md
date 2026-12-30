@@ -16,6 +16,28 @@ python scripts/calc.py delay --a 20,6 --b 21,5.9 --fixed-a 4
 
 示例每段为长度 mm、该层 ps/mm，换层重复 `--a` 或 `--b`。`--fixed-a`、`--fixed-b` 各为附加 ps，未给按零计。例得 124 与 123.9 ps，偏斜 0.1 ps。实际取求解器或板厂数据。未知段不能按零判通过。
 
+## 从原生走线核对差分线长差
+
+两条线的起终点相距同样远，其中一路绕过障碍，实际长度仍可能超出预算。先按原理图确认通道和极性，再对照 PCB 高亮和实际焊盘核准量取端点。使用同一版的已合并 `.epcb2` 快照与[端点及上限 JSON](../assets/selftest/length.json)。在技能目录运行，需专业版 CLI。
+
+```powershell
+python -B scripts/native.py pair-length assets/selftest/length.epcb2 assets/selftest/length.json
+python -B scripts/native.py pair-length assets/selftest/length-ok.epcb2 assets/selftest/length.json
+```
+
+| 同一组端点 | P 线中心线 | N 线中心线 | 长度差 | 按示例上限 10 mil |
+|---|---:|---:|---:|---|
+| 绕行 | 416.5685 mil | 400 mil | 16.5685 mil | 超出 6.5685 mil，退出 1 |
+| 直走 | 400 mil | 400 mil | 0 mil | 余量 10 mil，退出 0 |
+
+两份教学快照只有走线等必要记录。专业版校验的两条 `REF_UNVERIFIABLE` 信息来自独立文件中未包含的父级和板卡引用。示例不包含实际障碍，改线前应确认直线路径可用。
+
+1. 填入 `document` 的 PCB 文档 UUID、外层 `layer`（1 或 2）、设计依据 `source` 和非负上限 `max_delta_mil`。两路 `p`、`n` 分别填精确网名 `net` 与两个端点 `start`、`end`，按原生坐标填数字数组 `[x,y]`，单位 mil。两条路径须各自覆盖该网全部直线。10 mil 仅为演示，不能从接口名称推定上限。
+2. 查看 `pair_length`。每路先按端点排序，长度为水平垂直段总长加 45° 段单轴投影总长乘 √2。绕行例为 360 + 40√2 mil。判定使用精确比较，屏幕数值仅作展示。`segment_sample` 最多列出路径前十段的 ID、行号和锁定状态。
+3. `delta_mil` 为绝对差，`margin_mil` 为上限减绝对差。`within_limit`、`at_limit` 退出 0，`over_limit` 退出 1。先看 `baseline`，有格式错误或警告也会退出 1 并停止量取。输入不符、缺少 CLI 或超出模型范围退出 2。
+4. 仅量取同一外层、各自不超过 400 段的水平、垂直和 45° LINE。遇到分支、断点、折返、非相邻段自接触、两路铜接触或目标网含带网名的过孔、焊盘、圆弧等其他图元，停止并人工复核。不要删掉不支持的图元来取得通过结果。
+5. 仅核对声明端点之间的几何长度。脚号与端点坐标的对应关系、第三方网络净距、焊盘内部、实际回流、阻抗及 DRC 仍需另查。过孔、封装和器件延迟按实际路径加入上方时延计算。优先检查长路能否缩短，再考虑给短路补长。
+
 ## 按接口选约束
 
 | 接口 | 关键决策 |

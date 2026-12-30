@@ -1,0 +1,28 @@
+{
+  "document": "d123456789abcdef",
+  "layer": 1,
+  "source": "Teaching example D0 / Rev A",
+  "max_delta_mil": 10,
+  "p": {
+    "net": "D0_P",
+    "start": [
+      100,
+      200
+    ],
+    "end": [
+      500,
+      200
+    ]
+  },
+  "n": {
+    "net": "D0_N",
+    "start": [
+      100,
+      160
+    ],
+    "end": [
+      500,
+      160
+    ]
+  }
+}

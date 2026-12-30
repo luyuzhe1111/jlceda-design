@@ -12,7 +12,7 @@ def number(value, positive=False):
     require(type(value) in (int, D), "预算与几何参数必须为数字")
     n = D(value)
     require(n.is_finite() and abs(n.as_tuple().exponent) <= 16 and abs(n) < 10**15
-            and (not positive or n > 0), "数值、精度或正负号不适用于压降估算")
+            and (not positive or n > 0), "路径参数的数值、精度或正负号无效")
     return n
 
 
@@ -25,6 +25,11 @@ def trace(rows, req, leg, axes, distance):
     """Walk from terminal to terminal. Reject contacts outside adjacent joints."""
     keys = {"net", "layer", "finished_um", "start", "end"}
     require(isinstance(leg, dict) and set(leg) == keys, "路径字段不完整或多余")
+    return line_chain(rows, req["document"], leg, axes, distance, edit=req)
+
+
+def line_chain(rows, document, leg, axes, distance, edit=None):
+    """Order a complete unbranched LINE chain, optionally checking proposed copper width."""
     net, layer = leg["net"], leg["layer"]
     require(isinstance(net, str) and net.strip() and type(layer) is int and layer in (1, 2),
             "路径须指定网络和外层 1 或 2")
@@ -33,7 +38,7 @@ def trace(rows, req, leg, axes, distance):
     graph = defaultdict(list)
     lines = {}
     for (doc, item), (i, head, body) in rows.items():
-        if doc != req["document"] or body.get("netName") != net or head["type"] == "NET":
+        if doc != document or body.get("netName") != net or head["type"] == "NET":
             continue
         kind = head["type"]
         require(kind == "LINE", f"{net} 第 {i+1} 行含 {kind}，仅支持纯直线网络")
@@ -45,7 +50,7 @@ def trace(rows, req, leg, axes, distance):
         a, b = (point([body[t+"X"], body[t+"Y"]]) for t in ("start", "end"))
         require(a != b and type(body.get("locked")) is bool, f"第 {i+1} 行零长或锁定状态未知")
         old = number(body["width"], True)
-        new = number(req["to_mil"], True) if item == req["id"] else old
+        new = number(edit["to_mil"], True) if edit and item == edit["id"] else old
         lines[item] = SimpleNamespace(a=a, b=b, old=old, new=new, index=i+1, locked=body["locked"])
         graph[a].append((item, b))
         graph[b].append((item, a))

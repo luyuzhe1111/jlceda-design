@@ -1,5 +1,5 @@
 {
-  "started": "2026-12-29T23:00:08.056642+00:00",
+  "started": "2026-12-29T23:56:59.208922+00:00",
   "python": "3.13.9",
   "platform": "Windows",
   "cli": "JLCEDA Pro 4.1.140.8cc86230",
@@ -881,7 +881,7 @@
         "status": "passed",
         "scope": "offline_samples_only",
         "package": {
-          "files": 121
+          "files": 125
         },
         "schematic": {
           "length": 36,
@@ -6668,6 +6668,186 @@
               }
             ]
           },
+          "status": "within_limit"
+        }
+      }
+    },
+    {
+      "case": "A52.detour",
+      "command": [
+        "python",
+        "-B",
+        "jlceda-design/scripts/native.py",
+        "pair-length",
+        "jlceda-design/assets/selftest/length.epcb2",
+        "jlceda-design/assets/selftest/length.json"
+      ],
+      "expected_exit": 1,
+      "actual_exit": 1,
+      "passed": true,
+      "result": {
+        "mode": "pair-length",
+        "source": "length.epcb2",
+        "baseline": {
+          "ok": true,
+          "records": 11,
+          "errors": 0,
+          "warnings": 0,
+          "info": 2,
+          "problems": [
+            {
+              "severity": "info",
+              "code": "REF_UNVERIFIABLE",
+              "fileLine": 2,
+              "field": "board",
+              "id": "META"
+            },
+            {
+              "severity": "info",
+              "code": "REF_UNVERIFIABLE",
+              "fileLine": 2,
+              "field": "parent",
+              "id": "META"
+            }
+          ]
+        },
+        "pair_length": {
+          "scope": "Outer-layer LINE centerlines only, no delay, impedance or DRC",
+          "document": "d123456789abcdef",
+          "layer": 1,
+          "source": "Teaching example D0 / Rev A",
+          "p": {
+            "net": "D0_P",
+            "segments": 5,
+            "segment_sample": [
+              {
+                "id": "d000000000000006",
+                "fileLine": 6,
+                "locked": false
+              },
+              {
+                "id": "d000000000000007",
+                "fileLine": 7,
+                "locked": false
+              },
+              {
+                "id": "d000000000000008",
+                "fileLine": 8,
+                "locked": false
+              },
+              {
+                "id": "d000000000000009",
+                "fileLine": 9,
+                "locked": false
+              },
+              {
+                "id": "d00000000000000a",
+                "fileLine": 10,
+                "locked": false
+              }
+            ],
+            "axial_mil": "360",
+            "diagonal_projection_mil": "40",
+            "length_mil": 416.5685424949238
+          },
+          "n": {
+            "net": "D0_N",
+            "segments": 1,
+            "segment_sample": [
+              {
+                "id": "d00000000000000b",
+                "fileLine": 11,
+                "locked": false
+              }
+            ],
+            "axial_mil": "400",
+            "diagonal_projection_mil": "0",
+            "length_mil": 400.0
+          },
+          "longer": "p",
+          "delta_mil": 16.5685424949238,
+          "max_delta_mil": "10",
+          "margin_mil": -6.568542494923802,
+          "status": "over_limit"
+        }
+      }
+    },
+    {
+      "case": "A52.ok",
+      "command": [
+        "python",
+        "-B",
+        "jlceda-design/scripts/native.py",
+        "pair-length",
+        "jlceda-design/assets/selftest/length-ok.epcb2",
+        "jlceda-design/assets/selftest/length.json"
+      ],
+      "expected_exit": 0,
+      "actual_exit": 0,
+      "passed": true,
+      "result": {
+        "mode": "pair-length",
+        "source": "length-ok.epcb2",
+        "baseline": {
+          "ok": true,
+          "records": 7,
+          "errors": 0,
+          "warnings": 0,
+          "info": 2,
+          "problems": [
+            {
+              "severity": "info",
+              "code": "REF_UNVERIFIABLE",
+              "fileLine": 2,
+              "field": "board",
+              "id": "META"
+            },
+            {
+              "severity": "info",
+              "code": "REF_UNVERIFIABLE",
+              "fileLine": 2,
+              "field": "parent",
+              "id": "META"
+            }
+          ]
+        },
+        "pair_length": {
+          "scope": "Outer-layer LINE centerlines only, no delay, impedance or DRC",
+          "document": "d123456789abcdef",
+          "layer": 1,
+          "source": "Teaching example D0 / Rev A",
+          "p": {
+            "net": "D0_P",
+            "segments": 1,
+            "segment_sample": [
+              {
+                "id": "d000000000000006",
+                "fileLine": 6,
+                "locked": false
+              }
+            ],
+            "axial_mil": "400",
+            "diagonal_projection_mil": "0",
+            "length_mil": 400.0
+          },
+          "n": {
+            "net": "D0_N",
+            "segments": 1,
+            "segment_sample": [
+              {
+                "id": "d000000000000007",
+                "fileLine": 7,
+                "locked": false
+              }
+            ],
+            "axial_mil": "400",
+            "diagonal_projection_mil": "0",
+            "length_mil": 400.0
+          },
+          "longer": "equal",
+          "delta_mil": 0.0,
+          "max_delta_mil": "10",
+          "margin_mil": 10.0,
           "status": "within_limit"
         }
       }

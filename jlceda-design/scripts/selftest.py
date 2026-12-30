@@ -21,7 +21,7 @@ CLOCK = "clock-expected.csv clock-sch.json clock-pads.json clock-fixed-sch.json 
 HARNESS = ("harness.json harness-cross.csv harness-ok.csv main-sch.json main-pads.json "
            "panel-sch.json panel-pads.json panel-pads-bad.json "
            "harness-mounts.json mounts-sch.json mounts-pads.json mounts-bad.json").split()
-MODULES = ("bounds calc check dc_path design_fields eda fpga harness handoff_html mux native pad_snapshot pcb_corner pin_map polarity "
+MODULES = ("bounds calc check dc_path design_fields eda fpga harness handoff_html mux native pad_snapshot pcb_corner pair_length pin_map polarity "
            "preview route schematic_snapshot selftest trace_bends trace_spacing wire_contacts wire_groups vendor/__init__ "
            "vendor/check_exports vendor/check_wires").split()
 TOPICS = ("bringup electrical checks cli ddr fpga-check fpga intent layers layout power release revision "
@@ -34,6 +34,7 @@ def resources():
             + ["scripts/" + name + ".py" for name in MODULES]
             + ["references/" + name + ".md" for name in TOPICS]
             + ["assets/selftest/" + name for name in SAMPLES + UART + SPI + USB + HARNESS + CLOCK + PAIRS + SERIES + [
+                "length.epcb2", "length-ok.epcb2", "length.json",
                 "uart-case.json", "tee.json", "usb-links.csv", "spi-links.csv",
                 "usb-map.csv", "usb-map-sch.json", "usb-map-swap.json"]])
 

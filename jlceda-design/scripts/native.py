@@ -587,6 +587,15 @@ def run(args, exe):
         require(source.read_bytes() == data and raw == args.request.read_bytes(), "检查期间输入发生变化")
         report["pair_length"] = result
         return report, int(result["status"] == "over_limit")
+    if args.mode == "via-spacing":
+        import via_spacing
+        require(source.suffix.lower() == ".epcb2", "走线到过孔净距检查需要 PCB 快照")
+        minimum = geometry_number(decoder.decode(args.min_via_clearance_mil))
+        result = via_spacing.inspect(dict(records(data)), geometry_number, squared_distance,
+                                     blind_pairs, minimum)
+        require(source.read_bytes() == data, "检查期间 PCB 发生变化")
+        report["via_spacing"] = result
+        return report, int(result["status"] != "within_limit")
     if args.mode == "spacing":
         import trace_spacing
         require(source.suffix.lower() == ".epcb2", "线间净距检查需要 PCB 快照")
@@ -713,6 +722,7 @@ def main():
                        ("chamfer", "另存一个 PCB 直角改成两个 135 度内角的副本"),
                        ("audit-chamfer", "只读核对 PCB 倒角副本"),
                        ("pair-length", "核对同一外层两条直线链的长度差与可选时延偏斜预算"),
+                       ("via-spacing", "只读检查两外层异网直线到过孔外环的净距"),
                        ("spacing", "按指定净距只读检查外层异网直线的铜边"),
                        ("bends", "只读检查外层同网直线的共端点转角"),
                        ("repair-wire", "另存一处原理图端点修复副本"),
@@ -726,6 +736,8 @@ def main():
         sub.add_argument("source", type=Path)
         if name == "pair-length":
             sub.add_argument("request", type=Path, help="指定文档、层、端点、线长差上限和可选 timing 的 JSON")
+        if name == "via-spacing":
+            sub.add_argument("--min-via-clearance-mil", required=True, help="异网线边到过孔外环最小净距，正数 mil")
         if name == "spacing":
             sub.add_argument("--min-clearance-mil", required=True, help="本次筛查的统一铜边净距，正数 mil")
         if name == "bends":

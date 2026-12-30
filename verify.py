@@ -134,7 +134,7 @@ def verify(cli, log, extended=False):
              and all(r["differences_sample"][0][k] is None for k in ("expected", "schematic", "pcb")))
         case("A24.install", [S+"selftest.py", "--json"], 0,
              lambda r: r["status"] == "passed" and r["scope"] == "offline_samples_only"
-             and r["package"]["files"] >= 133
+             and r["package"]["files"] >= 136
              and r["schematic"] == dict(length=36, bends=4, crossings=0)
              and r["handoff"] == dict(ref="D1", pin="2", type="shared_deviation",
                                        expected="LED_A", schematic="GND", pcb="GND")
@@ -808,6 +808,31 @@ def verify(cli, log, extended=False):
                         and [hit["segments"][1]["fileLine"] for hit in hits] == [7, 8, 9, 10])
 
             case("A41."+name, tool+["spacing", src, "--min-clearance-mil", "6"], code, spacing_check)
+
+        near = data+"via-near.epcb2"
+        limit = data+"via-limit.epcb2"
+        via_sources = [(ROOT / f).read_bytes() for f in (near, limit)]
+
+        def via_sources_unchanged():
+            return via_sources == [(ROOT / f).read_bytes() for f in (near, limit)]
+
+        case("A56.lines", tool+["spacing", near, "--min-clearance-mil", "9"], 0,
+             lambda r: via_sources_unchanged() and r["spacing"]["pairs"] == 1 and r["spacing"]["below"] == 0
+             and r["spacing"]["status"] == "within_limit")
+        for label, file, code, kind in [("near", near, 1, "below_minimum"), ("limit", limit, 0, "at_minimum")]:
+            def check_via_spacing(r):
+                info = r["via_spacing"]
+                sample = info["samples"][kind][0]
+                return (via_sources_unchanged() and r["baseline"]["ok"] and not r["baseline"]["warnings"]
+                        and info["status"] == ("review" if code else "within_limit")
+                        and info["pairs"] == info["inner_only_vias"] == info["counts"][kind] == 1
+                        and info["unresolved_count"] == 0 and info["below"] == code
+                        and sample["line"]["fileLine"] == 5 and sample["line"]["net"] == "VCC_3V3"
+                        and sample["via"]["fileLine"] == 8 and sample["via"]["net"] == "GND"
+                        and sample["layer"] == 1 and sample["signed_gap_mil"] == 9-code)
+
+            case("A56."+label, tool+["via-spacing", file, "--min-via-clearance-mil", "9"], code,
+                 check_via_spacing)
 
         for label, file, code in [("detour", "length.epcb2", 1), ("ok", "length-ok.epcb2", 0)]:
             inputs = [data+file, data+"length.json"]

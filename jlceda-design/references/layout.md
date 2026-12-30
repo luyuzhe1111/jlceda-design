@@ -55,6 +55,29 @@ python -B scripts/native.py spacing assets/selftest/spacing-ok.epcb2 --min-clear
 4. 有低于下限的线对、存在空网或全局无可比线对时退出 1。输入异常、横向候选超过 50 万对时退出 2。仅 `within_limit` 退出 0。先处理官方校验报出的错误和警告。
 5. 对照原理图逐脚检查网络是否分配正确，再在编辑器中高亮两条线，检查层别、规则优先级和邻近实铜。圆弧、焊盘、过孔、内层、覆铜、板边与特殊规则均未覆盖。修改后重铺并运行整板 DRC。
 
+## 检查外层走线到过孔外环的净距
+
+`spacing` 只比较外层走线。查过孔时，先对照原理图、PCB 实际网名和层叠，再从项目规则读取**线到过孔铜外缘**的下限。它可能与线间距、钻孔到铜的距离各不相同。以下示例恰好都用 9 mil，不能作为其他板的默认规则。需安装专业版 CLI，在含 SKILL.md 的目录运行。
+
+```powershell
+python -B scripts/native.py spacing assets/selftest/via-near.epcb2 --min-clearance-mil 9
+python -B scripts/native.py via-spacing assets/selftest/via-near.epcb2 --min-via-clearance-mil 9
+python -B scripts/native.py via-spacing assets/selftest/via-limit.epcb2 --min-via-clearance-mil 9
+```
+
+| 输入与检查 | 如何核实 |
+|---|---|
+| [近孔样例](../assets/selftest/via-near.epcb2)的走线之间 | 两条异网直线间距足够，退出 0。仍需另查过孔 |
+| 同一文件的走线到孔环 | 顶层第 5 行 VCC_3V3 宽 10，第 8 行 GND 通孔外径 20。孔心到有限线段的距离为 23，铜边净距为 23 − 5 − 10 = 8 mil。退出 1 |
+| [临界样例](../assets/selftest/via-limit.epcb2)的走线到孔环 | 通孔中心 y 从 223 变为 224，净距恰好 9 mil。退出 0。两份数据是独立教学样例。第 8 行通孔已锁定，命令只读 |
+
+**回读结果**
+
+1. 核对 `via_spacing.pairs` 和 `boards_without_pairs`。同一 PCB 内，逐层比较外层直线和普通通孔，排除具名同网。盲埋孔须有唯一有效的 BLIND 层对，仅比较实际涉及的外层。第 10 行埋孔只连内层 15、16，计入 `inner_only_vias`。一颗通孔可与两面各自的走线形成多对。
+2. 查看 `counts` 和 `samples` 中的重叠、相切、不足及恰好达标四类，含义同[走线间距](#检查外层直线铜边净距)。每类最多列 10 对。按 `line.fileLine`、`via.fileLine`、对象 ID、网名、层和孔心坐标回到板上确认。按圆头线段和过孔外圆的包络计算，重叠只提示复查。分类使用精确距离平方，显示净距保留至多六位小数，分数字符串表示精确坐标或尺寸。
+3. `below` 非零、层对未解析、外层对象网名为空或任一板无可比对象时退出 1。多个问题可能同时存在，逐项核对 `unresolved_count`、`unnamed_lines` 和 `unnamed_outer_vias`。仅 `within_limit` 退出 0。数据错误、非正下限或横向候选超过 50 万对时退出 2。先处理官方校验错误和告警。
+4. 该命令使用一次指定的统一下限。按网络类别、实际孔环和特殊规则复核，尤其注意钻孔公差、非圆铜形、焊盘、圆弧、铺铜、内层、孔间距和回流路径。修改后按层重新确认连接，重铺并运行整板 DRC。
+
 ## 生成单个直角的倒角副本
 
 适合原生简化走线样例和独立复验。先查[转角检查](#复查外层走线转角)的 `right` 样本，结合原理图、图板版本和网络用途核实改线范围。原理图的正交接线不参与此项。电脑有专业版 CLI 时从技能目录试跑，文件名须未占用。

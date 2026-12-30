@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="520" viewBox="0 0 1200 520" role="img" aria-labelledby="title desc">
+<title id="title">走线到过孔的净距要从铜外缘量起</title>
+<desc id="desc">两块教学板的走线均宽 10 mil，地过孔外径 20 mil。过孔与电源线的中心距离由 23 增至 24 mil，铜边净距从 8 变成 9 mil。</desc>
+<rect width="1200" height="520" fill="#f1f5f9"/>
+<g font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" fill="#142e49">
+<text x="34" y="46" font-size="28" font-weight="700">走线到过孔的净距，要从铜外缘量起</text>
+<text x="1164" y="44" text-anchor="end" font-size="17" fill="#486483">A56　/　PCB 顶层局部　·　单位 mil</text>
+<g transform="translate(0,0)">
+<rect x="32" y="71" width="556" height="386" rx="16" fill="white" stroke="#d7e1eb"/>
+<text x="57" y="112" font-size="21" font-weight="700" fill="#ad3a24">01　走线之间合格，线到孔环仍差 1 mil</text>
+<circle cx="280" cy="207" r="60" fill="#c9812f"/>
+<circle cx="280" cy="207" r="30" fill="#f8fafc"/>
+<path d="M267 207 h26 M280 194 v26" stroke="#40546a" stroke-width="1.5"/>
+<path d="M192 207 H265 M192 345 H345" stroke="#637a92" stroke-dasharray="4 4" stroke-width="1.6"/>
+<path d="M199 207 V345 M192 207 h14 M192 345 h14" stroke="#40546a" stroke-width="2"/>
+<text x="180" y="266" text-anchor="end" font-size="16">中心距 23</text>
+<path d="M325 167 h53" stroke="#834716" stroke-width="1.5"/>
+<text x="387" y="173" font-size="17" fill="#834716">GND　外径 20</text>
+<text x="387" y="208" font-size="16" fill="#546d85">钻孔直径 10</text>
+<path d="M310 207 h66" stroke="#647a8f" stroke-width="1.5"/>
+<path d="M280 267 H397 M280 315 H397" stroke="#ad3a24" stroke-width="1.5" stroke-dasharray="4 3"/>
+<path d="M386 267 V315 M379 267 h14 M379 315 h14" stroke="#ad3a24" stroke-width="2.5"/>
+<text x="402" y="296" font-size="21" font-weight="700" fill="#ad3a24">净距 8</text>
+<rect x="55" y="315" width="510" height="60" fill="#174d77"/>
+<path d="M55 345 H565" stroke="white" stroke-dasharray="6 5" opacity=".4"/>
+<text x="285" y="352" text-anchor="middle" font-size="18" font-weight="600" fill="white" stroke="#174d77" stroke-width="5" paint-order="stroke">VCC_3V3　线宽 10</text>
+<text x="310" y="427" text-anchor="middle" fill="#ad3a24" font-weight="600" font-size="20">23 − 10 ÷ 2 − 20 ÷ 2 ＝ 8 mil</text></g>
+<g transform="translate(580,0)">
+<rect x="32" y="71" width="556" height="386" rx="16" fill="white" stroke="#d7e1eb"/>
+<text x="57" y="112" font-size="21" font-weight="700" fill="#087664">02　恰好达到教学下限</text>
+<circle cx="280" cy="201" r="60" fill="#c9812f"/>
+<circle cx="280" cy="201" r="30" fill="#f8fafc"/>
+<path d="M267 201 h26 M280 188 v26" stroke="#40546a" stroke-width="1.5"/>
+<path d="M192 201 H265 M192 345 H345" stroke="#637a92" stroke-dasharray="4 4" stroke-width="1.6"/>
+<path d="M199 201 V345 M192 201 h14 M192 345 h14" stroke="#40546a" stroke-width="2"/>
+<text x="180" y="266" text-anchor="end" font-size="16">中心距 24</text>
+<path d="M325 161 h53" stroke="#834716" stroke-width="1.5"/>
+<text x="387" y="167" font-size="17" fill="#834716">GND　外径 20</text>
+<text x="387" y="202" font-size="16" fill="#546d85">钻孔直径 10</text>
+<path d="M310 201 h66" stroke="#647a8f" stroke-width="1.5"/>
+<path d="M280 261 H397 M280 315 H397" stroke="#087664" stroke-width="1.5" stroke-dasharray="4 3"/>
+<path d="M386 261 V315 M379 261 h14 M379 315 h14" stroke="#087664" stroke-width="2.5"/>
+<text x="402" y="296" font-size="21" font-weight="700" fill="#087664">净距 9</text>
+<rect x="55" y="315" width="510" height="60" fill="#174d77"/>
+<path d="M55 345 H565" stroke="white" stroke-dasharray="6 5" opacity=".4"/>
+<text x="285" y="352" text-anchor="middle" font-size="18" font-weight="600" fill="white" stroke="#174d77" stroke-width="5" paint-order="stroke">VCC_3V3　线宽 10</text>
+<text x="310" y="427" text-anchor="middle" fill="#087664" font-weight="600" font-size="20">24 − 10 ÷ 2 − 20 ÷ 2 ＝ 9 mil</text></g>
+<text x="36" y="494" fill="#435c76" font-size="16">同尺度教学示意图　·　第 5 行走线与第 8 行通孔　·　内层埋孔不参与顶层比较</text>
+<text x="1164" y="494" text-anchor="end" fill="#435c76" font-size="16">9 mil 仅为本例下限　/　仍需整板 DRC</text></g></svg>

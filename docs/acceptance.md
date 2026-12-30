@@ -22,7 +22,7 @@
 
 ## 扩展验收
 
-`python -B verify.py --extended` 会启用官方 CLI，包含基础 10 次和扩展 136 次调用。[扩展实测 JSON](extended.json) 保存各次调用、退出码和结果，临时输出仅记录文件名。本次检查使用教学源文件，不涉及活动编辑器。下面的命令结果和[分步教程](../examples/native/README.md)可相互核对。
+`python -B verify.py --extended` 会启用官方 CLI，包含基础 10 次和扩展 139 次调用。[扩展实测 JSON](extended.json) 保存各次调用、退出码和结果，临时输出仅记录文件名。本次检查使用教学源文件，不涉及活动编辑器。下面的命令结果和[分步教程](../examples/native/README.md)可相互核对。
 
 | 编号 | 验收目标 | 故障或边界输入 | 对照与实测结果 |
 |---|---|---|---|
@@ -74,5 +74,6 @@
 | A53 | 差分对线长差与时延偏斜 | [范围和上限](../jlceda-design/assets/selftest/skew.json)、[三组对照](images/pair-skew.svg) | A53.equal 等长但偏斜超限，A53.long 偏斜合格但长度差超限，均退出 1。A53.both 长度差约 8.28 mil，最坏偏斜约 2.78 ps，退出 0。需要专业版 CLI |
 | A54 | 逐脚约束直出距离 | [规划输入](../jlceda-design/assets/selftest/lead.json)、[原生修订单](../jlceda-design/assets/selftest/lead-order.json)、[图解](images/pin-lead.svg) | 离线规划与几何检查退出 0，直出受阻退出 1，不生成新文件。原生图页副本保留 GND，LED_A 两端各直出 4，写入、复审和接触检查均退出 0 |
 | A55 | 比较测试点接线的备用主线 | [原始窗口](../jlceda-design/assets/selftest/tee-corner.json)、[允许重试](../jlceda-design/assets/selftest/tee-retry.json)、[修订单](../jlceda-design/assets/selftest/tee-retry-order.json)、[图解](images/tee-retry.svg) | 默认方案碰到拐角，退出 1 且不写文件。重试后在 (54, 44) 拆分直段，主线长 28、支线长 2，几何检查通过。副本保留 GND，回读 3 个叶端和 1 个三向接点，无组间接触。后五次退出 0 |
+| A56 | 线到过孔外环的净距 | [不足](../jlceda-design/assets/selftest/via-near.epcb2)、[临界](../jlceda-design/assets/selftest/via-limit.epcb2)、[图解](images/via-spacing.svg) | 线对线检查退出 0。线对过孔检查发现第 5 行到第 8 行仅 8 mil，退出 1。临界样例 9 mil，退出 0。两份样例各排除 1 个内层埋孔，均不改输入 |
 
 扩展样例独立于早期的模型自测和视频。工具通过不代表新增目标已在所有模型或实际工程上验证。

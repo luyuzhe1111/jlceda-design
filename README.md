@@ -36,6 +36,7 @@ python jlceda-design/scripts/preview.py via examples/native/vias.epcb2 examples/
 
 | 工程问题 | 观察结果 | 复现 |
 |---|---|---|
+| 走线之间合格，过孔外环还差多少？ | 线对线检查通过后，另查顶层电源线到地过孔的净距。比较 8 和 9 mil，并排除只连内层的埋孔 | [同尺度对照](docs/images/via-spacing.svg) · [复验步骤](jlceda-design/references/layout.md#检查外层走线到过孔外环的净距) |
 | 测试点正对主线拐角，怎么接？ | 保持三个引脚和出线方向不变，比较备用主线，把拐角前移一格，留出垂直接入的直段 | [接线对照](docs/images/tee-retry.svg) · [复验步骤](jlceda-design/references/checks.md#比较三脚接线的备用主线) |
 | 密集引脚旁怎样留出一段直线再拐弯？ | 给 R1.2 和 D1.2 各留两个栅格，保留原端点并绕开已有地线，另存 .esch2 副本 | [直出距离对照](docs/images/pin-lead.svg) · [复验步骤](jlceda-design/references/checks.md#按引脚预留直出距离) |
 | 规划的原理图导线碰到地线怎么办？ | 从下方绕行，保留两个端点和原有 GND | [原线与新路线](docs/images/preview-route.svg) · [离线生成](examples/native/README.md#13-改线前预览规划窗口) · [生成副本](examples/native/README.md#12-绕开图页上的已有导线) |
@@ -82,7 +83,7 @@ python -B verify.py --offline
 |---|---|---|
 | 快速检查 4 个基础目标 | `python -B verify.py` | PASS 5/5 |
 | 复现原演示视频，含官方校验 | `python -B verify.py --cli` | PASS 10/10 |
-| 运行全部 55 个目标，含官方校验 | `python -B verify.py --extended` | PASS 146/146 |
+| 运行全部 56 个目标，含官方校验 | `python -B verify.py --extended` | PASS 149/149 |
 
 后两项需安装[嘉立创 EDA 专业版](https://pro.lceda.cn/)，将 `lceda-pro` 或 `easyeda-pro` 所在目录加入 PATH。用 `lceda-pro format validate --help` 检查支持情况。验收只用教学输入，无需打开私人项目。可追加 `--report local-review.json` 另存日志。
 
@@ -183,7 +184,7 @@ python jlceda-design/scripts/check.py nets examples/led/expected.csv examples/le
 |---|---|---|
 | [selftest.py](jlceda-design/scripts/selftest.py) | 无参数或 `--json` | 检查安装文件，在内存中复现三个独立教学案例 |
 | [preview.py](jlceda-design/scripts/preview.py) | `wire`、`route`、`tee`、`line`、`via`、`smd`、`chamfer` | 离线生成 SVG，比较端点、原线、绕行和 T 接方案，或比较加宽与倒角后的邻线、过孔和独立贴片焊盘净距 |
-| [native.py](jlceda-design/scripts/native.py) | `validate`、`wire-groups`、`repair-wire`、`audit-wire`、`reroute-wire`、`audit-route`、`bends`、`spacing`、`pair-length`、`chamfer-options`、`chamfer`、`audit-chamfer`、`audit`、`widen`、`width-options` | 官方 CLI 校验、图页组内端点与同页导线接触检查、端点修复、同页避障与三脚 T 接副本、PCB 转角、差分线长差与时延偏斜、中心线接触与铜边净距复查、局部倒角及单线改版差异、新副本与可选的异网直线、过孔外环、独立贴片焊盘净距预检，供电和回流路径压降估算与线宽比较 |
+| [native.py](jlceda-design/scripts/native.py) | `validate`、`wire-groups`、`repair-wire`、`audit-wire`、`reroute-wire`、`audit-route`、`bends`、`spacing`、`via-spacing`、`pair-length`、`chamfer-options`、`chamfer`、`audit-chamfer`、`audit`、`widen`、`width-options` | 官方 CLI 校验、图页组内端点与同页导线接触检查、端点修复、同页避障与三脚 T 接副本、PCB 转角、差分线长差与时延偏斜、中心线接触与铜边净距复查、局部倒角及单线改版差异、新副本与可选的异网直线、过孔外环、独立贴片焊盘净距预检，供电和回流路径压降估算与线宽比较 |
 | [route.py](jlceda-design/scripts/route.py) | `route.json plan.json` | 单页两脚正交避障，可逐脚设置直出距离，另可用 `--tee` 规划三脚 T 接，输出 JSON 供复核 |
 | [check.py](jlceda-design/scripts/check.py) | `bounds`、`wires`、`endpoints`、`links`、`nets`、`topology`、`handoff`、`pin-map`、`polarity`、`harness`、`assembly` | 外框与禁区、接线端点、单网对端、两脚同网与接口分组、逐脚网名、改名与拆并网分析、图板三方核对、异号焊盘映射、直连与串联差分对极性、双板线束与连接器固定脚、悬空清单、实体盘数量、离线 HTML 报告、BOM 与坐标 |
 | [calc.py](jlceda-design/scripts/calc.py) | `escape`、`delay`、`copper`、`i2c`、`alias-band`、`adc-settle` | ADC 首样建立与混叠频带、I²C 并联上拉和上升时间、等径焊盘之间可过线数的几何上界、两路径分段时延、串联铜线直流损耗 |

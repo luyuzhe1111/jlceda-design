@@ -22,7 +22,7 @@ HARNESS = ("harness.json harness-cross.csv harness-ok.csv main-sch.json main-pad
            "panel-sch.json panel-pads.json panel-pads-bad.json "
            "harness-mounts.json mounts-sch.json mounts-pads.json mounts-bad.json").split()
 MODULES = ("bounds calc check dc_path design_fields eda fpga harness handoff_html mux native pad_snapshot pcb_corner pair_length pin_map polarity "
-           "preview route schematic_snapshot selftest trace_bends trace_spacing wire_contacts wire_groups vendor/__init__ "
+           "preview route schematic_snapshot selftest trace_bends trace_spacing via_spacing wire_contacts wire_groups vendor/__init__ "
            "vendor/check_exports vendor/check_wires").split()
 TOPICS = ("bringup electrical checks cli ddr fpga-check fpga intent layers layout power release revision "
           "rockchip schematic sensitive speed stackup").split()
@@ -34,6 +34,7 @@ def resources():
             + ["scripts/" + name + ".py" for name in MODULES]
             + ["references/" + name + ".md" for name in TOPICS]
             + ["assets/selftest/" + name for name in SAMPLES + UART + SPI + USB + HARNESS + CLOCK + PAIRS + SERIES + [
+                "via-near.epcb2", "via-limit.epcb2",
                 "tee-corner.json", "tee-retry.json", "tee-retry-order.json",
                 "lead.json", "lead-blocked.json", "lead-order.json",
                 "length.epcb2", "length-ok.epcb2", "length.json", "skew.json", "skew.epcb2",

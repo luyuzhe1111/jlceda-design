@@ -6,6 +6,20 @@ from trace_bends import outer_lines
 from vendor.check_exports import require
 
 
+def gap_class(dist, radii, minimum):
+    """Classify on exact squared distances, including threshold equality."""
+    bound = (radii+minimum)**2
+    if dist > bound:
+        return None
+    return ("overlap" if dist < radii**2 else "touching" if dist == radii**2
+            else "below_minimum" if dist < bound else "at_minimum")
+
+
+def signed_gap(dist, radii):
+    # Avoid cancellation for nearly touching copper.
+    return round(float(dist-radii**2)/(sqrt(dist)+float(radii)), 6)
+
+
 def inspect(rows, number, distance2, minimum, limit=500000):
     require(minimum > 0, "净距下限必须为正数")
     boards, groups, skipped, unnamed = outer_lines(rows, number, True)
@@ -36,19 +50,15 @@ def inspect(rows, number, distance2, minimum, limit=500000):
                     continue
                 dist = distance2(a, b, c, d)
                 radii = r+s
-                bound = (radii+minimum)**2
-                if dist > bound:
+                kind = gap_class(dist, radii, minimum)
+                if kind is None:
                     continue
-                kind = ("overlap" if dist < radii**2 else "touching" if dist == radii**2
-                        else "below_minimum" if dist < bound else "at_minimum")
                 counts[kind] += 1
                 unknown = not first["net"] or not second["net"]
                 unresolved += int(unknown)
                 if len(samples[kind]) < 10:
-                    # Rationalized subtraction avoids cancellation for nearly touching traces.
-                    gap = float(dist-radii**2)/(sqrt(dist)+float(radii))
                     samples[kind].append(dict(document=doc, layer=layer, unknown_net=unknown,
-                                              signed_gap_mil=round(gap, 6),
+                                              signed_gap_mil=signed_gap(dist, radii),
                                               segments=sorted((first, second), key=lambda x: x["fileLine"])))
 
     below = sum(counts.values()) - counts["at_minimum"]

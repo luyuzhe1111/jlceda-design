@@ -1,5 +1,5 @@
 {
-  "started": "2026-12-30T05:14:02.736180+00:00",
+  "started": "2026-12-30T06:14:57.018103+00:00",
   "python": "3.13.9",
   "platform": "Windows",
   "cli": "JLCEDA Pro 4.1.140.8cc86230",
@@ -881,7 +881,7 @@
         "status": "passed",
         "scope": "offline_samples_only",
         "package": {
-          "files": 133
+          "files": 136
         },
         "schematic": {
           "length": 36,
@@ -7538,6 +7538,272 @@
                     "width_mil": "18"
                   }
                 ]
+              }
+            ]
+          },
+          "status": "within_limit"
+        }
+      }
+    },
+    {
+      "case": "A56.lines",
+      "command": [
+        "python",
+        "-B",
+        "jlceda-design/scripts/native.py",
+        "spacing",
+        "jlceda-design/assets/selftest/via-near.epcb2",
+        "--min-clearance-mil",
+        "9"
+      ],
+      "expected_exit": 0,
+      "actual_exit": 0,
+      "passed": true,
+      "result": {
+        "mode": "spacing",
+        "source": "via-near.epcb2",
+        "baseline": {
+          "ok": true,
+          "records": 10,
+          "errors": 0,
+          "warnings": 0,
+          "info": 2,
+          "problems": [
+            {
+              "severity": "info",
+              "code": "REF_UNVERIFIABLE",
+              "fileLine": 2,
+              "field": "board",
+              "id": "META"
+            },
+            {
+              "severity": "info",
+              "code": "REF_UNVERIFIABLE",
+              "fileLine": 2,
+              "field": "parent",
+              "id": "META"
+            }
+          ]
+        },
+        "spacing": {
+          "scope": "outer-layer LINE only, round ends, uniform threshold, not DRC",
+          "boards": 1,
+          "lines": 2,
+          "other_layer_lines": 0,
+          "unnamed_lines": 0,
+          "pairs": 1,
+          "minimum_mil": "9",
+          "below": 0,
+          "unknown_at_or_below": 0,
+          "counts": {
+            "overlap": 0,
+            "touching": 0,
+            "below_minimum": 0,
+            "at_minimum": 0
+          },
+          "samples": {
+            "overlap": [],
+            "touching": [],
+            "below_minimum": [],
+            "at_minimum": []
+          },
+          "status": "within_limit"
+        }
+      }
+    },
+    {
+      "case": "A56.near",
+      "command": [
+        "python",
+        "-B",
+        "jlceda-design/scripts/native.py",
+        "via-spacing",
+        "jlceda-design/assets/selftest/via-near.epcb2",
+        "--min-via-clearance-mil",
+        "9"
+      ],
+      "expected_exit": 1,
+      "actual_exit": 1,
+      "passed": true,
+      "result": {
+        "mode": "via-spacing",
+        "source": "via-near.epcb2",
+        "baseline": {
+          "ok": true,
+          "records": 10,
+          "errors": 0,
+          "warnings": 0,
+          "info": 2,
+          "problems": [
+            {
+              "severity": "info",
+              "code": "REF_UNVERIFIABLE",
+              "fileLine": 2,
+              "field": "board",
+              "id": "META"
+            },
+            {
+              "severity": "info",
+              "code": "REF_UNVERIFIABLE",
+              "fileLine": 2,
+              "field": "parent",
+              "id": "META"
+            }
+          ]
+        },
+        "via_spacing": {
+          "scope": "outer LINE to VIA outer diameter only, round ends, not drill clearance or DRC",
+          "boards": 1,
+          "boards_without_pairs": [],
+          "lines": 2,
+          "vias": 2,
+          "inner_only_vias": 1,
+          "other_layer_lines": 0,
+          "unnamed_lines": 0,
+          "unnamed_outer_vias": 0,
+          "unresolved_count": 0,
+          "unresolved": [],
+          "pairs": 1,
+          "minimum_mil": "9",
+          "below": 1,
+          "counts": {
+            "overlap": 0,
+            "touching": 0,
+            "below_minimum": 1,
+            "at_minimum": 0
+          },
+          "samples": {
+            "overlap": [],
+            "touching": [],
+            "below_minimum": [
+              {
+                "document": "bbbcdef012345678",
+                "layer": 1,
+                "via": {
+                  "document": "bbbcdef012345678",
+                  "id": "b000000000000008",
+                  "fileLine": 8,
+                  "net": "GND",
+                  "locked": true,
+                  "viaType": "NORMAL",
+                  "ruleName": "",
+                  "diameter_mil": "20",
+                  "drill_mil": "10",
+                  "center_mil": [
+                    "300",
+                    "223"
+                  ]
+                },
+                "line": {
+                  "fileLine": 5,
+                  "id": "b000000000000002",
+                  "locked": false,
+                  "net": "VCC_3V3",
+                  "width_mil": "10"
+                },
+                "signed_gap_mil": 8.0,
+                "unknown_net": false
+              }
+            ],
+            "at_minimum": []
+          },
+          "status": "review"
+        }
+      }
+    },
+    {
+      "case": "A56.limit",
+      "command": [
+        "python",
+        "-B",
+        "jlceda-design/scripts/native.py",
+        "via-spacing",
+        "jlceda-design/assets/selftest/via-limit.epcb2",
+        "--min-via-clearance-mil",
+        "9"
+      ],
+      "expected_exit": 0,
+      "actual_exit": 0,
+      "passed": true,
+      "result": {
+        "mode": "via-spacing",
+        "source": "via-limit.epcb2",
+        "baseline": {
+          "ok": true,
+          "records": 10,
+          "errors": 0,
+          "warnings": 0,
+          "info": 2,
+          "problems": [
+            {
+              "severity": "info",
+              "code": "REF_UNVERIFIABLE",
+              "fileLine": 2,
+              "field": "board",
+              "id": "META"
+            },
+            {
+              "severity": "info",
+              "code": "REF_UNVERIFIABLE",
+              "fileLine": 2,
+              "field": "parent",
+              "id": "META"
+            }
+          ]
+        },
+        "via_spacing": {
+          "scope": "outer LINE to VIA outer diameter only, round ends, not drill clearance or DRC",
+          "boards": 1,
+          "boards_without_pairs": [],
+          "lines": 2,
+          "vias": 2,
+          "inner_only_vias": 1,
+          "other_layer_lines": 0,
+          "unnamed_lines": 0,
+          "unnamed_outer_vias": 0,
+          "unresolved_count": 0,
+          "unresolved": [],
+          "pairs": 1,
+          "minimum_mil": "9",
+          "below": 0,
+          "counts": {
+            "overlap": 0,
+            "touching": 0,
+            "below_minimum": 0,
+            "at_minimum": 1
+          },
+          "samples": {
+            "overlap": [],
+            "touching": [],
+            "below_minimum": [],
+            "at_minimum": [
+              {
+                "document": "bbbcdef012345678",
+                "layer": 1,
+                "via": {
+                  "document": "bbbcdef012345678",
+                  "id": "b000000000000008",
+                  "fileLine": 8,
+                  "net": "GND",
+                  "locked": true,
+                  "viaType": "NORMAL",
+                  "ruleName": "",
+                  "diameter_mil": "20",
+                  "drill_mil": "10",
+                  "center_mil": [
+                    "300",
+                    "224"
+                  ]
+                },
+                "line": {
+                  "fileLine": 5,
+                  "id": "b000000000000002",
+                  "locked": false,
+                  "net": "VCC_3V3",
+                  "width_mil": "10"
+                },
+                "signed_gap_mil": 9.0,
+                "unknown_net": false
               }
             ]
           },

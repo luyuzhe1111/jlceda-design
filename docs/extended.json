@@ -1,5 +1,5 @@
 {
-  "started": "2026-12-30T09:16:08.102297+00:00",
+  "started": "2026-12-30T10:21:36.771691+00:00",
   "python": "3.13.9",
   "platform": "Windows",
   "cli": "JLCEDA Pro 4.1.140.8cc86230",
@@ -881,7 +881,7 @@
         "status": "passed",
         "scope": "offline_samples_only",
         "package": {
-          "files": 146
+          "files": 149
         },
         "schematic": {
           "length": 36,
@@ -8684,6 +8684,458 @@
             ]
           },
           "status": "within_limit"
+        }
+      }
+    },
+    {
+      "case": "A60.line",
+      "command": [
+        "python",
+        "-B",
+        "jlceda-design/scripts/native.py",
+        "via-spacing",
+        "jlceda-design/assets/selftest/drill-near.epcb2",
+        "--min-via-clearance-mil",
+        "9"
+      ],
+      "expected_exit": 0,
+      "actual_exit": 0,
+      "passed": true,
+      "result": {
+        "mode": "via-spacing",
+        "source": "drill-near.epcb2",
+        "baseline": {
+          "ok": true,
+          "records": 9,
+          "errors": 0,
+          "warnings": 0,
+          "info": 2,
+          "problems": [
+            {
+              "severity": "info",
+              "code": "REF_UNVERIFIABLE",
+              "fileLine": 2,
+              "field": "board",
+              "id": "META"
+            },
+            {
+              "severity": "info",
+              "code": "REF_UNVERIFIABLE",
+              "fileLine": 2,
+              "field": "parent",
+              "id": "META"
+            }
+          ]
+        },
+        "via_spacing": {
+          "scope": "outer LINE to VIA outer diameter only, round ends, not drill clearance or DRC",
+          "boards": 1,
+          "boards_without_pairs": [],
+          "lines": 2,
+          "vias": 2,
+          "inner_only_vias": 0,
+          "other_layer_lines": 0,
+          "unnamed_lines": 0,
+          "unnamed_outer_vias": 0,
+          "unresolved_count": 0,
+          "unresolved": [],
+          "pairs": 2,
+          "minimum_mil": "9",
+          "below": 0,
+          "counts": {
+            "overlap": 0,
+            "touching": 0,
+            "below_minimum": 0,
+            "at_minimum": 1
+          },
+          "samples": {
+            "overlap": [],
+            "touching": [],
+            "below_minimum": [],
+            "at_minimum": [
+              {
+                "document": "bbbcdef012345678",
+                "layer": 1,
+                "via": {
+                  "document": "bbbcdef012345678",
+                  "id": "b000000000000008",
+                  "fileLine": 8,
+                  "net": "GND",
+                  "locked": true,
+                  "viaType": "NORMAL",
+                  "ruleName": "",
+                  "diameter_mil": "20",
+                  "drill_mil": "10",
+                  "center_mil": [
+                    "300",
+                    "224"
+                  ]
+                },
+                "line": {
+                  "fileLine": 5,
+                  "id": "b000000000000002",
+                  "locked": false,
+                  "net": "VCC_3V3",
+                  "width_mil": "10"
+                },
+                "signed_gap_mil": 9.0,
+                "unknown_net": false
+              }
+            ]
+          },
+          "status": "within_limit"
+        }
+      }
+    },
+    {
+      "case": "A60.near",
+      "command": [
+        "python",
+        "-B",
+        "jlceda-design/scripts/native.py",
+        "via-drills",
+        "jlceda-design/assets/selftest/drill-near.epcb2",
+        "--min-drill-gap-mil",
+        "8",
+        "--min-ring-mil",
+        "5"
+      ],
+      "expected_exit": 1,
+      "actual_exit": 1,
+      "passed": true,
+      "result": {
+        "mode": "via-drills",
+        "source": "drill-near.epcb2",
+        "baseline": {
+          "ok": true,
+          "records": 9,
+          "errors": 0,
+          "warnings": 0,
+          "info": 2,
+          "problems": [
+            {
+              "severity": "info",
+              "code": "REF_UNVERIFIABLE",
+              "fileLine": 2,
+              "field": "board",
+              "id": "META"
+            },
+            {
+              "severity": "info",
+              "code": "REF_UNVERIFIABLE",
+              "fileLine": 2,
+              "field": "parent",
+              "id": "META"
+            }
+          ]
+        },
+        "via_drills": {
+          "scope": "NORMAL VIA nominal geometry only, all nets, not copper clearance or DFM",
+          "boards": 1,
+          "boards_without_pairs": [],
+          "normal_vias": 2,
+          "unsupported_count": 0,
+          "unsupported": [],
+          "pairs": 1,
+          "minimum_drill_gap_mil": "8",
+          "minimum_ring_mil": "5",
+          "rings_below": 1,
+          "rings_at_minimum": 1,
+          "ring_samples": [
+            {
+              "document": "bbbcdef012345678",
+              "fileLine": 9,
+              "id": "b000000000000009",
+              "net": "GND",
+              "locked": false,
+              "center_mil": [
+                "317",
+                "224"
+              ],
+              "hole_mil": "10",
+              "outer_mil": "18",
+              "ring_mil": "4"
+            }
+          ],
+          "narrowest_ring": {
+            "document": "bbbcdef012345678",
+            "fileLine": 9,
+            "id": "b000000000000009",
+            "net": "GND",
+            "locked": false,
+            "center_mil": [
+              "317",
+              "224"
+            ],
+            "hole_mil": "10",
+            "outer_mil": "18",
+            "ring_mil": "4"
+          },
+          "pairs_below": 1,
+          "counts": {
+            "overlap": 0,
+            "touching": 0,
+            "below_minimum": 1,
+            "at_minimum": 0
+          },
+          "samples": {
+            "overlap": [],
+            "touching": [],
+            "below_minimum": [
+              {
+                "vias": [
+                  {
+                    "document": "bbbcdef012345678",
+                    "fileLine": 8,
+                    "id": "b000000000000008",
+                    "net": "GND",
+                    "locked": true,
+                    "center_mil": [
+                      "300",
+                      "224"
+                    ],
+                    "hole_mil": "10",
+                    "outer_mil": "20",
+                    "ring_mil": "5"
+                  },
+                  {
+                    "document": "bbbcdef012345678",
+                    "fileLine": 9,
+                    "id": "b000000000000009",
+                    "net": "GND",
+                    "locked": false,
+                    "center_mil": [
+                      "317",
+                      "224"
+                    ],
+                    "hole_mil": "10",
+                    "outer_mil": "18",
+                    "ring_mil": "4"
+                  }
+                ],
+                "same_net": true,
+                "signed_gap_mil": 7.0
+              }
+            ],
+            "at_minimum": []
+          },
+          "status": "review"
+        }
+      }
+    },
+    {
+      "case": "A60.limit",
+      "command": [
+        "python",
+        "-B",
+        "jlceda-design/scripts/native.py",
+        "via-drills",
+        "jlceda-design/assets/selftest/drill-limit.epcb2",
+        "--min-drill-gap-mil",
+        "8",
+        "--min-ring-mil",
+        "5"
+      ],
+      "expected_exit": 0,
+      "actual_exit": 0,
+      "passed": true,
+      "result": {
+        "mode": "via-drills",
+        "source": "drill-limit.epcb2",
+        "baseline": {
+          "ok": true,
+          "records": 9,
+          "errors": 0,
+          "warnings": 0,
+          "info": 2,
+          "problems": [
+            {
+              "severity": "info",
+              "code": "REF_UNVERIFIABLE",
+              "fileLine": 2,
+              "field": "board",
+              "id": "META"
+            },
+            {
+              "severity": "info",
+              "code": "REF_UNVERIFIABLE",
+              "fileLine": 2,
+              "field": "parent",
+              "id": "META"
+            }
+          ]
+        },
+        "via_drills": {
+          "scope": "NORMAL VIA nominal geometry only, all nets, not copper clearance or DFM",
+          "boards": 1,
+          "boards_without_pairs": [],
+          "normal_vias": 2,
+          "unsupported_count": 0,
+          "unsupported": [],
+          "pairs": 1,
+          "minimum_drill_gap_mil": "8",
+          "minimum_ring_mil": "5",
+          "rings_below": 0,
+          "rings_at_minimum": 2,
+          "ring_samples": [],
+          "narrowest_ring": {
+            "document": "bbbcdef012345678",
+            "fileLine": 8,
+            "id": "b000000000000008",
+            "net": "GND",
+            "locked": true,
+            "center_mil": [
+              "300",
+              "224"
+            ],
+            "hole_mil": "10",
+            "outer_mil": "20",
+            "ring_mil": "5"
+          },
+          "pairs_below": 0,
+          "counts": {
+            "overlap": 0,
+            "touching": 0,
+            "below_minimum": 0,
+            "at_minimum": 1
+          },
+          "samples": {
+            "overlap": [],
+            "touching": [],
+            "below_minimum": [],
+            "at_minimum": [
+              {
+                "vias": [
+                  {
+                    "document": "bbbcdef012345678",
+                    "fileLine": 8,
+                    "id": "b000000000000008",
+                    "net": "GND",
+                    "locked": true,
+                    "center_mil": [
+                      "300",
+                      "224"
+                    ],
+                    "hole_mil": "10",
+                    "outer_mil": "20",
+                    "ring_mil": "5"
+                  },
+                  {
+                    "document": "bbbcdef012345678",
+                    "fileLine": 9,
+                    "id": "b000000000000009",
+                    "net": "GND",
+                    "locked": false,
+                    "center_mil": [
+                      "318",
+                      "224"
+                    ],
+                    "hole_mil": "10",
+                    "outer_mil": "20",
+                    "ring_mil": "5"
+                  }
+                ],
+                "same_net": true,
+                "signed_gap_mil": 8.0
+              }
+            ]
+          },
+          "status": "within_limit"
+        }
+      }
+    },
+    {
+      "case": "A60.blind",
+      "command": [
+        "python",
+        "-B",
+        "jlceda-design/scripts/native.py",
+        "via-drills",
+        "jlceda-design/assets/selftest/via-limit.epcb2",
+        "--min-drill-gap-mil",
+        "8",
+        "--min-ring-mil",
+        "5"
+      ],
+      "expected_exit": 1,
+      "actual_exit": 1,
+      "passed": true,
+      "result": {
+        "mode": "via-drills",
+        "source": "via-limit.epcb2",
+        "baseline": {
+          "ok": true,
+          "records": 10,
+          "errors": 0,
+          "warnings": 0,
+          "info": 2,
+          "problems": [
+            {
+              "severity": "info",
+              "code": "REF_UNVERIFIABLE",
+              "fileLine": 2,
+              "field": "board",
+              "id": "META"
+            },
+            {
+              "severity": "info",
+              "code": "REF_UNVERIFIABLE",
+              "fileLine": 2,
+              "field": "parent",
+              "id": "META"
+            }
+          ]
+        },
+        "via_drills": {
+          "scope": "NORMAL VIA nominal geometry only, all nets, not copper clearance or DFM",
+          "boards": 1,
+          "boards_without_pairs": [
+            "bbbcdef012345678"
+          ],
+          "normal_vias": 1,
+          "unsupported_count": 1,
+          "unsupported": [
+            {
+              "document": "bbbcdef012345678",
+              "fileLine": 10,
+              "id": "b00000000000000a",
+              "viaType": "BLIND"
+            }
+          ],
+          "pairs": 0,
+          "minimum_drill_gap_mil": "8",
+          "minimum_ring_mil": "5",
+          "rings_below": 0,
+          "rings_at_minimum": 1,
+          "ring_samples": [],
+          "narrowest_ring": {
+            "document": "bbbcdef012345678",
+            "fileLine": 8,
+            "id": "b000000000000008",
+            "net": "GND",
+            "locked": true,
+            "center_mil": [
+              "300",
+              "224"
+            ],
+            "hole_mil": "10",
+            "outer_mil": "20",
+            "ring_mil": "5"
+          },
+          "pairs_below": 0,
+          "counts": {
+            "overlap": 0,
+            "touching": 0,
+            "below_minimum": 0,
+            "at_minimum": 0
+          },
+          "samples": {
+            "overlap": [],
+            "touching": [],
+            "below_minimum": [],
+            "at_minimum": []
+          },
+          "status": "unsupported_via"
         }
       }
     },

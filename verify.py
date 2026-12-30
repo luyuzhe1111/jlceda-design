@@ -134,7 +134,7 @@ def verify(cli, log, extended=False):
              and all(r["differences_sample"][0][k] is None for k in ("expected", "schematic", "pcb")))
         case("A24.install", [S+"selftest.py", "--json"], 0,
              lambda r: r["status"] == "passed" and r["scope"] == "offline_samples_only"
-             and r["package"]["files"] >= 146
+             and r["package"]["files"] >= 149
              and r["schematic"] == dict(length=36, bends=4, crossings=0)
              and r["handoff"] == dict(ref="D1", pin="2", type="shared_deviation",
                                        expected="LED_A", schematic="GND", pcb="GND")
@@ -907,6 +907,32 @@ def verify(cli, log, extended=False):
 
             case("A56."+label, tool+["via-spacing", file, "--min-via-clearance-mil", "9"], code,
                  check_via_spacing)
+
+        drills = [data+name+".epcb2" for name in ("drill-near", "drill-limit", "via-limit")]
+        drill_sources = [(ROOT / f).read_bytes() for f in drills]
+        drill_rules = ["--min-drill-gap-mil", "8", "--min-ring-mil", "5"]
+        case("A60.line", tool+["via-spacing", drills[0], "--min-via-clearance-mil", "9"], 0,
+             lambda r: r["via_spacing"]["pairs"] == 2 and r["via_spacing"]["below"] == 0)
+        for label, file, code, kind in [("near", drills[0], 1, "below_minimum"),
+                                        ("limit", drills[1], 0, "at_minimum")]:
+            def drill_check(r):
+                info = r["via_drills"]
+                sample = info["samples"][kind][0]
+                return (r["baseline"]["ok"] and not r["baseline"]["warnings"]
+                        and info["status"] == ("review" if code else "within_limit")
+                        and info["normal_vias"] == 2 and info["pairs"] == info["counts"][kind] == 1
+                        and info["pairs_below"] == info["rings_below"] == code
+                        and info["rings_at_minimum"] == 2-code
+                        and info["narrowest_ring"]["ring_mil"] == str(5-code)
+                        and sample["same_net"] is True and sample["signed_gap_mil"] == 8-code
+                        and [v["fileLine"] for v in sample["vias"]] == [8, 9])
+
+            case("A60."+label, tool+["via-drills", file]+drill_rules, code, drill_check)
+        case("A60.blind", tool+["via-drills", drills[2]]+drill_rules, 1,
+             lambda r: r["via_drills"]["status"] == "unsupported_via"
+             and r["via_drills"]["unsupported_count"] == 1 and r["via_drills"]["pairs"] == 0
+             and r["via_drills"]["unsupported"][0]["fileLine"] == 10
+             and drill_sources == [(ROOT / f).read_bytes() for f in drills])
 
         for label, file, code in [("detour", "length.epcb2", 1), ("ok", "length-ok.epcb2", 0)]:
             inputs = [data+file, data+"length.json"]

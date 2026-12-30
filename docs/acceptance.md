@@ -22,7 +22,7 @@
 
 ## 扩展验收
 
-`python -B verify.py --extended` 会启用官方 CLI，包含基础 10 次和扩展 154 次调用。[扩展实测 JSON](extended.json) 保存各次调用、退出码和结果，临时输出仅记录文件名。本次检查使用教学源文件，不涉及活动编辑器。下面的命令结果和[分步教程](../examples/native/README.md)可相互核对。
+`python -B verify.py --extended` 会启用官方 CLI，包含基础 10 次和扩展 158 次调用。[扩展实测 JSON](extended.json) 保存各次调用、退出码和结果，临时输出仅记录文件名。本次检查使用教学源文件，不涉及活动编辑器。下面的命令结果和[分步教程](../examples/native/README.md)可相互核对。
 
 | 编号 | 验收目标 | 故障或边界输入 | 对照与实测结果 |
 |---|---|---|---|
@@ -78,5 +78,6 @@
 | A57 | 定位网名中的特殊字符并确认拆网 | [网表](../jlceda-design/assets/selftest/label-sch.json)、[焊盘](../jlceda-design/assets/selftest/label-pads.json)、[引脚表](../jlceda-design/assets/selftest/label-links.csv)、[修正网表](../jlceda-design/assets/selftest/label-fixed.json)、[图解](images/label-audit.svg) | 默认检查退出 0。原理图和 PCB 各有两组近似拼写，分组核对发现 2 个拆分和 8 对失去连接的逻辑脚，三次均退出 1。修正网表字符检查及分组复核均退出 0。四份输入保持不变 |
 | A58 | 原理图与 PCB 外框间距 | [原理图](../jlceda-design/assets/selftest/gap-sheet.json)、[PCB](../jlceda-design/assets/selftest/gap-board.json)、[调整后](../jlceda-design/assets/selftest/gap-fixed.json)、[图解](images/placement-gaps.svg) | 默认无碰撞。图页最近距离 5 个坐标单位，分别用 6 和 5 验证不足与临界值。PCB 的 J1 左边距仅 1 mm，调整后物体间距、禁区间距与边距恰好达到 2、3、2 mm。五次依次退出 0、1、0、1、0，输入不变 |
 | A59 | 导线与文字框留白 | [直连](../jlceda-design/assets/selftest/text-direct.json)、[文字框](../jlceda-design/assets/selftest/text-boxes.json)、[绕线输入](../jlceda-design/assets/selftest/lead.json)、[对照图](images/wire-text.svg) | 直连的接线几何通过。加入文字检查后定位 LED_NOTE 与第 1 段相交。保留两端，生成 5 段折线并复查，笔画边缘到文字框的最小距离恰好 25 mil。四次依次退出 0、1、0、0 |
+| A60 | 同网过孔孔边间距与孔环 | [不足](../jlceda-design/assets/selftest/drill-near.epcb2)、[临界](../jlceda-design/assets/selftest/drill-limit.epcb2)、[含埋孔](../jlceda-design/assets/selftest/via-limit.epcb2)、[图解](images/via-drills.svg) | 线到孔环筛查通过。第 8、9 行同网孔边仅隔 7 mil，第 9 行孔环宽 4 mil。临界样例达到 8 和 5 mil。含埋孔时单列第 10 行并提示复查。依次退出 0、1、0、1，输入不变 |
 
 扩展样例独立于早期的模型自测和视频。工具通过不代表新增目标已在所有模型或实际工程上验证。

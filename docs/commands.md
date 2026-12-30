@@ -15,7 +15,7 @@
 | A6 装配核对 | `python jlceda-design/scripts/check.py assembly examples/led/bom.csv examples/led/cpl.csv --fitted examples/led/fitted.csv` | 退出 0，3 个应装位号，无差异 |
 | A7 单段铜压降 | `python jlceda-design/scripts/calc.py copper --amps 1 --temp-c 60 --section 10.16,0.4064,35` | 退出 0，约 14.25 mV，改前约 22.80 mV |
 
-## 扩展验收 A8–A59
+## 扩展验收 A8–A60
 
 **A8 导线组内断点**　下方第一条命令中，官方校验报告 0 错误，组内检查仍应退出 1。第 5、6 行的端点相差 0.01 英寸。第二条命令复验基准图页，应退出 0。[看坐标与判读方法](../examples/native/README.md)。
 
@@ -424,6 +424,15 @@ python -B jlceda-design/scripts/check.py wires jlceda-design/assets/selftest/tex
 python -B jlceda-design/scripts/check.py wires jlceda-design/assets/selftest/text-direct.json --text-boxes jlceda-design/assets/selftest/text-boxes.json
 python -B jlceda-design/scripts/route.py jlceda-design/assets/selftest/lead.json local-text-wire.json
 python -B jlceda-design/scripts/check.py wires local-text-wire.json --text-boxes jlceda-design/assets/selftest/text-boxes.json
+```
+
+**A60 普通通孔型过孔的钻孔与孔环**　需要专业版 CLI，四条命令只读，依次退出 0、1、0、1。先对同一份 PCB 分别查走线到外环、孔边间距与单侧孔环宽度，再复核临界值和未覆盖的埋孔。见[对照图](images/via-drills.svg)和[报告判读](../jlceda-design/references/layout.md#检查过孔的孔边间距和孔环宽度)。
+
+```powershell
+python -B jlceda-design/scripts/native.py via-spacing jlceda-design/assets/selftest/drill-near.epcb2 --min-via-clearance-mil 9
+python -B jlceda-design/scripts/native.py via-drills jlceda-design/assets/selftest/drill-near.epcb2 --min-drill-gap-mil 8 --min-ring-mil 5
+python -B jlceda-design/scripts/native.py via-drills jlceda-design/assets/selftest/drill-limit.epcb2 --min-drill-gap-mil 8 --min-ring-mil 5
+python -B jlceda-design/scripts/native.py via-drills jlceda-design/assets/selftest/via-limit.epcb2 --min-drill-gap-mil 8 --min-ring-mil 5
 ```
 
 A1–A3 使用独立构造的 .esch2 和 .epcb2 源文件。脚本仅在新文件里生成候选，不回写已打开的工程。电气连通、净距、温升和制造状态需进一步验证。

@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="520" viewBox="0 0 1200 520" role="img" aria-labelledby="title desc">
+<title id="title">同网过孔也要量孔边间距和孔环宽度</title>
+<desc id="desc">两孔名义孔径均为 10 mil。将右孔中心距由 17 增至 18 mil，外径由 18 增至 20 mil。孔边间距由 7 增至 8 mil，右孔单侧孔环由 4 增至 5 mil。</desc>
+<rect width="1200" height="520" fill="#eff4f8"/>
+<g font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" fill="#142e49">
+<text x="34" y="46" font-size="28" font-weight="700">同网过孔也要检查孔边间距和孔环宽度</text>
+<text x="1165" y="45" text-anchor="end" font-size="17" fill="#47637a">A60　/　PCB 普通通孔型过孔　·　单位 mil</text>
+<g transform="translate(0,0)">
+<rect x="32" y="75" width="556" height="381" rx="16" fill="white" stroke="#dae4ec"/>
+<text x="58" y="116" font-size="21" font-weight="700" fill="#af4024">01　两个 GND 过孔，两项各差 1 mil</text>
+<g fill="#f3c68b"><circle cx="205" cy="253" r="100"/><circle cx="375" cy="253" r="90"/></g>
+<g fill="none" stroke="#b47a35" stroke-dasharray="4 3"><circle cx="205" cy="253" r="100"/><circle cx="375" cy="253" r="90"/></g>
+<g fill="white" stroke="#75512d" stroke-width="1.2"><circle cx="205" cy="253" r="50"/><circle cx="375" cy="253" r="50"/></g>
+<g font-size="16" text-anchor="middle" fill="#75512d"><text x="205" y="191">第 8 行</text><text x="375" y="191">第 9 行</text></g>
+<g font-size="17" text-anchor="middle" fill="#254663"><text x="205" y="259">孔径 10</text><text x="375" y="259">孔径 10</text></g>
+<path d="M255 253 H325 M255 246 V260 M325 246 V260 M425 253 H465 M425 246 V260 M465 246 V260" stroke="#af4024" stroke-width="2.4"/>
+<g fill="#af4024" font-size="20" text-anchor="middle" font-weight="700"><text x="290.0" y="241">7</text><text x="445.0" y="241">4</text></g>
+<g font-size="16" text-anchor="middle" fill="#75512d"><text x="205" y="332">外径 20</text><text x="375" y="332">外径 18</text></g>
+<text x="78" y="391" font-size="18" fill="#af4024" font-weight="600">孔边间距　17 − 5 − 5 = 7 mil</text>
+<text x="78" y="427" font-size="18" fill="#af4024" font-weight="600">右侧孔环　(18 − 10) ÷ 2 = 4 mil</text>
+</g>
+<g transform="translate(580,0)">
+<rect x="32" y="75" width="556" height="381" rx="16" fill="white" stroke="#dae4ec"/>
+<text x="58" y="116" font-size="21" font-weight="700" fill="#087664">02　两项恰好达到样例下限</text>
+<g fill="#f3c68b"><circle cx="205" cy="253" r="100"/><circle cx="385" cy="253" r="100"/></g>
+<g fill="none" stroke="#b47a35" stroke-dasharray="4 3"><circle cx="205" cy="253" r="100"/><circle cx="385" cy="253" r="100"/></g>
+<g fill="white" stroke="#75512d" stroke-width="1.2"><circle cx="205" cy="253" r="50"/><circle cx="385" cy="253" r="50"/></g>
+<g font-size="16" text-anchor="middle" fill="#75512d"><text x="205" y="191">第 8 行</text><text x="385" y="191">第 9 行</text></g>
+<g font-size="17" text-anchor="middle" fill="#254663"><text x="205" y="259">孔径 10</text><text x="385" y="259">孔径 10</text></g>
+<path d="M255 253 H335 M255 246 V260 M335 246 V260 M435 253 H485 M435 246 V260 M485 246 V260" stroke="#087664" stroke-width="2.4"/>
+<g fill="#087664" font-size="20" text-anchor="middle" font-weight="700"><text x="295.0" y="241">8</text><text x="460.0" y="241">5</text></g>
+<g font-size="16" text-anchor="middle" fill="#75512d"><text x="205" y="332">外径 20</text><text x="385" y="332">外径 20</text></g>
+<text x="78" y="391" font-size="18" fill="#087664" font-weight="600">孔边间距　18 − 5 − 5 = 8 mil</text>
+<text x="78" y="427" font-size="18" fill="#087664" font-weight="600">右侧孔环　(20 − 10) ÷ 2 = 5 mil</text>
+</g>
+<text x="35" y="493" font-size="16" fill="#465f77">橙色为同网铜，白色为钻孔　·　按名义尺寸等比例绘制　·　教学下限为孔边 8 mil、孔环 5 mil，实际按板厂和项目要求核对</text>
+</g></svg>

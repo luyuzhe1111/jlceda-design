@@ -78,6 +78,34 @@ python -B scripts/native.py via-spacing assets/selftest/via-limit.epcb2 --min-vi
 3. `below` 非零、层对未解析、外层对象网名为空或任一板无可比对象时退出 1。多个问题可能同时存在，逐项核对 `unresolved_count`、`unnamed_lines` 和 `unnamed_outer_vias`。仅 `within_limit` 退出 0。数据错误、非正下限或横向候选超过 50 万对时退出 2。先处理官方校验错误和告警。
 4. 该命令使用一次指定的统一下限。按网络类别、实际孔环和特殊规则复核，尤其注意钻孔公差、非圆铜形、焊盘、圆弧、铺铜、内层、孔间距和回流路径。修改后按层重新确认连接，重铺并运行整板 DRC。
 
+## 检查过孔的孔边间距和孔环宽度
+
+地孔阵列、散热过孔或回流过孔靠得很近时，先核对原理图的地网划分与 PCB 实际网名。检查[走线到过孔外环](#检查外层走线到过孔外环的净距)后，另查钻孔间距和单侧孔环。两个孔即使同网也要核对钻孔间距。
+
+**先确认尺寸定义**　向板厂核实当前工艺对钻孔、成品孔、孔边间距、孔环和公差的定义。命令按快照中的名义 `holeDiameter`、`viaDiameter` 计算，同心圆模型不补偿钻偏、镀铜和蚀刻。以下 9、8、5 mil 都是教学值，实际下限取自本项目和适用工艺。参数均须为正数，以 mil 为单位。
+
+在含 SKILL.md 的目录运行，需专业版 CLI。命令只读，先看官方校验结果。
+
+```powershell
+python -B scripts/native.py via-spacing assets/selftest/drill-near.epcb2 --min-via-clearance-mil 9
+python -B scripts/native.py via-drills assets/selftest/drill-near.epcb2 --min-drill-gap-mil 8 --min-ring-mil 5
+python -B scripts/native.py via-drills assets/selftest/drill-limit.epcb2 --min-drill-gap-mil 8 --min-ring-mil 5
+python -B scripts/native.py via-drills assets/selftest/via-limit.epcb2 --min-drill-gap-mil 8 --min-ring-mil 5
+```
+
+| 样例 | 核对结果 |
+|---|---|
+| [两个 GND 过孔](../assets/selftest/drill-near.epcb2) | 第 1 条比较电源走线和两个孔的外环，最小铜距 9 mil，退出 0。第 2 条按同一文件第 8、9 行比较孔边，中心距 17 减去两个 5 mil 半径，只剩 7 mil。第 9 行单侧孔环宽 (18 − 10) ÷ 2 = 4 mil。两项均不足，退出 1 |
+| [临界例](../assets/selftest/drill-limit.epcb2) | 第 9 行中心 x 从 317 改为 318，外径从 18 增至 20。孔边间距达到 8 mil，两个孔环均为 5 mil，退出 0。两文件为独立教学输入 |
+| [含埋孔的例子](../assets/selftest/via-limit.epcb2) | 第 10 行是 BLIND 类型且仅涉及内层，列在 `unsupported`。仅余一个普通通孔型过孔，无法比较孔对，退出 1 |
+
+**报告判读**
+
+1. 在 `via_drills` 中看 `normal_vias`、`pairs` 和 `boards_without_pairs`。同一 PCB 中的普通圆形 NORMAL 过孔两两比较，每对仅计一次。网名为空也比较，`same_net` 为 `null`。不同 PCB 不互查。
+2. `pairs_below` 合计孔相叠、相切和留有间隙但不足的孔对。`counts.at_minimum` 单列等于下限的孔对。`samples` 每类给出最多 10 对，按对象 ID、`fileLine` 和孔心坐标定位。`signed_gap_mil` 是孔心距减去两个孔半径，负值表示名义孔相叠。显示最多六位小数，判定按精确距离平方。
+3. `rings_below` 统计孔环过窄的过孔，`ring_samples` 最多给出 10 个。`narrowest_ring` 标出最窄的一例，`rings_at_minimum` 统计恰好达标的数量。尺寸可能显示为分数字符串。
+4. 仅 `within_limit` 退出 0。有不足、非 NORMAL 过孔或任一板没有可比孔对时退出 1，查看全部计数。输入或执行错误、横向候选超过 50 万对时退出 2。该命令不覆盖焊盘孔、安装孔、槽、背钻、盲埋孔层对或过孔间铜距。调整后重新核对回流和相邻铜，运行整板 DRC，并在[制造包](release.md)中叠加实际钻孔图完成 DFM 核查。
+
 ## 生成单个直角的倒角副本
 
 适合原生简化走线样例和独立复验。先查[转角检查](#复查外层走线转角)的 `right` 样本，结合原理图、图板版本和网络用途核实改线范围。原理图的正交接线不参与此项。电脑有专业版 CLI 时从技能目录试跑，文件名须未占用。

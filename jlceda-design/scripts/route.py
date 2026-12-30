@@ -53,7 +53,10 @@ def parse(job, *, tee=False):
 
     terminals, directions, blocks = [], [], []
     for pin in job["pins"]:
-        fields(pin, "id net x y side")
+        fields(pin, "id net x y side lead" if isinstance(pin, dict) and "lead" in pin else "id net x y side")
+        lead = pin.get("lead", step)
+        require(type(lead) is int and lead > 0 and lead % step == 0,
+                "lead 须为栅格步长的正整数倍，单位与坐标一致")
         x, y, side, net = pin["x"], pin["y"], pin["side"], pin["net"]
         require(isinstance(side, str) and side in sides, "先核实实际引脚出线边")
         require(isinstance(net, str) and net and net == net.strip(), "网名不明确")
@@ -72,10 +75,42 @@ def parse(job, *, tee=False):
     return terminals, directions, blocks
 
 
-def search(bounds, step, blocks, start, goal, outward, finish, *, edge_clear=None, trunk=None):
+def lead_rules(job, directions):
+    """Reserve the grid points strictly inside each straight pin exit."""
+    x0, y0, x1, y1 = job["bounds"]
+    step = job["grid"]
+    rules = []
+    for pin, (dx, dy) in zip(job["pins"], directions):
+        length = pin.get("lead", step)
+        x, y = pin["x"], pin["y"]
+        if not (x0 <= x+length*dx <= x1 and y0 <= y+length*dy <= y1):
+            return None
+        rules.append({(x+dx*i, y+dy*i) for i in range(step, length, step)})
+    return rules
+
+
+def lead_report(job, paths):
+    if not any("lead" in pin for pin in job["pins"]):
+        return {}
+    entries = []
+    ends = [paths[0][:2], paths[1 if len(paths) == 3 else 0][-2:][::-1]]
+    if len(paths) == 3:
+        ends.append(paths[2][:2])
+    for pin, (start, turn) in zip(job["pins"], ends):
+        actual = abs(turn[0]-start[0]) + abs(turn[1]-start[1])
+        minimum = pin.get("lead", job["grid"])
+        require(actual >= minimum, "引脚直出长度不足")
+        entries.append(dict(id=pin["id"], minimum=minimum, actual=actual))
+    return dict(leads=entries)
+
+
+def search(bounds, step, blocks, start, goal, outward, finish, *, edge_clear=None, trunk=None,
+           leave=frozenset(), enter=frozenset()):
     """Use A* for a fixed goal and Dijkstra for first contact with a fixed trunk."""
     x0, y0, x1, y1 = bounds
     arrival = (-finish[0], -finish[1]) if trunk is None else None
+    if goal in leave or start in enter:
+        return None
 
     @lru_cache(maxsize=200000)
     def free(low, high):
@@ -110,13 +145,18 @@ def search(bounds, step, blocks, start, goal, outward, finish, *, edge_clear=Non
             nxt = point[0]+dx*step, point[1]+dy*step
             if not (x0 <= nxt[0] <= x1 and y0 <= nxt[1] <= y1) or nxt == start:
                 continue
+            # A side approach cannot enter a reserved run. Turns at the far boundary are OK.
+            if (point in leave or nxt in leave) and direction != outward:
+                continue
+            if (point in enter or nxt in enter) and direction != arrival:
+                continue
             if trunk is None:
                 if nxt == goal and direction != arrival:
                     continue
             elif nxt in trunk:
                 # Stop on first contact. Disallow pins, corners and parallel approaches.
                 target = trunk[nxt]
-                if target is None or direction[target[1]] != 0:
+                if target is None or nxt in leave or direction[target[1]] != 0:
                     continue
             # Test the whole closed edge, including sub-grid obstacles and touches.
             if not free(min(point, nxt), max(point, nxt)):
@@ -133,8 +173,12 @@ def search(bounds, step, blocks, start, goal, outward, finish, *, edge_clear=Non
 
 def plan(job, *, edge_clear=None):
     pins, directions, blocks = parse(job)
+    rules = lead_rules(job, directions)
+    if rules is None:
+        return None
     result = search(job["bounds"], job["grid"], blocks,
-                    tuple(pins[0]["at"]), tuple(pins[1]["at"]), *directions, edge_clear=edge_clear)
+                    tuple(pins[0]["at"]), tuple(pins[1]["at"]), *directions, edge_clear=edge_clear,
+                    leave=rules[0], enter=rules[1])
     if result is None:
         return None
     points, length, bends = result
@@ -144,7 +188,7 @@ def plan(job, *, edge_clear=None):
     wire = dict(id=name, net=pins[0]["net"], points=[list(p) for p in points])
     draft = dict(terminals=pins, wires=[wire], source_line=[v for p in points for v in p],
                  length=length, bends=bends, y_axis=job["y_axis"], grid=job["grid"],
-                 margin=job["margin"], obstacles=len(blocks))
+                 margin=job["margin"], obstacles=len(blocks), **lead_report(job, [wire["points"]]))
     return checked(draft)
 
 
@@ -161,8 +205,15 @@ def plan_tee(job, *, edge_clear=None):
     pins, directions, blocks = parse(job, tee=True)
     a, b, c = (tuple(pin["at"]) for pin in pins)
     bounds, step = job["bounds"], job["grid"]
-    # Reserve the third pin as a closed point obstacle during trunk selection.
-    main = search(bounds, step, blocks + [(*c, *c)], a, b, *directions[:2], edge_clear=edge_clear)
+    rules = lead_rules(job, directions)
+    if rules is None:
+        return None
+    # The trunk may meet the branch exactly at its minimum, never earlier.
+    distance = job["pins"][2].get("lead", step) - step
+    tip = tuple(x + d*distance for x, d in zip(c, directions[2]))
+    reserve = (*min(c, tip), *max(c, tip))
+    main = search(bounds, step, blocks + [reserve], a, b, *directions[:2], edge_clear=edge_clear,
+                  leave=rules[0], enter=rules[1])
     if main is None:
         return None
     points, length, bends = main
@@ -174,10 +225,11 @@ def plan_tee(job, *, edge_clear=None):
         stride = step if q[axis] > p[axis] else -step
         for n in range(p[axis]+stride, q[axis], stride):
             xy = (n, p[1]) if axis == 0 else (p[0], n)
-            trunk[xy] = i, axis
+            trunk[xy] = None if xy in rules[0] or xy in rules[1] else (i, axis)
     if len(trunk) == len(points):
         return None
-    branch = search(bounds, step, blocks, c, None, directions[2], None, trunk=trunk, edge_clear=edge_clear)
+    branch = search(bounds, step, blocks, c, None, directions[2], None, trunk=trunk, edge_clear=edge_clear,
+                    leave=rules[2])
     if branch is None:
         return None
     tail, extra, turns = branch
@@ -196,7 +248,7 @@ def plan_tee(job, *, edge_clear=None):
                         source_lines=[[v for point in path for v in point] for path in paths],
                         length=length+extra, trunk_length=length, branch_length=extra,
                         bends=bends+turns, y_axis=job["y_axis"], grid=step,
-                        margin=job["margin"], obstacles=len(blocks)))
+                        margin=job["margin"], obstacles=len(blocks), **lead_report(job, paths)))
 
 
 def main():
@@ -222,6 +274,8 @@ def main():
             out.write(encoded)
         summary = dict(status="planned", length=draft["length"], bends=draft["bends"],
                        segments=sum(len(w["points"])-1 for w in draft["wires"]), obstacles=draft["obstacles"])
+        if "leads" in draft:
+            summary["leads"] = draft["leads"]
         if args.tee:
             summary.update(junction=draft["junction"], trunk_length=draft["trunk_length"],
                            branch_length=draft["branch_length"])

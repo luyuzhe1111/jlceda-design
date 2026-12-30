@@ -450,6 +450,8 @@ def reroute_plan(data, request, *, avoid_lines=False, tee=False):
     segments = [wire_groups.endpoints(b) for _, h, b in readback.values()
                 if h["type"] == "LINE" and b["lineGroup"] == group]
     require(segments == [(tuple(a), tuple(b)) for a, b in edges], "生成后的折点与计划不符")
+    if "leads" in draft:
+        extra["leads"] = draft["leads"]
     if tee:
         extra["tee"] = wire_groups.tee_readback(readback, doc, group, pins, draft["junction"])
         extra["tee"].update(third=pins[2], trunk_length=draft["trunk_length"],

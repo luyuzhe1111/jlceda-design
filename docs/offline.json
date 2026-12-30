@@ -1,5 +1,5 @@
 {
-  "started": "2026-12-30T00:55:23.911632+00:00",
+  "started": "2026-12-30T01:54:09.739128+00:00",
   "python": "3.13.9",
   "platform": "Windows",
   "cli": null,
@@ -881,7 +881,7 @@
         "status": "passed",
         "scope": "offline_samples_only",
         "package": {
-          "files": 127
+          "files": 130
         },
         "schematic": {
           "length": 36,
@@ -4379,6 +4379,77 @@
         "differences_count": 0,
         "match": true,
         "mode": "polarity"
+      }
+    },
+    {
+      "case": "A54.plan",
+      "command": [
+        "python",
+        "-B",
+        "jlceda-design/scripts/route.py",
+        "jlceda-design/assets/selftest/lead.json",
+        "local-lead.json"
+      ],
+      "expected_exit": 0,
+      "actual_exit": 0,
+      "passed": true,
+      "result": {
+        "status": "planned",
+        "length": 32,
+        "bends": 4,
+        "segments": 5,
+        "obstacles": 3,
+        "leads": [
+          {
+            "id": "R1.2",
+            "minimum": 4,
+            "actual": 4
+          },
+          {
+            "id": "D1.2",
+            "minimum": 4,
+            "actual": 4
+          }
+        ]
+      }
+    },
+    {
+      "case": "A54.check",
+      "command": [
+        "python",
+        "-B",
+        "jlceda-design/scripts/check.py",
+        "wires",
+        "local-lead.json"
+      ],
+      "expected_exit": 0,
+      "actual_exit": 0,
+      "passed": true,
+      "result": {
+        "terminal_count": 2,
+        "orthogonal_segments": 5,
+        "separate_groups_by_net_count": 0,
+        "geometry_ok": true,
+        "errors_count": 0,
+        "crossings_without_junction_count": 0,
+        "mode": "wires"
+      }
+    },
+    {
+      "case": "A54.blocked",
+      "command": [
+        "python",
+        "-B",
+        "jlceda-design/scripts/route.py",
+        "jlceda-design/assets/selftest/lead-blocked.json",
+        "local-lead-blocked.json"
+      ],
+      "expected_exit": 1,
+      "actual_exit": 1,
+      "passed": true,
+      "result": {
+        "status": "no_path",
+        "reason": "当前窗口、出线方向和避障条件下无路可走"
       }
     }
   ]

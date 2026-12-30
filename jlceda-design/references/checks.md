@@ -58,6 +58,32 @@ python scripts/check.py wires plan.json
 - 搜索先取最短路径，再在等长方案中减少转弯。成功退出 0，仅新建 JSON。例中长度 32、4 弯。无路退出 1，检查出线方向及窗口。输入错误或写入时文件已存在则退出 2。先确认生成成功，再运行几何检查，避免读到旧文件。总线、多网及 PCB 布线另行处理。现有单段 WIRE 需另存避障改线副本时，见[原生图页重排](revision.md#在图页副本中重排直线)。
 - `source_line` 是扁平的折点坐标数组。获准写图时，按[客户端流程](cli.md)复核版本、图页和现场障碍，核对本机 `SCH_SourcePrimitiveWire.add` 签名。另给 `projectId`、`schematicName`、`pageName`，把坐标数组传给 `line`。核对 `net` 和自动大写行为。端点要精确重合，不依赖自动吸附或自动拆段。写入返回 `ok` 后，用 `SCH_Document.waitForAllDocsConsistent` 和 `waitForPersistReady` 确认同步及持久化状态，再重开查画面、逐脚网表与原生检查。转板后再做三方核对及 PCB DRC。
 
+## 按引脚预留直出距离
+
+先从旋转、镜像后的引脚端点和 `side` 确认实际出线方向。若需要在密脚附近留出一段直线，再转弯或分支，可为 `pins` 数组中的任一引脚设置 `lead`。例如 `{"id":"D1.2","net":"LED_A","x":70,"y":40,"side":"left","lead":4}`。坐标与长度同单位，`grid=2` 时 4 表示两个栅格。只接受步长的正整数倍，未指定的脚沿用一格。实际值可更长。
+
+- 两脚布线从每个引脚向外量到第一次转弯，直连时量到另一端。三脚 T 接还要在第一个分支处停止计量。主线的直出区内部不得挂支线，边界允许接入。第三脚也会预留自己的直出区。主线仍先于支线规划，无解时应核实端点顺序和窗口。
+- `lead` 控制直线长度，`margin` 控制避障框外扩。引脚旁的文字、邻脚和本体要另列为障碍，保留区不会自动从图像识别。设置直出距离不能覆盖避障要求。不要把原理图上的直出数值当成 PCB 扇出或电气间距规则。
+
+在技能目录运行，输出使用未占用的文件名。前三条只用 Python，后三条需要嘉立创专业版 CLI。
+
+```powershell
+python -B scripts/route.py assets/selftest/lead.json local-lead.json
+python -B scripts/check.py wires local-lead.json
+python -B scripts/route.py assets/selftest/lead-blocked.json local-lead-blocked.json
+python -B scripts/native.py reroute-wire assets/selftest/neighbor.esch2 assets/selftest/lead-order.json local-lead.esch2 --avoid-lines
+python -B scripts/native.py audit-route assets/selftest/neighbor.esch2 assets/selftest/lead-order.json local-lead.esch2 --avoid-lines
+python -B scripts/native.py wire-groups local-lead.esch2 --contacts
+```
+
+| 输入 | 应看到的结果 |
+|---|---|
+| [两端各留 4](../assets/selftest/lead.json) | 离线候选在 y=46 上方绕行，长度 32。查看 `leads`，每个脚的 `minimum` 与 `actual` 均为 4。独立检查共五个正交段 |
+| [右端要求 6](../assets/selftest/lead-blocked.json) | D1.2 向左直出到 x=64 时触及外扩后的障碍。退出 1，返回 `no_path`，不生成文件 |
+| [原生修订单](../assets/selftest/lead-order.json) | 图页中 GND 占据上方通道，使用 `--avoid-lines` 后改走 y=32。读回 `reroute.leads` 和折点，长度 36，原有端点、地线和网名保持不变 |
+
+离线规划只知道输入列出的障碍，不能直接照搬到有其他导线的图页。原生副本仍须按[图页重排](revision.md#在图页副本中重排直线)核对符号、网标、ERC 和转板网表。此处使用教学快照，无实际器件或整板验证。
+
 ## 三脚同网 T 接
 
 同页新增测试点或引出一条支线时，沿用两脚方案的格式，`pins` 恰有三个不同端点，网名完全相同。先核实电路允许该分支。高速信号要另核支线长度、测量负载和回流。以下命令在含 SKILL.md 的目录运行。

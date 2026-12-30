@@ -1,5 +1,5 @@
 {
-  "started": "2026-12-30T00:55:30.251404+00:00",
+  "started": "2026-12-30T01:54:16.143421+00:00",
   "python": "3.13.9",
   "platform": "Windows",
   "cli": "JLCEDA Pro 4.1.140.8cc86230",
@@ -881,7 +881,7 @@
         "status": "passed",
         "scope": "offline_samples_only",
         "package": {
-          "files": 127
+          "files": 130
         },
         "schematic": {
           "length": 36,
@@ -4382,6 +4382,77 @@
       }
     },
     {
+      "case": "A54.plan",
+      "command": [
+        "python",
+        "-B",
+        "jlceda-design/scripts/route.py",
+        "jlceda-design/assets/selftest/lead.json",
+        "local-lead.json"
+      ],
+      "expected_exit": 0,
+      "actual_exit": 0,
+      "passed": true,
+      "result": {
+        "status": "planned",
+        "length": 32,
+        "bends": 4,
+        "segments": 5,
+        "obstacles": 3,
+        "leads": [
+          {
+            "id": "R1.2",
+            "minimum": 4,
+            "actual": 4
+          },
+          {
+            "id": "D1.2",
+            "minimum": 4,
+            "actual": 4
+          }
+        ]
+      }
+    },
+    {
+      "case": "A54.check",
+      "command": [
+        "python",
+        "-B",
+        "jlceda-design/scripts/check.py",
+        "wires",
+        "local-lead.json"
+      ],
+      "expected_exit": 0,
+      "actual_exit": 0,
+      "passed": true,
+      "result": {
+        "terminal_count": 2,
+        "orthogonal_segments": 5,
+        "separate_groups_by_net_count": 0,
+        "geometry_ok": true,
+        "errors_count": 0,
+        "crossings_without_junction_count": 0,
+        "mode": "wires"
+      }
+    },
+    {
+      "case": "A54.blocked",
+      "command": [
+        "python",
+        "-B",
+        "jlceda-design/scripts/route.py",
+        "jlceda-design/assets/selftest/lead-blocked.json",
+        "local-lead-blocked.json"
+      ],
+      "expected_exit": 1,
+      "actual_exit": 1,
+      "passed": true,
+      "result": {
+        "status": "no_path",
+        "reason": "当前窗口、出线方向和避障条件下无路可走"
+      }
+    },
+    {
       "case": "A1.bad",
       "command": [
         "python",
@@ -5239,6 +5310,329 @@
       "result": {
         "mode": "wire-groups",
         "source": "local-detour.esch2",
+        "baseline": {
+          "ok": true,
+          "records": 13,
+          "errors": 0,
+          "warnings": 0,
+          "info": 1,
+          "problems": [
+            {
+              "severity": "info",
+              "code": "REF_UNVERIFIABLE",
+              "fileLine": 2,
+              "field": "schematic",
+              "id": "META"
+            }
+          ]
+        },
+        "wire_groups": {
+          "scope": "explicit endpoints within each WIRE/BUS only",
+          "unit": "0.01 inch",
+          "yAxisDirection": "up",
+          "pages": 1,
+          "groups": 2,
+          "segments": 6,
+          "issues_count": 0,
+          "issues": [],
+          "status": "connected"
+        },
+        "contacts": {
+          "scope": "same-page WIRE geometry only; NET attributes are hints",
+          "unit": "0.01 inch",
+          "yAxisDirection": "up",
+          "segments": 6,
+          "skipped_bus": 0,
+          "skipped_zero": 0,
+          "review_count": 0,
+          "review": [],
+          "crossing_count": 0,
+          "crossings": [],
+          "status": "clear"
+        }
+      }
+    },
+    {
+      "case": "A54.write",
+      "command": [
+        "python",
+        "-B",
+        "jlceda-design/scripts/native.py",
+        "reroute-wire",
+        "jlceda-design/assets/selftest/neighbor.esch2",
+        "jlceda-design/assets/selftest/lead-order.json",
+        "local-lead.esch2",
+        "--avoid-lines"
+      ],
+      "expected_exit": 0,
+      "actual_exit": 0,
+      "passed": true,
+      "result": {
+        "mode": "reroute-wire",
+        "source": "neighbor.esch2",
+        "baseline": {
+          "ok": true,
+          "records": 9,
+          "errors": 0,
+          "warnings": 0,
+          "info": 1,
+          "problems": [
+            {
+              "severity": "info",
+              "code": "REF_UNVERIFIABLE",
+              "fileLine": 2,
+              "field": "schematic",
+              "id": "META"
+            }
+          ]
+        },
+        "reroute": {
+          "document": "abcdef0123456789",
+          "group": "a000000000000001",
+          "id": "a000000000000003",
+          "net": "LED_A",
+          "fileLine": 5,
+          "segments": 5,
+          "length": 36,
+          "bends": 4,
+          "neighbors": 1,
+          "added": 4,
+          "endpoints": [
+            [
+              50,
+              40
+            ],
+            [
+              70,
+              40
+            ]
+          ],
+          "line_avoidance": {
+            "margin": 1,
+            "considered": 1,
+            "closest": {
+              "fileLine": 8,
+              "distance": 7.810249675906654
+            },
+            "points": [
+              [
+                50,
+                40
+              ],
+              [
+                54,
+                40
+              ],
+              [
+                54,
+                32
+              ],
+              [
+                66,
+                32
+              ],
+              [
+                66,
+                40
+              ],
+              [
+                70,
+                40
+              ]
+            ]
+          },
+          "leads": [
+            {
+              "id": "R1.2",
+              "minimum": 4,
+              "actual": 4
+            },
+            {
+              "id": "D1.2",
+              "minimum": 4,
+              "actual": 4
+            }
+          ]
+        },
+        "candidate": {
+          "ok": true,
+          "records": 13,
+          "errors": 0,
+          "warnings": 0,
+          "info": 1,
+          "problems": [
+            {
+              "severity": "info",
+              "code": "REF_UNVERIFIABLE",
+              "fileLine": 2,
+              "field": "schematic",
+              "id": "META"
+            }
+          ]
+        },
+        "candidate_groups": {
+          "scope": "explicit endpoints within each WIRE/BUS only",
+          "unit": "0.01 inch",
+          "yAxisDirection": "up",
+          "pages": 1,
+          "groups": 2,
+          "segments": 6,
+          "issues_count": 0,
+          "issues": [],
+          "status": "connected"
+        },
+        "exact": true,
+        "created": "local-lead.esch2"
+      }
+    },
+    {
+      "case": "A54.audit",
+      "command": [
+        "python",
+        "-B",
+        "jlceda-design/scripts/native.py",
+        "audit-route",
+        "jlceda-design/assets/selftest/neighbor.esch2",
+        "jlceda-design/assets/selftest/lead-order.json",
+        "local-lead.esch2",
+        "--avoid-lines"
+      ],
+      "expected_exit": 0,
+      "actual_exit": 0,
+      "passed": true,
+      "result": {
+        "mode": "audit-route",
+        "source": "neighbor.esch2",
+        "baseline": {
+          "ok": true,
+          "records": 9,
+          "errors": 0,
+          "warnings": 0,
+          "info": 1,
+          "problems": [
+            {
+              "severity": "info",
+              "code": "REF_UNVERIFIABLE",
+              "fileLine": 2,
+              "field": "schematic",
+              "id": "META"
+            }
+          ]
+        },
+        "reroute": {
+          "document": "abcdef0123456789",
+          "group": "a000000000000001",
+          "id": "a000000000000003",
+          "net": "LED_A",
+          "fileLine": 5,
+          "segments": 5,
+          "length": 36,
+          "bends": 4,
+          "neighbors": 1,
+          "added": 4,
+          "endpoints": [
+            [
+              50,
+              40
+            ],
+            [
+              70,
+              40
+            ]
+          ],
+          "line_avoidance": {
+            "margin": 1,
+            "considered": 1,
+            "closest": {
+              "fileLine": 8,
+              "distance": 7.810249675906654
+            },
+            "points": [
+              [
+                50,
+                40
+              ],
+              [
+                54,
+                40
+              ],
+              [
+                54,
+                32
+              ],
+              [
+                66,
+                32
+              ],
+              [
+                66,
+                40
+              ],
+              [
+                70,
+                40
+              ]
+            ]
+          },
+          "leads": [
+            {
+              "id": "R1.2",
+              "minimum": 4,
+              "actual": 4
+            },
+            {
+              "id": "D1.2",
+              "minimum": 4,
+              "actual": 4
+            }
+          ]
+        },
+        "candidate": {
+          "ok": true,
+          "records": 13,
+          "errors": 0,
+          "warnings": 0,
+          "info": 1,
+          "problems": [
+            {
+              "severity": "info",
+              "code": "REF_UNVERIFIABLE",
+              "fileLine": 2,
+              "field": "schematic",
+              "id": "META"
+            }
+          ]
+        },
+        "candidate_groups": {
+          "scope": "explicit endpoints within each WIRE/BUS only",
+          "unit": "0.01 inch",
+          "yAxisDirection": "up",
+          "pages": 1,
+          "groups": 2,
+          "segments": 6,
+          "issues_count": 0,
+          "issues": [],
+          "status": "connected"
+        },
+        "exact": true
+      }
+    },
+    {
+      "case": "A54.contacts",
+      "command": [
+        "python",
+        "-B",
+        "jlceda-design/scripts/native.py",
+        "wire-groups",
+        "local-lead.esch2",
+        "--contacts"
+      ],
+      "expected_exit": 0,
+      "actual_exit": 0,
+      "passed": true,
+      "result": {
+        "mode": "wire-groups",
+        "source": "local-lead.esch2",
         "baseline": {
           "ok": true,
           "records": 13,

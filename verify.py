@@ -134,7 +134,7 @@ def verify(cli, log, extended=False):
              and all(r["differences_sample"][0][k] is None for k in ("expected", "schematic", "pcb")))
         case("A24.install", [S+"selftest.py", "--json"], 0,
              lambda r: r["status"] == "passed" and r["scope"] == "offline_samples_only"
-             and r["package"]["files"] >= 127
+             and r["package"]["files"] >= 130
              and r["schematic"] == dict(length=36, bends=4, crossings=0)
              and r["handoff"] == dict(ref="D1", pin="2", type="shared_deviation",
                                        expected="LED_A", schematic="GND", pcb="GND")
@@ -551,6 +551,21 @@ def verify(cli, log, extended=False):
 
             case("A51."+label, [S+"check.py", "polarity", *inputs[:3], "--series", inputs[3]],
                  int(label != "ok"), coupled)
+        with tempfile.TemporaryDirectory() as tmp:
+            output = Path(tmp) / "local-lead.json"
+            required = [dict(id=x, minimum=4, actual=4) for x in ("R1.2", "D1.2")]
+            case("A54.plan", [S+"route.py", data+"lead.json", str(output)], 0,
+                 lambda r: r["leads"] == required and r["bends"] == 4 and r["length"] == 32
+                 and json.loads(output.read_bytes())["source_line"] == [50,40,54,40,54,46,66,46,66,40,70,40])
+            log[-1]["command"][-1] = output.name
+            case("A54.check", [S+"check.py", "wires", str(output)], 0,
+                 lambda r: r["geometry_ok"] and r["orthogonal_segments"] == 5
+                 and not r["crossings_without_junction_count"] and not r["separate_groups_by_net_count"])
+            log[-1]["command"][-1] = output.name
+            blocked = Path(tmp) / "local-lead-blocked.json"
+            case("A54.blocked", [S+"route.py", data+"lead-blocked.json", str(blocked)], 1,
+                 lambda r: r["status"] == "no_path" and not blocked.exists())
+            log[-1]["command"][-1] = blocked.name
     if not cli:
         print("SKIP native CLI cases (add --cli or --extended to run JLCEDA Pro)")
         return
@@ -640,6 +655,24 @@ def verify(cli, log, extended=False):
              lambda r: r["wire_groups"]["groups"] == 2 and r["contacts"]["segments"] == 6
              and r["contacts"]["crossing_count"] == r["contacts"]["review_count"] == 0)
         log[-1]["command"][-2] = detour.name
+
+        lead_page = Path(tmp) / "local-lead.esch2"
+        lead_order = data+"lead-order.json"
+        source_page = data+"neighbor.esch2"
+        page_bytes = (ROOT / source_page).read_bytes()
+        for label, action in [("write", "reroute-wire"), ("audit", "audit-route")]:
+            case("A54."+label, tool+[action, source_page, lead_order, str(lead_page), "--avoid-lines"], 0,
+                 lambda r: r["exact"] and r["candidate"]["ok"] and not r["candidate"]["warnings"]
+                 and r["reroute"]["leads"] == required and r["reroute"]["length"] == 36
+                 and r["reroute"]["line_avoidance"]["points"] == [[50,40],[54,40],[54,32],[66,32],[66,40],[70,40]]
+                 and r["candidate_groups"]["status"] == "connected"
+                 and lead_page.read_bytes().splitlines()[5:9] == page_bytes.splitlines()[5:9]
+                 and (ROOT / source_page).read_bytes() == page_bytes)
+            log[-1]["command"][-2] = lead_page.name
+        case("A54.contacts", tool+["wire-groups", str(lead_page), "--contacts"], 0,
+             lambda r: r["contacts"]["segments"] == 6 and r["contacts"]["review_count"] == 0
+             and r["contacts"]["crossing_count"] == 0)
+        log[-1]["command"][-2] = lead_page.name
 
         tee_src, tee_order = N+"tee-neighbor.esch2", N+"tee-order.json"
         tee_page = Path(tmp) / "local-tee.esch2"

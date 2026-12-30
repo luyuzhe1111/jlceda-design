@@ -1,0 +1,100 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="520" viewBox="0 0 1200 520" role="img" aria-labelledby="title desc">
+<title id="title">原理图两端直出与邻线避障</title>
+<desc id="desc">离线方案从保留区上方经过，图页中有地线，读取原生导线后从下方绕行。两端直线均为两个栅格。</desc>
+<style>text{font-family:"Microsoft YaHei","Noto Sans CJK SC",sans-serif} .mono{font-family:Consolas,monospace;font-weight:700}</style>
+<rect width="1200" height="520" fill="#eff4f8"/>
+<text x="34" y="48" fill="#183650" font-size="30" text-anchor="start" font-weight="700">先直出两格，再绕开原理图中的地线</text>
+<text x="1160" y="46" fill="#486481" font-size="19" text-anchor="end" class="mono">A54   /   LED_A   ·   GRID 2</text>
+<text x="36" y="82" fill="#465e72" font-size="18" text-anchor="start" >每端指定最短直出距离 4，栅格步长 2。橙色虚框为外扩后的保留区，绿色线段为引脚直出段。</text>
+<g transform="translate(30 106)"><rect width="560" height="350" fill="#fff" rx="16"/>
+<text x="22" y="37" fill="#183650" font-size="21" text-anchor="start" font-weight="700">离线规划    仅考虑输入框</text>
+<text x="531" y="37" fill="#486481" font-size="18" text-anchor="end" >长 32</text>
+<path d="M84 60V300" stroke="#e4ebf2"/>
+<path d="M112 60V300" stroke="#e4ebf2"/>
+<path d="M140 60V300" stroke="#e4ebf2"/>
+<path d="M168 60V300" stroke="#e4ebf2"/>
+<path d="M196 60V300" stroke="#e4ebf2"/>
+<path d="M224 60V300" stroke="#e4ebf2"/>
+<path d="M252 60V300" stroke="#e4ebf2"/>
+<path d="M280 60V300" stroke="#e4ebf2"/>
+<path d="M308 60V300" stroke="#e4ebf2"/>
+<path d="M336 60V300" stroke="#e4ebf2"/>
+<path d="M364 60V300" stroke="#e4ebf2"/>
+<path d="M392 60V300" stroke="#e4ebf2"/>
+<path d="M420 60V300" stroke="#e4ebf2"/>
+<path d="M448 60V300" stroke="#e4ebf2"/>
+<path d="M476 60V300" stroke="#e4ebf2"/>
+<path d="M84 300H476" stroke="#e4ebf2"/>
+<path d="M84 276H476" stroke="#e4ebf2"/>
+<path d="M84 252H476" stroke="#e4ebf2"/>
+<path d="M84 228H476" stroke="#e4ebf2"/>
+<path d="M84 204H476" stroke="#e4ebf2"/>
+<path d="M84 180H476" stroke="#e4ebf2"/>
+<path d="M84 156H476" stroke="#e4ebf2"/>
+<path d="M84 132H476" stroke="#e4ebf2"/>
+<path d="M84 108H476" stroke="#e4ebf2"/>
+<path d="M84 84H476" stroke="#e4ebf2"/>
+<path d="M84 60H476" stroke="#e4ebf2"/>
+<rect x="224" y="132" width="112" height="120" fill="#ffedd8" stroke="#b96a1e" stroke-dasharray="4 4"/>
+<text x="280" y="189" fill="#99551c" font-size="17" text-anchor="middle" >保留区</text>
+<path d="M140 180L196 180" stroke="#027565" stroke-width="5" stroke-linecap="round"/>
+<path d="M196 180L196 108" stroke="#1d5899" stroke-width="5" stroke-linecap="round"/>
+<path d="M196 108L364 108" stroke="#1d5899" stroke-width="5" stroke-linecap="round"/>
+<path d="M364 108L364 180" stroke="#1d5899" stroke-width="5" stroke-linecap="round"/>
+<path d="M364 180L420 180" stroke="#027565" stroke-width="5" stroke-linecap="round"/>
+<circle cx="140" cy="180" r="6" fill="#027565"/>
+<text x="126" y="186" fill="#486481" font-size="18" text-anchor="end" class="mono">R1.2</text>
+<text x="168" y="167" fill="#027565" font-size="17" text-anchor="middle" class="mono">4</text>
+<circle cx="420" cy="180" r="6" fill="#027565"/>
+<text x="434" y="186" fill="#486481" font-size="18" text-anchor="start" class="mono">D1.2</text>
+<text x="392" y="167" fill="#027565" font-size="17" text-anchor="middle" class="mono">4</text>
+<text x="280" y="329" fill="#486481" font-size="17" text-anchor="middle" >从上方经过，转弯高度 y = 46</text>
+</g>
+<g transform="translate(610 106)"><rect width="560" height="350" fill="#fff" rx="16"/>
+<text x="22" y="37" fill="#183650" font-size="21" text-anchor="start" font-weight="700">图页副本    读入已有地线</text>
+<text x="531" y="37" fill="#486481" font-size="18" text-anchor="end" >长 36</text>
+<path d="M84 60V300" stroke="#e4ebf2"/>
+<path d="M112 60V300" stroke="#e4ebf2"/>
+<path d="M140 60V300" stroke="#e4ebf2"/>
+<path d="M168 60V300" stroke="#e4ebf2"/>
+<path d="M196 60V300" stroke="#e4ebf2"/>
+<path d="M224 60V300" stroke="#e4ebf2"/>
+<path d="M252 60V300" stroke="#e4ebf2"/>
+<path d="M280 60V300" stroke="#e4ebf2"/>
+<path d="M308 60V300" stroke="#e4ebf2"/>
+<path d="M336 60V300" stroke="#e4ebf2"/>
+<path d="M364 60V300" stroke="#e4ebf2"/>
+<path d="M392 60V300" stroke="#e4ebf2"/>
+<path d="M420 60V300" stroke="#e4ebf2"/>
+<path d="M448 60V300" stroke="#e4ebf2"/>
+<path d="M476 60V300" stroke="#e4ebf2"/>
+<path d="M84 300H476" stroke="#e4ebf2"/>
+<path d="M84 276H476" stroke="#e4ebf2"/>
+<path d="M84 252H476" stroke="#e4ebf2"/>
+<path d="M84 228H476" stroke="#e4ebf2"/>
+<path d="M84 204H476" stroke="#e4ebf2"/>
+<path d="M84 180H476" stroke="#e4ebf2"/>
+<path d="M84 156H476" stroke="#e4ebf2"/>
+<path d="M84 132H476" stroke="#e4ebf2"/>
+<path d="M84 108H476" stroke="#e4ebf2"/>
+<path d="M84 84H476" stroke="#e4ebf2"/>
+<path d="M84 60H476" stroke="#e4ebf2"/>
+<rect x="224" y="132" width="112" height="120" fill="#ffedd8" stroke="#b96a1e" stroke-dasharray="4 4"/>
+<text x="280" y="189" fill="#99551c" font-size="17" text-anchor="middle" >保留区</text>
+<path d="M280 60V120" stroke="#bd4428" stroke-width="5" stroke-linecap="round"/>
+<text x="294" y="88" fill="#b83c25" font-size="17" text-anchor="start" class="mono">GND</text>
+<path d="M140 180L196 180" stroke="#027565" stroke-width="5" stroke-linecap="round"/>
+<path d="M196 180L196 276" stroke="#1d5899" stroke-width="5" stroke-linecap="round"/>
+<path d="M196 276L364 276" stroke="#1d5899" stroke-width="5" stroke-linecap="round"/>
+<path d="M364 276L364 180" stroke="#1d5899" stroke-width="5" stroke-linecap="round"/>
+<path d="M364 180L420 180" stroke="#027565" stroke-width="5" stroke-linecap="round"/>
+<circle cx="140" cy="180" r="6" fill="#027565"/>
+<text x="126" y="186" fill="#486481" font-size="18" text-anchor="end" class="mono">R1.2</text>
+<text x="168" y="167" fill="#027565" font-size="17" text-anchor="middle" class="mono">4</text>
+<circle cx="420" cy="180" r="6" fill="#027565"/>
+<text x="434" y="186" fill="#486481" font-size="18" text-anchor="start" class="mono">D1.2</text>
+<text x="392" y="167" fill="#027565" font-size="17" text-anchor="middle" class="mono">4</text>
+<text x="280" y="329" fill="#486481" font-size="17" text-anchor="middle" >从下方绕行，转弯高度 y = 32</text>
+</g>
+<text x="36" y="493" fill="#486481" font-size="18" text-anchor="start" >两份候选保留相同端点。右图来自 .esch2 副本的折点记录，教学文件仅含导线和网名等记录，坐标使用图页单位。</text>
+</svg>

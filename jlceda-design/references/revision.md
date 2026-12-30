@@ -61,7 +61,7 @@ python scripts/native.py audit-wire gap.esch2 repair.json preview.esch2
 
 ## 在图页副本中重排直线
 
-适用于同一张图页上原本直连的两脚，中间需要给注释或其他对象留空间。先确认用户允许生成副本。新建 `reroute.json`，只含 `document`（图页 UUID）、`group`（WIRE 编号）、`id`（原 LINE 编号）、`route`（[两脚避障](checks.md#两脚避障)的完整输入对象）。输入原始约束，工具会重新规划。坐标单位 0.01 英寸，计划及目标段均须 Y 向上，两个脚须依次精确匹配原段起止点。
+适用于同一张图页上原本直连的两脚，中间需要给注释或其他对象留空间。先确认用户允许生成副本。新建 `reroute.json`，只含 `document`（图页 UUID）、`group`（WIRE 编号）、`id`（原 LINE 编号）、`route`（[两脚避障](checks.md#两脚避障)的完整输入对象）。输入原始约束，工具会重新规划。若指定了[引脚直出距离](checks.md#按引脚预留直出距离)，在修订单的 `route.pins` 中逐脚填写 `lead`，写入与复核使用同一份修订单。坐标单位 0.01 英寸，计划及目标段均须 Y 向上，两个脚须依次精确匹配原段起止点。
 
 ```sh
 python scripts/native.py reroute-wire straight.esch2 reroute.json preview.esch2

@@ -16,13 +16,13 @@
 
 ## 如何复查
 
-在仓库根目录执行 `python -B verify.py --cli`。7 个目标拆成 10 次调用，A1、A2、A7 各运行两次。A1.bad、A3、A4 和 A5 是故障样例，必须以退出码 1 报出指定对象。少报、误报、工具不可用均不能算通过。没有 CLI 时，`python -B verify.py` 仅检查 A4–A7 的 5 次调用。要运行所有无需客户端的案例，执行 `python -B verify.py --offline`，覆盖 A4–A7、A11、A13、A16–A18、A22、A24–A28、A30、A34–A39、A42–A51 共 81 次调用。见[离线实测](offline.json)。
+在仓库根目录执行 `python -B verify.py --cli`。7 个目标拆成 10 次调用，A1、A2、A7 各运行两次。A1.bad、A3、A4 和 A5 是故障样例，必须以退出码 1 报出指定对象。少报、误报、工具不可用均不能算通过。没有 CLI 时，`python -B verify.py` 仅检查 A4–A7 的 5 次调用。要运行所有无需客户端的案例，执行 `python -B verify.py --offline`，覆盖 A4–A7、A11、A13、A16–A18、A22、A24–A28、A30、A34–A39、A42–A51 和 A54 的离线部分，共 84 次调用。见[离线实测](offline.json)。
 
 逐条命令见[复验清单](commands.md)，原始字段与退出码见 [实测记录](run.json)，模型如何做出取舍见 [Codex 开发自测](model-run.md)。A1–A3 使用最小原生文件，A4–A6 为独立对照案例，A7 使用 A2 的几何参数。它们没有组成一块经过整板 DRC 的实物板。
 
 ## 扩展验收
 
-`python -B verify.py --extended` 会启用官方 CLI，包含基础 10 次和扩展 124 次调用。[扩展实测 JSON](extended.json) 保存各次调用、退出码和结果，临时输出仅记录文件名。本次检查使用教学源文件，不涉及活动编辑器。下面的命令结果和[分步教程](../examples/native/README.md)可相互核对。
+`python -B verify.py --extended` 会启用官方 CLI，包含基础 10 次和扩展 130 次调用。[扩展实测 JSON](extended.json) 保存各次调用、退出码和结果，临时输出仅记录文件名。本次检查使用教学源文件，不涉及活动编辑器。下面的命令结果和[分步教程](../examples/native/README.md)可相互核对。
 
 | 编号 | 验收目标 | 故障或边界输入 | 对照与实测结果 |
 |---|---|---|---|
@@ -72,5 +72,6 @@
 | A51 | 经串联器件的差分对 | [器件脚号表](../jlceda-design/assets/selftest/series.csv)、[图解](images/series.svg) | A51.cross 后段反接，A51.double 前后各反接一次，A51.bypass 两段共用 TX_P，三次均退出 1。A51.ok 八个端点符合定义，退出 0 |
 | A52 | 同层差分走线长度差 | [端点与预算](../jlceda-design/assets/selftest/length.json)、[对照图](images/pair-length.svg) | A52.detour 的 P 线比 N 线长约 16.5685 mil，超过样例上限 10 mil，退出 1。A52.ok 两路均为 400 mil，退出 0。需要专业版 CLI |
 | A53 | 差分对线长差与时延偏斜 | [范围和上限](../jlceda-design/assets/selftest/skew.json)、[三组对照](images/pair-skew.svg) | A53.equal 等长但偏斜超限，A53.long 偏斜合格但长度差超限，均退出 1。A53.both 长度差约 8.28 mil，最坏偏斜约 2.78 ps，退出 0。需要专业版 CLI |
+| A54 | 逐脚约束直出距离 | [规划输入](../jlceda-design/assets/selftest/lead.json)、[原生修订单](../jlceda-design/assets/selftest/lead-order.json)、[图解](images/pin-lead.svg) | 离线规划与几何检查退出 0，直出受阻退出 1，不生成新文件。原生图页副本保留 GND，LED_A 两端各直出 4，写入、复审和接触检查均退出 0 |
 
 扩展样例独立于早期的模型自测和视频。工具通过不代表新增目标已在所有模型或实际工程上验证。

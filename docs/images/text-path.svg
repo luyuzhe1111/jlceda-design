@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="520" viewBox="0 0 1200 520" role="img" aria-labelledby="title desc">
+<title id="title">绕开文字，再给状态灯加一个测试点</title>
+<desc id="desc">两脚连线绕开状态灯注释。加测试点后，支线从右侧绕过测试点标注，在 (66,46) 接入。笔画到文字框距离最近均为 25 mil。</desc>
+<rect width="1200" height="520" fill="#eef4f8"/>
+<g font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" fill="#142e49">
+<text x="34" y="47" font-size="28" font-weight="700">绕开文字，再给状态灯加一个测试点</text>
+<text x="1164" y="45" font-size="17" fill="#42627b" text-anchor="end">A61　/　原理图接线　·　LED_A</text>
+<g transform="translate(20,0)">
+<rect x="12" y="75" width="556" height="380" rx="16" fill="white"/>
+<text x="38" y="117" font-size="21" font-weight="700">01　保留两个端点，绕开状态灯标注</text>
+<rect x="260" y="335" width="60" height="60" fill="#fff1cc" stroke="#a66410" stroke-dasharray="4 3"/>
+<rect x="270" y="225" width="40" height="30" fill="#fff1cc" stroke="#a66410" stroke-dasharray="4 3"/>
+<g text-anchor="middle" fill="#805009" font-size="15" font-weight="600">
+<text x="290" y="245">TP</text><text x="290" y="370">状态灯</text></g>
+<polyline points="190,365 230,365 230,305 350,305 350,365 390,365" stroke="#205990" stroke-width="10" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<g fill="white" stroke="#103e66" stroke-width="3"><circle cx="190" cy="365" r="6"/><circle cx="390" cy="365" r="6"/></g>
+<g font-size="17" font-weight="600"><text x="172" y="371" text-anchor="end">R1.2</text><text x="407" y="371">D1.2</text></g>
+<path d="M290 310 V335 M282 310 H298 M282 335 H298" stroke="#087664" stroke-width="2"/>
+<path d="M296 322 H330 L391 261 H411" fill="none" stroke="#087664" stroke-width="2"/>
+<text x="420" y="267" font-size="17" font-weight="700" fill="#087664">25 mil</text>
+<text x="290" y="175" text-anchor="middle" font-size="16" fill="#47637a">直接连线会穿过状态灯文字框</text>
+<text x="290" y="199" text-anchor="middle" font-size="16" fill="#47637a">向上绕行后，线长从 200 增至 320 mil</text>
+<text x="290" y="434" text-anchor="middle" font-size="16" font-weight="600" fill="#087664">10 组距离复核　·　最小留白 25 mil　·　总长 320 mil</text></g>
+<g transform="translate(600,0)">
+<rect x="12" y="75" width="556" height="380" rx="16" fill="white"/>
+<text x="38" y="117" font-size="21" font-weight="700">02　支线沿标注右侧接入主线</text>
+<rect x="260" y="335" width="60" height="60" fill="#fff1cc" stroke="#a66410" stroke-dasharray="4 3"/>
+<rect x="270" y="225" width="40" height="30" fill="#fff1cc" stroke="#a66410" stroke-dasharray="4 3"/>
+<g text-anchor="middle" fill="#805009" font-size="15" font-weight="600">
+<text x="290" y="245">TP</text><text x="290" y="370">状态灯</text></g>
+<polyline points="190,365 230,365 230,305 350,305" stroke="#205990" stroke-width="10" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="350,305 370,305 370,365 390,365" stroke="#205990" stroke-width="10" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="290,165 290,185 350,185 350,305" stroke="#087664" stroke-width="10" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<g fill="white" stroke="#103e66" stroke-width="3"><circle cx="190" cy="365" r="6"/><circle cx="390" cy="365" r="6"/></g>
+<g font-size="17" font-weight="600"><text x="172" y="371" text-anchor="end">R1.2</text><text x="407" y="371">D1.2</text></g>
+<circle cx="290" cy="165" r="6" stroke="#087664" fill="white" stroke-width="3"/>
+<text x="273" y="171" font-size="17" font-weight="600" text-anchor="end">TP1.1</text>
+<circle cx="350" cy="305" r="9" fill="#103e66"/>
+<path d="M356 299 L391 264 H413" stroke="#55758f" stroke-width="2" fill="none"/>
+<text x="420" y="270" font-size="16" fill="#284862">(66, 46)</text>
+<text x="378" y="219" font-size="16" fill="#087664">测试点支线</text>
+<text x="290" y="434" text-anchor="middle" font-size="16" font-weight="600" fill="#087664">18 组距离复核　·　最小留白 25 mil　·　总长 520 mil</text></g>
+<text x="35" y="495" font-size="16" fill="#455f75">同尺度教学示意　·　虚框为输入的文字范围　·　留白从笔画边缘量起　·　30 mil 中心线距离 − 5 mil 半笔画宽度 = 25 mil</text>
+</g></svg>

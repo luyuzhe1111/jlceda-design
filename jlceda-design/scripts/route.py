@@ -321,9 +321,31 @@ def connect_branch(job, main, pins, directions, blocks, rules, edge_clear, segme
                         margin=job["margin"], obstacles=len(blocks), **lead_report(job, paths)))
 
 
+def plan_with_text(job, spec, *, tee=False):
+    """Apply the independent text layer while planning, then verify the final polylines."""
+    import wire_text
+    require(isinstance(job, dict), "接线输入应为对象")
+    validated = {key: value for key, value in job.items() if key != "unit"}
+    parse(validated, tee=tee)
+    clear = wire_text.edge_filter(job, spec)
+    planner = plan_tee if tee else plan
+    draft = planner(validated, edge_clear=clear)
+    if draft is None:
+        return None
+    draft["unit"] = spec["unit"]
+    report = wire_text.inspect(json.loads(json.dumps(draft), parse_int=Decimal), spec)
+    require(report["text_ok"], "折线复核未满足文字留白，未写入方案")
+    draft["text_clearance"] = dict(unit=report["text_unit"], boxes=len(spec["boxes"]),
+                                   stroke=report["stroke"], minimum=report["minimum_text_gap"],
+                                   pairs=report["text_pairs"], at_minimum=report["text_at_minimum"],
+                                   closest=report["closest_text"][0])
+    return draft
+
+
 def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--tee", action="store_true", help="三脚同网 T 接，前两脚定主线，第三脚接入直段")
+    p.add_argument("--text-boxes", type=Path, help="按同页文字外框和笔画留白避让，支持两脚与 T 接")
     p.add_argument("job", type=Path, help="同一图页的引脚与避障窗口 JSON")
     p.add_argument("output", type=Path, help="新的接线方案 JSON")
     args = p.parse_args()
@@ -331,11 +353,20 @@ def main():
         require(args.output.suffix.lower() == ".json", "输出须为新的 JSON 文件")
         data = args.job.read_bytes()
         job = json.loads(data.decode("utf-8-sig"), object_pairs_hook=check_wires.unique)
-        draft = plan_tee(job) if args.tee else plan(job)
+        if args.text_boxes is not None:
+            text_data = args.text_boxes.read_bytes()
+            spec = json.loads(text_data.decode("utf-8-sig"), object_pairs_hook=check_wires.unique,
+                              parse_int=Decimal, parse_float=Decimal, parse_constant=Decimal)
+            draft = plan_with_text(job, spec, tee=args.tee)
+            require(args.text_boxes.read_bytes() == text_data, "规划期间文字框已变化")
+        else:
+            draft = plan_tee(job) if args.tee else plan(job)
         require(args.job.read_bytes() == data, "规划期间输入已变化")
         if draft is None:
             why = ("当前主线选择或窗口下未找到 T 接方案" if args.tee
                    else "当前窗口、出线方向和避障条件下无路可走")
+            if args.text_boxes is not None:
+                why += "（已计入文字框和笔画留白）"
             print(json.dumps(dict(status="no_path", reason=why),
                              ensure_ascii=False))
             return 1
@@ -344,6 +375,8 @@ def main():
             out.write(encoded)
         summary = dict(status="planned", length=draft["length"], bends=draft["bends"],
                        segments=sum(len(w["points"])-1 for w in draft["wires"]), obstacles=draft["obstacles"])
+        if "text_clearance" in draft:
+            summary["text_clearance"] = draft["text_clearance"]
         if "comparison" in draft:
             summary["comparison"] = draft["comparison"]
         if "leads" in draft:

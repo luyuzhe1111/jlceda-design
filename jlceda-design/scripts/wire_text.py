@@ -12,8 +12,7 @@ def number(value):
     return value
 
 
-def inspect(plan, spec):
-    """Run after check_wires.analyze has validated the plan's point and identity fields."""
+def validate(plan, spec):
     require(isinstance(spec, dict) and set(spec) == {"unit", "y_axis", "stroke", "minimum", "boxes"},
             "文字外框需要 unit、y_axis、stroke、minimum、boxes 五项")
     unit, axis = spec["unit"], spec["y_axis"]
@@ -33,7 +32,45 @@ def inspect(plan, spec):
         seen.add(name)
         for coord in bounds.rectangle(item["box"], name):
             number(coord)
+    return unit, width, minimum, boxes
 
+
+def edge_filter(job, spec):
+    """Build a cached, exact stroke clearance test for whole grid edges."""
+    from functools import lru_cache
+
+    _, width, minimum, boxes = validate(job, spec)
+    x0, y0, x1, y1 = job["bounds"]
+    step = job["grid"]
+    nodes = ((x1-x0)//step+1)*((y1-y0)//step+1)
+    require(nodes*(len(boxes)+len(job["avoid"])) <= 4000000, "请缩小窗口或减少文字框与障碍组合")
+    with localcontext() as ctx:
+        ctx.prec = 410
+        radius = width/2
+        reach = radius+minimum
+        limit2 = reach**2
+        rectangles = [item["box"] for item in boxes]
+
+    @lru_cache(maxsize=100000)
+    def clear(low, high):
+        with localcontext() as ctx:
+            ctx.prec = 410
+            for left, bottom, right, top in rectangles:
+                dx = max(0, left-high[0], low[0]-right)
+                dy = max(0, bottom-high[1], low[1]-top)
+                if dx > reach or dy > reach:
+                    continue
+                distance2 = dx*dx + dy*dy
+                if distance2 < limit2 or (not minimum and distance2 == limit2):
+                    return False
+        return True
+
+    return clear
+
+
+def inspect(plan, spec):
+    """Run after check_wires.analyze has validated the plan's point and identity fields."""
+    unit, width, minimum, boxes = validate(plan, spec)
     segments = sum(len(w["points"])-1 for w in plan["wires"])
     require(segments*len(boxes) <= 200000, "线段与文字框组合过多，请按图页分区检查")
     hits, closest = [], None

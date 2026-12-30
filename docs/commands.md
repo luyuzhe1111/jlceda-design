@@ -15,7 +15,7 @@
 | A6 装配核对 | `python jlceda-design/scripts/check.py assembly examples/led/bom.csv examples/led/cpl.csv --fitted examples/led/fitted.csv` | 退出 0，3 个应装位号，无差异 |
 | A7 单段铜压降 | `python jlceda-design/scripts/calc.py copper --amps 1 --temp-c 60 --section 10.16,0.4064,35` | 退出 0，约 14.25 mV，改前约 22.80 mV |
 
-## 扩展验收 A8–A60
+## 扩展验收 A8–A61
 
 **A8 导线组内断点**　下方第一条命令中，官方校验报告 0 错误，组内检查仍应退出 1。第 5、6 行的端点相差 0.01 英寸。第二条命令复验基准图页，应退出 0。[看坐标与判读方法](../examples/native/README.md)。
 
@@ -433,6 +433,17 @@ python -B jlceda-design/scripts/native.py via-spacing jlceda-design/assets/selft
 python -B jlceda-design/scripts/native.py via-drills jlceda-design/assets/selftest/drill-near.epcb2 --min-drill-gap-mil 8 --min-ring-mil 5
 python -B jlceda-design/scripts/native.py via-drills jlceda-design/assets/selftest/drill-limit.epcb2 --min-drill-gap-mil 8 --min-ring-mil 5
 python -B jlceda-design/scripts/native.py via-drills jlceda-design/assets/selftest/via-limit.epcb2 --min-drill-gap-mil 8 --min-ring-mil 5
+```
+
+**A61 规划时避让文字**　离线运行，使用空的输出位置。先复现直线压字，再用同一份文字框规划并分别复核两脚与三脚接线。依次退出 0、1、0、0、0、0。见[两种接法](images/text-path.svg)和[输入说明](../jlceda-design/references/checks.md#规划时直接避让文字框)。
+
+```powershell
+python -B jlceda-design/scripts/route.py jlceda-design/assets/selftest/text-path.json local-no-text.json
+python -B jlceda-design/scripts/check.py wires local-no-text.json --text-boxes jlceda-design/assets/selftest/text-path-boxes.json
+python -B jlceda-design/scripts/route.py --text-boxes jlceda-design/assets/selftest/text-path-boxes.json jlceda-design/assets/selftest/text-path.json local-text-pair.json
+python -B jlceda-design/scripts/check.py wires local-text-pair.json --text-boxes jlceda-design/assets/selftest/text-path-boxes.json
+python -B jlceda-design/scripts/route.py --tee --text-boxes jlceda-design/assets/selftest/text-path-boxes.json jlceda-design/assets/selftest/text-path-tee.json local-text-tee.json
+python -B jlceda-design/scripts/check.py wires local-text-tee.json --text-boxes jlceda-design/assets/selftest/text-path-boxes.json
 ```
 
 A1–A3 使用独立构造的 .esch2 和 .epcb2 源文件。脚本仅在新文件里生成候选，不回写已打开的工程。电气连通、净距、温升和制造状态需进一步验证。

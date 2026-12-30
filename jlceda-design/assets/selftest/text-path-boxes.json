@@ -1,0 +1,26 @@
+{
+  "unit": "10mil",
+  "y_axis": "up",
+  "stroke": 1,
+  "minimum": 2.5,
+  "boxes": [
+    {
+      "id": "LED_NOTE",
+      "box": [
+        57,
+        37,
+        63,
+        43
+      ]
+    },
+    {
+      "id": "TP_NOTE",
+      "box": [
+        58,
+        51,
+        62,
+        54
+      ]
+    }
+  ]
+}

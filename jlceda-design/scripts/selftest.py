@@ -35,6 +35,7 @@ def resources():
             + ["references/" + name + ".md" for name in TOPICS]
             + ["assets/selftest/" + name for name in SAMPLES + UART + SPI + USB + HARNESS + CLOCK + PAIRS + SERIES + [
                 "drill-near.epcb2", "drill-limit.epcb2",
+                "text-path.json", "text-path-tee.json", "text-path-boxes.json",
                 "text-direct.json", "text-boxes.json",
                 "gap-sheet.json", "gap-board.json", "gap-fixed.json",
                 "label-sch.json", "label-pads.json", "label-fixed.json", "label-links.csv",

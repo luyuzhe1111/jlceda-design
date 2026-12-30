@@ -179,7 +179,7 @@ python -B scripts/check.py wires local-text-wire.json --text-boxes assets/selfte
 ```
 
 1. [直连方案](../assets/selftest/text-direct.json)只有一段，连接 R1.2 和 D1.2。端点检查通过。加入[文字外框](../assets/selftest/text-boxes.json)后，`geometry_ok` 仍为真，`text_ok` 为假，退出 1。报告显示 LED_A 的第 1 段在 (57, 40) 接触并穿过 LED_NOTE 框。
-2. [绕线输入](../assets/selftest/lead.json)已把文字所在的保留区及两个器件本体列入 `avoid`。规划器据此生成五段折线，两个端点不变。检查命令不会自动改图或把文字框传给规划器。用于新工程时，按真实位置整理障碍，核对 `margin` 与笔画留白要求。
+2. [绕线输入](../assets/selftest/lead.json)已把文字所在的保留区及两个器件本体列入 `avoid`。规划器据此生成五段折线，两个端点不变。也可将独立文字框[直接传给规划器](#规划时直接避让文字框)，省去手工转换保留区的步骤。用于新工程时，按真实位置整理障碍，核对 `margin` 与笔画留白要求。
 3. 用原文字框复核五段折线。每段的中心线到框最近距离为 3 个图页单位。减去半个笔画宽度 0.5，留白 2.5 个单位。这里一个单位为 10 mil，故实际模型留白 25 mil，恰好达到教学下限。返回图页核对实际字形、图层和引脚，重新导出网表并运行 ERC。
 
 **输入约定**　接线方案和文字框文件都须声明一致的 `y_axis`（`up` 或 `down`）。文字框文件的 `unit` 可为 `10mil`、`mil` 或 `mm`。方案有 `unit` 时必须相同，省略时沿用外框文件单位。工具不换算单位，原点及图页版本须另行确认。`stroke` 为统一的正笔画宽度，`minimum` 是非负的最小留白。`boxes` 至少一项，每项使用唯一的 `id` 和正面积 `box`，依次写 xmin、ymin、xmax、ymax。笔画宽度不同的导线分批检查。线段与文字框组合上限为 20 万对。
@@ -189,6 +189,33 @@ python -B scripts/check.py wires local-text-wire.json --text-boxes assets/selfte
 - `text_issues_sample` 按导线 ID、从 1 开始的段号、网名及文字框 ID 定位。`TEXT_OVERLAP` 表示圆头笔画与矩形相叠，`TEXT_TOUCH` 表示相切，两者即使要求零留白也须复核。`TEXT_GAP` 表示已分开但留白不足。
 - `closest_text_sample` 取最近的一对，距离相同取首对。`points` 依次为中心线和文字框上的最近点，`squared` 为中心线到矩形的距离平方。`gap` 为该距离减去半笔画宽度，显示六位小数，判定按未舍入的距离平方计算。负值提示相叠，不能当作应移动的距离。
 - `text_pairs` 统计已比较的线段与文字框组合，`text_at_minimum` 统计留白为正且恰好达标的组合。斜线与零长段计入 `text_skipped_segments`，有跳过项时不能通过。追加 `--report local-text-report.json` 将全部问题写到新文件。实际字形、未提供的文字和非正交曲线仍需视觉复核。
+
+## 规划时直接避让文字框
+
+已有同页标注范围时，将同一份文字框 JSON 传给 `route.py` 和 `check.py wires`。适用于两脚正交连线和 `--tee` 三脚同网接线，比较备用主线时也检查文字。工具只生成新的接线方案 JSON，不从编辑器提取文字，也不改动原图。
+
+1. 从当前图页量取旋转、镜像和对齐后的网名、位号与注释范围，以能包住实际字形的轴对齐矩形记录。按[文字框输入约定](#检查导线与文字的留白)填写 `stroke` 与 `minimum`。核对原点、图页版本、纵轴和单位。使用此选项时，接线输入可另写相同的 `unit`，省略则沿用文字框文件单位。
+2. 器件本体和其他禁入区保留在 `avoid`，原有 `margin` 只作用于普通障碍。规划器检查每一整段网格边到各文字框的最短距离。中心线距框至少为半笔画宽度加留白。正留白可恰好达标，零留白时仍禁止接触。网格节点数乘以普通障碍和文字框的总数不得超过 400 万。
+3. 合并折线后再复查，按最终线段汇总 `text_clearance`。看 `closest` 定位最近的一对，`pairs` 是复查组合数，`at_minimum` 是恰好达到正下限的组合数。复查上限为 20 万对。无路时退出 1，不写方案。先核对引脚直出、窗口和文字位置，再考虑扩大窗口或移动标注。搜索结果限于给定网格和候选主线，不能保证全局最优。
+
+**离线复现**　在含 SKILL.md 的目录运行，输出文件名须未占用。第二条命令预期退出 1，其他均退出 0。
+
+```powershell
+python -B scripts/route.py assets/selftest/text-path.json local-no-text.json
+python -B scripts/check.py wires local-no-text.json --text-boxes assets/selftest/text-path-boxes.json
+python -B scripts/route.py --text-boxes assets/selftest/text-path-boxes.json assets/selftest/text-path.json local-text-pair.json
+python -B scripts/check.py wires local-text-pair.json --text-boxes assets/selftest/text-path-boxes.json
+python -B scripts/route.py --tee --text-boxes assets/selftest/text-path-boxes.json assets/selftest/text-path-tee.json local-text-tee.json
+python -B scripts/check.py wires local-text-tee.json --text-boxes assets/selftest/text-path-boxes.json
+```
+
+| 步骤 | 观察点 |
+|---|---|
+| [两脚输入](../assets/selftest/text-path.json)先直连 | R1.2 到 D1.2 长 20 个单位。用[同页两个文字框](../assets/selftest/text-path-boxes.json)检查，直线穿过 LED_NOTE |
+| 启用文字避让 | 两端不动，主线绕到 y = 46，长度变为 32。5 段与 2 框共 10 对，5 对恰好达标 |
+| [接入 TP1.1](../assets/selftest/text-path-tee.json) | 支线绕开 TP_NOTE，接入点为 (66, 46)。总长 52，9 段与 2 框共 18 对，3 对恰好达标 |
+
+两种绕线的最小留白均为 (3 − 1 ÷ 2) × 10 = 25 mil。这里的笔画和下限仅供教学。采用方案后，在实际图页或导出 PDF 复看文字、连接点及未建模对象，回读网表并运行 ERC。若移动了文字或更改字体，更新外框后重新检查。
 
 ## 逐脚或实体盘
 

@@ -134,7 +134,7 @@ def verify(cli, log, extended=False):
              and all(r["differences_sample"][0][k] is None for k in ("expected", "schematic", "pcb")))
         case("A24.install", [S+"selftest.py", "--json"], 0,
              lambda r: r["status"] == "passed" and r["scope"] == "offline_samples_only"
-             and r["package"]["files"] >= 149
+             and r["package"]["files"] >= 152
              and r["schematic"] == dict(length=36, bends=4, crossings=0)
              and r["handoff"] == dict(ref="D1", pin="2", type="shared_deviation",
                                        expected="LED_A", schematic="GND", pcb="GND")
@@ -654,6 +654,42 @@ def verify(cli, log, extended=False):
                  and not r["crossings_without_junction_count"] and rerouted.read_bytes() == copy
                  and text_saved == [(ROOT / path).read_bytes() for path in text_files])
             log[-1]["command"][-3] = rerouted.name
+
+        text_jobs = [data+f for f in ("text-path.json", "text-path-tee.json", "text-path-boxes.json")]
+        text_inputs = [(ROOT / path).read_bytes() for path in text_jobs]
+        text_args = ["--text-boxes", text_jobs[2]]
+        with tempfile.TemporaryDirectory() as tmp:
+            plain = Path(tmp) / "local-no-text.json"
+            case("A61.base", [S+"route.py", text_jobs[0], str(plain)], 0,
+                 lambda r: r["length"] == 20 and r["segments"] == 1 and "text_clearance" not in r)
+            log[-1]["command"][-1] = plain.name
+            case("A61.cover", wire_test+[str(plain)]+text_args, 1,
+                 lambda r: r["geometry_ok"] and not r["text_ok"] and r["text_issues_count"] == 1
+                 and r["text_issues_sample"][0]["text"] == "LED_NOTE")
+            log[-1]["command"][-3] = plain.name
+            for index, label in enumerate(("pair", "tee")):
+                target = Path(tmp) / ("local-text-"+label+".json")
+                flags = ["--tee"] if index else []
+                def check_text_path(r):
+                    summary = r["text_clearance"]
+                    points = json.loads(target.read_bytes())["terminals"]
+                    pins = json.loads(text_inputs[index])["pins"]
+                    return (summary["boxes"] == 2 and summary["unit"] == "10mil"
+                            and summary["closest"]["gap"] == "2.500000"
+                            and points == [dict(id=p["id"], net=p["net"], at=[p["x"], p["y"]]) for p in pins]
+                            and r["length"] == (52 if index else 32)
+                            and (not index or (r["junction"] == [66, 46] and r["comparison"]["feasible"] == 4)))
+
+                case("A61."+label, [S+"route.py"]+flags+text_args+[text_jobs[index], str(target)], 0,
+                     check_text_path)
+                log[-1]["command"][-1] = target.name
+                target_saved = target.read_bytes()
+                case("A61."+label+"-audit", wire_test+[str(target)]+text_args, 0,
+                     lambda r: r["text_ok"] and r["geometry_ok"] and r["text_pairs"] == (18 if index else 10)
+                     and not r["text_issues_count"] and not r["separate_groups_by_net_count"]
+                     and not r["crossings_without_junction_count"] and target.read_bytes() == target_saved
+                     and text_inputs == [(ROOT / path).read_bytes() for path in text_jobs])
+                log[-1]["command"][-3] = target.name
     if not cli:
         print("SKIP native CLI cases (add --cli or --extended to run JLCEDA Pro)")
         return

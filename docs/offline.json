@@ -1,5 +1,5 @@
 {
-  "started": "2026-12-30T08:17:51.784948+00:00",
+  "started": "2026-12-30T09:15:57.292157+00:00",
   "python": "3.13.9",
   "platform": "Windows",
   "cli": null,
@@ -881,7 +881,7 @@
         "status": "passed",
         "scope": "offline_samples_only",
         "package": {
-          "files": 143
+          "files": 146
         },
         "schematic": {
           "length": 36,
@@ -5219,6 +5219,187 @@
           }
         ],
         "mode": "bounds"
+      }
+    },
+    {
+      "case": "A59.base",
+      "command": [
+        "python",
+        "-B",
+        "jlceda-design/scripts/check.py",
+        "wires",
+        "jlceda-design/assets/selftest/text-direct.json"
+      ],
+      "expected_exit": 0,
+      "actual_exit": 0,
+      "passed": true,
+      "result": {
+        "terminal_count": 2,
+        "orthogonal_segments": 1,
+        "separate_groups_by_net_count": 0,
+        "geometry_ok": true,
+        "errors_count": 0,
+        "crossings_without_junction_count": 0,
+        "mode": "wires"
+      }
+    },
+    {
+      "case": "A59.cover",
+      "command": [
+        "python",
+        "-B",
+        "jlceda-design/scripts/check.py",
+        "wires",
+        "jlceda-design/assets/selftest/text-direct.json",
+        "--text-boxes",
+        "jlceda-design/assets/selftest/text-boxes.json"
+      ],
+      "expected_exit": 1,
+      "actual_exit": 1,
+      "passed": true,
+      "result": {
+        "terminal_count": 2,
+        "orthogonal_segments": 1,
+        "separate_groups_by_net_count": 0,
+        "geometry_ok": true,
+        "errors_count": 0,
+        "crossings_without_junction_count": 0,
+        "text_ok": false,
+        "text_unit": "10mil",
+        "stroke": "1",
+        "minimum_text_gap": "2.5",
+        "text_pairs": 1,
+        "text_skipped_segments": 0,
+        "text_at_minimum": 0,
+        "closest_text_count": 1,
+        "closest_text_sample": [
+          {
+            "wire": "planned-wire",
+            "segment": 1,
+            "net": "LED_A",
+            "text": "LED_NOTE",
+            "points": [
+              [
+                "57",
+                "40"
+              ],
+              [
+                "57",
+                "40"
+              ]
+            ],
+            "squared": "0",
+            "gap": "-0.500000"
+          }
+        ],
+        "text_issues_count": 1,
+        "text_issues_sample": [
+          {
+            "code": "TEXT_OVERLAP",
+            "wire": "planned-wire",
+            "segment": 1,
+            "net": "LED_A",
+            "text": "LED_NOTE",
+            "points": [
+              [
+                "57",
+                "40"
+              ],
+              [
+                "57",
+                "40"
+              ]
+            ],
+            "squared": "0",
+            "gap": "-0.500000"
+          }
+        ],
+        "mode": "wires"
+      }
+    },
+    {
+      "case": "A59.plan",
+      "command": [
+        "python",
+        "-B",
+        "jlceda-design/scripts/route.py",
+        "jlceda-design/assets/selftest/lead.json",
+        "local-text-wire.json"
+      ],
+      "expected_exit": 0,
+      "actual_exit": 0,
+      "passed": true,
+      "result": {
+        "status": "planned",
+        "length": 32,
+        "bends": 4,
+        "segments": 5,
+        "obstacles": 3,
+        "leads": [
+          {
+            "id": "R1.2",
+            "minimum": 4,
+            "actual": 4
+          },
+          {
+            "id": "D1.2",
+            "minimum": 4,
+            "actual": 4
+          }
+        ]
+      }
+    },
+    {
+      "case": "A59.clear",
+      "command": [
+        "python",
+        "-B",
+        "jlceda-design/scripts/check.py",
+        "wires",
+        "local-text-wire.json",
+        "--text-boxes",
+        "jlceda-design/assets/selftest/text-boxes.json"
+      ],
+      "expected_exit": 0,
+      "actual_exit": 0,
+      "passed": true,
+      "result": {
+        "terminal_count": 2,
+        "orthogonal_segments": 5,
+        "separate_groups_by_net_count": 0,
+        "geometry_ok": true,
+        "errors_count": 0,
+        "crossings_without_junction_count": 0,
+        "text_ok": true,
+        "text_unit": "10mil",
+        "stroke": "1",
+        "minimum_text_gap": "2.5",
+        "text_pairs": 5,
+        "text_skipped_segments": 0,
+        "text_at_minimum": 5,
+        "closest_text_count": 1,
+        "closest_text_sample": [
+          {
+            "wire": "planned-wire",
+            "segment": 1,
+            "net": "LED_A",
+            "text": "LED_NOTE",
+            "points": [
+              [
+                "54",
+                "40"
+              ],
+              [
+                "57",
+                "40"
+              ]
+            ],
+            "squared": "9",
+            "gap": "2.500000"
+          }
+        ],
+        "text_issues_count": 0,
+        "mode": "wires"
       }
     }
   ]

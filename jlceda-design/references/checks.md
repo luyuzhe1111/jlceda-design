@@ -159,11 +159,36 @@ python scripts/check.py wires plan.json --report wire-details.json
 {"terminals":[{"id":"U1.3","net":"OUT","at":[10,20]},{"id":"R1.1","net":"OUT","at":[30,20]}],"wires":[{"id":"w1","net":"OUT","points":[[10,20],[30,20]]}]}
 ```
 
-查零长、斜线、端点冲突、缺端点、未拆 T 和重叠。`geometry_ok` 为真仍要查看 `crossings_without_junction_count` 和 `separate_groups_by_net_count`。同名分组须按网标作用域确认。接线检查不查图文碰撞，也不证明原生网表。
+查零长、斜线、端点冲突、缺端点、未拆 T 和重叠。`geometry_ok` 为真仍要查看 `crossings_without_junction_count` 和 `separate_groups_by_net_count`。同名分组须按网标作用域确认。默认只查接线几何。可另传文字框[复核遮挡](#检查导线与文字的留白)。两项均不能证明原生网表正确。
 
 ### 批量引出原理图引脚后
 
 先抽查同一符号的两侧引脚，旋转或镜像后重新读取端点。沿引脚向外预留线段和网标空间，按最宽文字核对相邻行、分区边框和标题栏。对照回读网表逐脚抽查实际网名，再扩大到其他器件。导线与标签视觉相接但未入网时，先查真实电气端点和标签绑定，避免只移动文字掩盖问题。
+
+## 检查导线与文字的留白
+
+在符号引出、改线或改字后，先回读同一页、同一版本的实际端点、折线和文字外框。选择需要检查的位号、网名或注释，使用排版和旋转后的外框。只计入文字显示区域，避免把网标的电气连接点也当成文字。不要拿跨页坐标或 PCB 铜线代替图页导线。
+
+在含 SKILL.md 的目录执行下列命令。第三条只写一个新的接线方案，输出名须未占用。
+
+```sh
+python -B scripts/check.py wires assets/selftest/text-direct.json
+python -B scripts/check.py wires assets/selftest/text-direct.json --text-boxes assets/selftest/text-boxes.json
+python -B scripts/route.py assets/selftest/lead.json local-text-wire.json
+python -B scripts/check.py wires local-text-wire.json --text-boxes assets/selftest/text-boxes.json
+```
+
+1. [直连方案](../assets/selftest/text-direct.json)只有一段，连接 R1.2 和 D1.2。端点检查通过。加入[文字外框](../assets/selftest/text-boxes.json)后，`geometry_ok` 仍为真，`text_ok` 为假，退出 1。报告显示 LED_A 的第 1 段在 (57, 40) 接触并穿过 LED_NOTE 框。
+2. [绕线输入](../assets/selftest/lead.json)已把文字所在的保留区及两个器件本体列入 `avoid`。规划器据此生成五段折线，两个端点不变。检查命令不会自动改图或把文字框传给规划器。用于新工程时，按真实位置整理障碍，核对 `margin` 与笔画留白要求。
+3. 用原文字框复核五段折线。每段的中心线到框最近距离为 3 个图页单位。减去半个笔画宽度 0.5，留白 2.5 个单位。这里一个单位为 10 mil，故实际模型留白 25 mil，恰好达到教学下限。返回图页核对实际字形、图层和引脚，重新导出网表并运行 ERC。
+
+**输入约定**　接线方案和文字框文件都须声明一致的 `y_axis`（`up` 或 `down`）。文字框文件的 `unit` 可为 `10mil`、`mil` 或 `mm`。方案有 `unit` 时必须相同，省略时沿用外框文件单位。工具不换算单位，原点及图页版本须另行确认。`stroke` 为统一的正笔画宽度，`minimum` 是非负的最小留白。`boxes` 至少一项，每项使用唯一的 `id` 和正面积 `box`，依次写 xmin、ymin、xmax、ymax。笔画宽度不同的导线分批检查。线段与文字框组合上限为 20 万对。
+
+**报告判读**
+
+- `text_issues_sample` 按导线 ID、从 1 开始的段号、网名及文字框 ID 定位。`TEXT_OVERLAP` 表示圆头笔画与矩形相叠，`TEXT_TOUCH` 表示相切，两者即使要求零留白也须复核。`TEXT_GAP` 表示已分开但留白不足。
+- `closest_text_sample` 取最近的一对，距离相同取首对。`points` 依次为中心线和文字框上的最近点，`squared` 为中心线到矩形的距离平方。`gap` 为该距离减去半笔画宽度，显示六位小数，判定按未舍入的距离平方计算。负值提示相叠，不能当作应移动的距离。
+- `text_pairs` 统计已比较的线段与文字框组合，`text_at_minimum` 统计留白为正且恰好达标的组合。斜线与零长段计入 `text_skipped_segments`，有跳过项时不能通过。追加 `--report local-text-report.json` 将全部问题写到新文件。实际字形、未提供的文字和非正交曲线仍需视觉复核。
 
 ## 逐脚或实体盘
 

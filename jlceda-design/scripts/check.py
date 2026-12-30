@@ -447,6 +447,15 @@ def run(args):
         else:
             report = wires.analyze(plan)
         failed = not report["geometry_ok"]
+        text_boxes = getattr(args, "text_boxes", None)
+        if args.mode == "wires" and text_boxes is not None:
+            import wire_text
+            exports.require(not args.plan.samefile(text_boxes), "请单独提供文字外框文件")
+            paths.append(text_boxes)
+            spec = json.loads(text_boxes.read_text(encoding="utf-8-sig"), object_pairs_hook=wires.unique,
+                              parse_float=Decimal, parse_int=Decimal, parse_constant=Decimal)
+            report.update(wire_text.inspect(plan, spec))
+            failed = failed or not report["text_ok"]
     else:
         if args.mode == "harness":
             paths = [args.plan, args.continuity, args.sch_a, args.pads_a, args.sch_b, args.pads_b]
@@ -526,6 +535,7 @@ def main():
     sub = parser.add_subparsers(dest="mode", required=True)
     wire = sub.add_parser("wires", parents=[options])
     wire.add_argument("plan", type=Path)
+    wire.add_argument("--text-boxes", type=Path, help="按独立图页文字外框、导线笔画宽度和留白复核可读性")
     boxes = sub.add_parser("bounds", parents=[options], help="原理图或 PCB 外框、越界与禁布预检")
     boxes.add_argument("plan", type=Path)
     boxes.add_argument("--item-gap", help="物体之间的最小外框间距，正数，沿用输入单位")

@@ -134,7 +134,7 @@ def verify(cli, log, extended=False):
              and all(r["differences_sample"][0][k] is None for k in ("expected", "schematic", "pcb")))
         case("A24.install", [S+"selftest.py", "--json"], 0,
              lambda r: r["status"] == "passed" and r["scope"] == "offline_samples_only"
-             and r["package"]["files"] >= 143
+             and r["package"]["files"] >= 146
              and r["schematic"] == dict(length=36, bends=4, crossings=0)
              and r["handoff"] == dict(ref="D1", pin="2", type="shared_deviation",
                                        expected="LED_A", schematic="GND", pcb="GND")
@@ -629,6 +629,31 @@ def verify(cli, log, extended=False):
              and all(s["at_minimum"] == 1 for s in r["gaps_sample"])
              and [s["closest"]["squared"] for s in r["gaps_sample"]] == ["4", "9", "4"]
              and gap_saved == [(ROOT / path).read_bytes() for path in gap_inputs])
+        text_files = [data+name for name in ("text-direct.json", "text-boxes.json", "lead.json")]
+        text_saved = [(ROOT / path).read_bytes() for path in text_files]
+        direct, boxes, request = text_files
+        wire_test = [S+"check.py", "wires"]
+        case("A59.base", wire_test+[direct], 0,
+             lambda r: r["geometry_ok"] and r["terminal_count"] == 2 and "text_ok" not in r)
+        case("A59.cover", wire_test+[direct, "--text-boxes", boxes], 1,
+             lambda r: r["geometry_ok"] and not r["text_ok"] and r["text_issues_count"] == 1
+             and r["text_issues_sample"][0]["code"] == "TEXT_OVERLAP"
+             and r["text_issues_sample"][0]["text"] == "LED_NOTE"
+             and r["text_issues_sample"][0]["points"] == [["57", "40"], ["57", "40"]])
+        with tempfile.TemporaryDirectory() as tmp:
+            rerouted = Path(tmp) / "local-text-wire.json"
+            case("A59.plan", [S+"route.py", request, str(rerouted)], 0,
+                 lambda r: r["status"] == "planned" and r["segments"] == 5
+                 and json.loads(rerouted.read_bytes())["terminals"] == json.loads(text_saved[0])["terminals"])
+            log[-1]["command"][-1] = rerouted.name
+            copy = rerouted.read_bytes()
+            case("A59.clear", wire_test+[str(rerouted), "--text-boxes", boxes], 0,
+                 lambda r: r["geometry_ok"] and r["text_ok"] and r["text_pairs"] == r["text_at_minimum"] == 5
+                 and r["closest_text_sample"][0]["gap"] == "2.500000" and not r["text_issues_count"]
+                 and not r["text_skipped_segments"] and not r["separate_groups_by_net_count"]
+                 and not r["crossings_without_junction_count"] and rerouted.read_bytes() == copy
+                 and text_saved == [(ROOT / path).read_bytes() for path in text_files])
+            log[-1]["command"][-3] = rerouted.name
     if not cli:
         print("SKIP native CLI cases (add --cli or --extended to run JLCEDA Pro)")
         return

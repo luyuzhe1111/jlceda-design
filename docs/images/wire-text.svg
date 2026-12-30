@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="520" viewBox="0 0 1200 520" role="img" aria-labelledby="title desc">
+<title id="title">原理图接线正确，文字能看清吗？</title>
+<desc id="desc">左右两图共用 LED_A 的两个端点。原直线穿过注释框，改线后中心线距文字框 30 mil。扣除半个笔画宽度 5 mil，剩余留白 25 mil。</desc>
+<rect width="1200" height="520" fill="#eef4f8"/>
+<g font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" fill="#142e49">
+<text x="32" y="46" font-size="28" font-weight="700">接线端点都对，文字能看清吗？</text>
+<text x="1165" y="44" font-size="17" fill="#47637a" text-anchor="end">A59　/　原理图文字留白　·　LED_A</text>
+<g transform="translate(20,0)">
+<rect x="12" y="75" width="556" height="375" rx="16" fill="#fff"/>
+<text x="38" y="118" font-size="21" font-weight="700" fill="#ae4028">01　直连穿过 LED_NOTE 注释框</text>
+<text x="38" y="149" font-size="16" fill="#516579">接线几何通过　·　文字被遮挡</text>
+<rect x="236" y="246" width="108" height="108" rx="1" fill="#fff2d8" stroke="#b87b12" stroke-dasharray="5 3"/>
+<text x="290" y="307" text-anchor="middle" fill="#74490a" font-size="20" font-weight="600">状态灯</text>
+<path d="M110 300 H227 M353 300 H470" stroke="#1f5a93" stroke-width="18" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<g fill="white" stroke="#103e66" stroke-width="3"><circle cx="110" cy="300" r="7"/><circle cx="470" cy="300" r="7"/></g>
+<g font-size="17" font-weight="600"><text x="94" y="306" text-anchor="end">R1.2</text><text x="487" y="306">D1.2</text></g>
+<path d="M236 300 H344" stroke="#af4127" stroke-opacity="0.63" stroke-width="18"/>
+<path d="M236 300 H203 V215 H244" fill="none" stroke="#af4127" stroke-width="2"/>
+<circle cx="236" cy="300" r="5" fill="white" stroke="#af4127" stroke-width="2"/>
+<text x="254" y="221" font-size="17" fill="#af4127">交点 (57, 40)</text>
+<rect x="36" y="381" width="508" height="46" rx="7" fill="#fff0eb"/>
+<text x="290" y="411" text-anchor="middle" font-size="17" font-weight="600" fill="#ae4028">第 1 段中心线与文字外框相交</text></g>
+<g transform="translate(600,0)">
+<rect x="12" y="75" width="556" height="375" rx="16" fill="#fff"/>
+<text x="38" y="118" font-size="21" font-weight="700" fill="#087664">02　端点不动，向上绕开文字</text>
+<text x="38" y="149" font-size="16" fill="#516579">接线几何通过　·　文字留白达到下限</text>
+<rect x="236" y="246" width="108" height="108" rx="1" fill="#fff2d8" stroke="#b87b12" stroke-dasharray="5 3"/>
+<text x="290" y="307" text-anchor="middle" fill="#74490a" font-size="20" font-weight="600">状态灯</text>
+<path d="M110 300 H182 V192 H398 V300 H470" stroke="#1f5a93" stroke-width="18" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<g fill="white" stroke="#103e66" stroke-width="3"><circle cx="110" cy="300" r="7"/><circle cx="470" cy="300" r="7"/></g>
+<g font-size="17" font-weight="600"><text x="94" y="306" text-anchor="end">R1.2</text><text x="487" y="306">D1.2</text></g>
+<path d="M290 201 V246 M282 201 H298 M282 246 H298" stroke="#087664" stroke-width="2"/>
+<text x="305" y="230" font-size="17" font-weight="700" fill="#087664">25 mil</text>
+<rect x="36" y="381" width="508" height="46" rx="7" fill="#e3f4ef"/>
+<text x="290" y="411" text-anchor="middle" font-size="17" font-weight="600" fill="#087664">留白 = 30 mil − 10 mil ÷ 2 = 25 mil</text></g>
+<text x="36" y="492" font-size="16" fill="#455f75">同尺度教学示意　·　虚框为输入的文字范围　·　导线笔画宽 10 mil　·　实际排版请复核最新图页或导出 PDF</text>
+</g></svg>

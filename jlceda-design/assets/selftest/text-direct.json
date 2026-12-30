@@ -1,0 +1,38 @@
+{
+  "unit": "10mil",
+  "y_axis": "up",
+  "terminals": [
+    {
+      "id": "R1.2",
+      "net": "LED_A",
+      "at": [
+        50,
+        40
+      ]
+    },
+    {
+      "id": "D1.2",
+      "net": "LED_A",
+      "at": [
+        70,
+        40
+      ]
+    }
+  ],
+  "wires": [
+    {
+      "id": "planned-wire",
+      "net": "LED_A",
+      "points": [
+        [
+          50,
+          40
+        ],
+        [
+          70,
+          40
+        ]
+      ]
+    }
+  ]
+}

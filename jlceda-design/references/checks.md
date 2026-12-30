@@ -171,6 +171,36 @@ python -B scripts/check.py endpoints assets/selftest/uart-sch.json
 - `case_variants` 按 ASCII 字母大小写分组，每种拼写给出脚数和一个定位样本，跳过以 $ 开头的网名。保留不同拼写独立统计，两类提示可能重叠。
 - `blank_pins` 单列空网，不推断 NC。默认模式下，三类中有任何记录时 `review_needed=true`，退出 1。均无记录时退出 0。没有任何已命名引脚、格式错误或同号异网时退出 2。检查不能确认实铜连通、ERC、DRC 或硬件功能。
 
+## 检查网名中的特殊字符
+
+两端看似使用同一标签，但高亮只覆盖一侧时，先查端点分组。每一侧都有两个脚也可能拆网。用 `endpoints --label-audit` 读原理图网表，读实体焊盘时加 `--physical`。只标记待复核拼写，所有连接统计仍按完整原名计算。
+
+在含 SKILL.md 的目录运行以下教学例。引脚表来自独立的连接要求，每组各含四个指定逻辑脚。
+
+```powershell
+python -B scripts/check.py endpoints assets/selftest/label-sch.json
+python -B scripts/check.py endpoints assets/selftest/label-sch.json --label-audit
+python -B scripts/check.py endpoints assets/selftest/label-pads.json --physical --label-audit
+python -B scripts/check.py links assets/selftest/label-links.csv assets/selftest/label-sch.json --limit 0
+python -B scripts/check.py endpoints assets/selftest/label-fixed.json --label-audit
+python -B scripts/check.py links assets/selftest/label-links.csv assets/selftest/label-fixed.json --limit 0
+```
+
+| 步骤 | 预期结果 |
+|---|---|
+| 1. 普通检查 | [网表节选](../assets/selftest/label-sch.json)有 8 脚、4 个网，每网 2 脚，没有空网、单脚网或纯大小写变体，退出 0 |
+| 2–3. 复核拼写 | 原理图和[焊盘快照](../assets/selftest/label-pads.json)各标出两组近似名称，退出 1。C2.1 所在网第 4 个字符是零宽空格 U+200B，D1.2 所在网第 4 个字符是全角下划线 U+FF3F。J1.1 的两个实体盘仍按一个逻辑脚计算 |
+| 4. 核对意图 | [独立分组表](../assets/selftest/label-links.csv)要求供电与总线各自成组。两组均拆成 2 脚加 2 脚，原应同网的引脚对各缺 2 × 2 对，合计 8 对，退出 1 |
+| 5–6. 复验 | [修正网表](../assets/selftest/label-fixed.json)没有字符提示，两个预期组均匹配，均退出 0。此处仅复核修正后的逻辑网表 |
+
+**如何定位**
+
+- `label_flags_count` 统计含指定字符的不同网名。看 `escaped` 的转义拼写、`ref` 与 `pin` 的首个定位样本。每个 `changes` 项含从 1 开始的码位序号 `position`、Unicode 码位 `code`、字符名称及仅供比较的 `mapped`。即使只出现一种拼写，也会提示。
+- `label_groups_count` 统计包含上述字符且比较后相似的多种拼写组。比较时忽略 Unicode 控制和格式字符、行及段分隔符，把特殊空格转为普通空格，全角 ASCII 可见字符转为半角，U+2010、U+2011、U+2212 转为短横线，再忽略 ASCII 大小写。空比较键不分组。不会统一数字和字母、删普通标点或猜测不同文字系统的相似字形。原有大小写检查照常保留。
+- `--limit` 控制各类示例条数，摘要每项最多显示 8 个字符变化或 8 种拼写。要看完整结果，在检查命令末尾加 `--report local-labels.json`，指定未占用的新文件名。特殊字符和原有待复查项都使命令退出 1。输入错误退出 2。
+
+先核对原理图跨页作用域、端口、极性与器件手册。刻意分开的网络应保留。确认意图后再修源图、重导网表、复查分组并同步 PCB，复核网类、差分对、覆铜及实铜连通，运行 ERC 和 DRC。导出时已被软件统一的拼写无法从当前快照恢复。
+
 ## 直连差分对极性
 
 两个网络都存在，且每个网络都有两个端点，接收端仍可能把 P、N 接反。用独立的收发脚号定义，分别核对原理图与 PCB。适用范围为点到点直连、两网独立、每个逻辑脚对应一个同号实体盘。

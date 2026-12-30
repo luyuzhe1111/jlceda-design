@@ -340,7 +340,46 @@ def review_two_pin(pin_nets, counts, members):
     return dict(two_pin_refs=total, two_pin_comparable=comparable, same_net_pairs=candidates)
 
 
-def endpoint_review(path, physical, *, device_peers=False, two_pin=False):
+def label_audit(members, location):
+    """Report Unicode lookalikes. These keys must never be used for connectivity."""
+    import unicodedata
+
+    flags, groups = [], []
+    buckets = defaultdict(list)
+    flagged = set()
+    lower = str.maketrans("ABCDEFGHIJKLMNOPQRSTUVWXYZ", "abcdefghijklmnopqrstuvwxyz")
+    for net in sorted(members):
+        parts, changes = [], []
+        for pos, ch in enumerate(net, 1):
+            category = unicodedata.category(ch)
+            if category in ("Cc", "Cf", "Zl", "Zp"):
+                kind, mapped = "control_or_format", ""
+            elif category == "Zs" and ch != " ":
+                kind, mapped = "special_space", " "
+            elif 0xFF01 <= ord(ch) <= 0xFF5E:
+                kind, mapped = "fullwidth", chr(ord(ch)-0xFEE0)
+            elif ord(ch) in (0x2010, 0x2011, 0x2212):
+                kind, mapped = "dash", "-"
+            else:
+                parts.append(ch)
+                continue
+            parts.append(mapped)
+            changes.append(dict(position=pos, code=f"U+{ord(ch):04X}", kind=kind,
+                                name=unicodedata.name(ch, "CONTROL"), mapped=mapped))
+        key = "".join(parts).translate(lower)
+        witness = dict(escaped=ascii(net), pins=len(members[net]), **location(members[net][0]))
+        if changes:
+            flags.append(dict(witness, changes=changes))
+            flagged.add(key)
+        if key:
+            buckets[key].append(witness)
+    for key, entries in buckets.items():
+        if key in flagged and len(entries) > 1:
+            groups.append(dict(spellings=entries))
+    return dict(label_flags=flags, label_groups=groups)
+
+
+def endpoint_review(path, physical, *, device_peers=False, two_pin=False, audit_labels=False):
     """Count logical endpoints by exact net label in one export. Never infer copper continuity."""
     pin_nets, counts = read_endpoints(path, physical)
     members = defaultdict(list)
@@ -375,6 +414,10 @@ def endpoint_review(path, physical, *, device_peers=False, two_pin=False):
     result = dict(logical_pins=len(pin_nets), named_nets=len(members), singletons=singletons,
                   case_variants=variants, blank_pins=blanks,
                   review_needed=bool(singletons or variants or blanks or local))
+    if audit_labels:
+        result.update(label_audit(members, location))
+        if result["label_flags"]:
+            result["review_needed"] = True
     if two_pin:
         result.update(review_two_pin(pin_nets, counts if physical else None, members))
         if result["same_net_pairs"]:
@@ -390,7 +433,8 @@ def run(args):
     if args.mode == "endpoints":
         paths = [args.export]
         report = endpoint_review(args.export, args.physical, device_peers=getattr(args, "device_peers", False),
-                                 two_pin=getattr(args, "two_pin", False))
+                                 two_pin=getattr(args, "two_pin", False),
+                                 audit_labels=getattr(args, "label_audit", False))
         failed = report["review_needed"]
     elif args.mode in ("wires", "bounds"):
         paths = [args.plan]
@@ -456,6 +500,10 @@ def brief(report, limit):
                 if key == "single_device_nets":
                     sample = [{k: v[:8] if k in ("pins", "pad_counts") else v for k, v in row.items()}
                               for row in sample]
+                if key in ("label_flags", "label_groups"):
+                    field = "changes" if key == "label_flags" else "spellings"
+                    sample = [dict(row, **{field: row[field][:8], field+"_count": len(row[field])})
+                              for row in sample]
                 if key == "cycle_candidates":
                     sample = [dict(row, pin_count=len(row["pins"]),
                                    **{k: row[k][:8] for k in ("pins", "expected", "observed")})
@@ -488,6 +536,8 @@ def main():
         harness.add_argument("sch_"+side, type=Path, help=side.upper()+" 端关联原理图快照")
         harness.add_argument("pads_"+side, type=Path, help=side.upper()+" 端 PCB 焊盘快照")
     endpoints = sub.add_parser("endpoints", parents=[options], help="单份网表排查单脚网、大小写变体及空网")
+    endpoints.add_argument("--label-audit", action="store_true",
+                           help="标出控制字符、特殊空格、全角 ASCII 和近似连字符，网名保持独立")
     endpoints.add_argument("--two-pin", action="store_true", help="列出恰有两个脚号且两端同网的位号，需人工确认用途")
     endpoints.add_argument("--device-peers", action="store_true", help="另查多个逻辑脚都属于同一位号的网络")
     endpoints.add_argument("export", type=Path, help="原理图网表、逻辑脚表或实体焊盘表")
@@ -525,6 +575,7 @@ def main():
     for flag in ("--bom-only", "--placement-only"):
         asm.add_argument(flag, action="append", default=[], metavar="REF=REASON")
     args = parser.parse_args()
+    escape_labels = getattr(args, "label_audit", False)
     if args.limit < 0:
         parser.error("--limit must be nonnegative")
     try:
@@ -542,7 +593,7 @@ def main():
             page = renderer[args.mode](full)
         if args.report:
             with args.report.open("x", encoding="utf-8") as f:
-                json.dump(full, f, ensure_ascii=False, indent=2, allow_nan=False)
+                json.dump(full, f, ensure_ascii=escape_labels, indent=2, allow_nan=False)
                 f.write("\n")
             result["report"] = str(args.report)
         if html:
@@ -551,7 +602,7 @@ def main():
             result["html"] = str(html)
     except (OSError, ValueError, csv.Error, ArithmeticError) as exc:
         result, code = {"mode": args.mode, "error": str(exc)}, 2
-    print(json.dumps(result, ensure_ascii=False, separators=(",", ":")))
+    print(json.dumps(result, ensure_ascii=escape_labels, separators=(",", ":")))
     return code
 
 

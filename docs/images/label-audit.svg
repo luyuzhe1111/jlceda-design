@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="520" viewBox="0 0 1200 520" role="img" aria-labelledby="title desc">
+<title id="title">两个网名看起来一样，为什么仍然断开</title>
+<desc id="desc">两组标签各有两个逻辑引脚，单脚网检查不会报警。供电标签包含零宽空格，CAN 标签含有全角下划线。独立分组表确认了两处拆网。</desc>
+<rect width="1200" height="520" fill="#eff4f8"/>
+<g font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" fill="#142e49">
+<text x="36" y="46" font-size="28" font-weight="700">每个网都有两个脚，连接为什么还会断？</text>
+<text x="1162" y="43" font-size="17" fill="#496277" text-anchor="end">A57　/　原理图与 PCB 网名复查</text>
+<text x="37" y="83" font-size="17">单脚网 0 个　　　实际网名 4 个　　　按独立引脚表应有 2 组连接</text>
+<g transform="translate(0,0)">
+<rect x="34" y="106" width="552" height="337" rx="14" fill="#fff" stroke="#d2dfeb"/>
+<text x="58" y="145" font-weight="700" font-size="21">供电网络</text>
+<text x="560" y="144" font-size="15" fill="#a73a18" text-anchor="end">同一组被拆成两个网</text>
+<path d="M58 163 H560 M58 226 H560 M58 294 H560" stroke="#dae4eb"/>
+<g font-size="17" fill="#415b71"><text x="58" y="203">U1.5  +  C1.1</text><text x="58" y="268">U2.8  +  C2.1</text></g>
+<g font-family="Consolas, monospace" font-weight="700" font-size="22">
+<text x="278" y="203">VCC_3V3</text>
+<text x="278" y="268">VCC</text><rect x="319" y="240" width="102" height="39" rx="6" fill="#fee9d8"/>
+<text x="370" y="267" font-size="21" fill="#a73a18" text-anchor="middle">U+200B</text>
+<text x="425" y="268">_3V3</text></g>
+<text x="58" y="331" font-size="17" fill="#9e3917">第 4 个字符为零宽空格，橙色框标注其码位</text>
+<rect x="56" y="359" width="507" height="59" rx="8" fill="#e3f4ef"/>
+<text x="75" y="396" font-size="18" font-weight="600" fill="#066c57">核对设计后　　VCC_3V3　　4 个逻辑脚同组</text>
+</g>
+<g transform="translate(580,0)">
+<rect x="34" y="106" width="552" height="337" rx="14" fill="#fff" stroke="#d2dfeb"/>
+<text x="58" y="145" font-weight="700" font-size="21">CAN 高线</text>
+<text x="560" y="144" font-size="15" fill="#a73a18" text-anchor="end">同一组被拆成两个网</text>
+<path d="M58 163 H560 M58 226 H560 M58 294 H560" stroke="#dae4eb"/>
+<g font-size="17" fill="#415b71"><text x="58" y="203">U3.7  +  TP1.1</text><text x="58" y="268">J1.1  +  D1.2</text></g>
+<g font-family="Consolas, monospace" font-weight="700" font-size="22">
+<text x="278" y="203">CAN_H</text>
+<text x="278" y="268">CAN</text><rect x="319" y="240" width="102" height="39" rx="6" fill="#fee9d8"/>
+<text x="370" y="267" font-size="21" fill="#a73a18" text-anchor="middle">U+FF3F</text>
+<text x="425" y="268">H</text></g>
+<text x="58" y="331" font-size="17" fill="#9e3917">第 4 个字符为全角下划线，橙色框标注其码位</text>
+<rect x="56" y="359" width="507" height="59" rx="8" fill="#e3f4ef"/>
+<text x="75" y="396" font-size="18" font-weight="600" fill="#066c57">核对设计后　　CAN_H　　4 个逻辑脚同组</text>
+</g>
+<text x="36" y="486" font-size="16" fill="#405c75">教学网表节选　·　先核对分组与作用域，再修正源图并同步 PCB。近似拼写只提示复核，不自动并网。</text>
+<text x="1163" y="486" text-anchor="end" font-size="16" fill="#405c75">不代表铜连接已验证</text>
+</g></svg>

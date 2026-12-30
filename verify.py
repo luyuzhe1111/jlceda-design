@@ -134,7 +134,7 @@ def verify(cli, log, extended=False):
              and all(r["differences_sample"][0][k] is None for k in ("expected", "schematic", "pcb")))
         case("A24.install", [S+"selftest.py", "--json"], 0,
              lambda r: r["status"] == "passed" and r["scope"] == "offline_samples_only"
-             and r["package"]["files"] >= 136
+             and r["package"]["files"] >= 140
              and r["schematic"] == dict(length=36, bends=4, crossings=0)
              and r["handoff"] == dict(ref="D1", pin="2", type="shared_deviation",
                                        expected="LED_A", schematic="GND", pcb="GND")
@@ -580,6 +580,31 @@ def verify(cli, log, extended=False):
                  lambda r: r["geometry_ok"] and r["terminal_count"] == 3 and r["orthogonal_segments"] == 7
                  and not r["crossings_without_junction_count"] and not r["separate_groups_by_net_count"])
             log[-1]["command"][-1] = out.name
+        labels = [data+"label-"+name for name in ("sch.json", "pads.json", "fixed.json", "links.csv")]
+        label_saved = [(ROOT / f).read_bytes() for f in labels]
+        audit = ["--label-audit"]
+
+        def label_check(r):
+            flags = r["label_flags_sample"]
+            return (r["logical_pins"] == 8 and r["named_nets"] == 4 and r["singletons_count"] == 0
+                    and r["label_groups_count"] == r["label_flags_count"] == 2
+                    and [row["changes"][0]["code"] for row in flags] == ["U+FF3F", "U+200B"]
+                    and all(row["changes"][0]["position"] == 4 and row["pins"] == 2 for row in flags)
+                    and [row["ref"] for row in flags] == ["D1", "C2"])
+
+        case("A57.base", screen+[labels[0]], 0,
+             lambda r: r["named_nets"] == 4 and not r["review_needed"] and "label_flags_count" not in r)
+        case("A57.sch", screen+[labels[0]]+audit, 1, label_check)
+        case("A57.pcb", screen+[labels[1], "--physical"]+audit, 1,
+             lambda r: label_check(r) and r["physical_pads"] == 9)
+        check_groups = [S+"check.py", "links", labels[3]]
+        case("A57.split", check_groups+[labels[0], "--limit", "0"], 1,
+             lambda r: r["split_groups"] == 2 and r["lost_pairs"] == 8 and not r["merged_nets"])
+        case("A57.fixed", screen+[labels[2]]+audit, 0,
+             lambda r: r["named_nets"] == 2 and r["label_flags_count"] == r["label_groups_count"] == 0)
+        case("A57.links", check_groups+[labels[2], "--limit", "0"], 0,
+             lambda r: r["match"] and r["matched_groups_count"] == 2 and r["selected_pins"] == 8
+             and label_saved == [(ROOT / f).read_bytes() for f in labels])
     if not cli:
         print("SKIP native CLI cases (add --cli or --extended to run JLCEDA Pro)")
         return

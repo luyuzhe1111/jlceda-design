@@ -15,7 +15,7 @@
 | A6 装配核对 | `python jlceda-design/scripts/check.py assembly examples/led/bom.csv examples/led/cpl.csv --fitted examples/led/fitted.csv` | 退出 0，3 个应装位号，无差异 |
 | A7 单段铜压降 | `python jlceda-design/scripts/calc.py copper --amps 1 --temp-c 60 --section 10.16,0.4064,35` | 退出 0，约 14.25 mV，改前约 22.80 mV |
 
-## 扩展验收 A8–A56
+## 扩展验收 A8–A57
 
 **A8 导线组内断点**　下方第一条命令中，官方校验报告 0 错误，组内检查仍应退出 1。第 5、6 行的端点相差 0.01 英寸。第二条命令复验基准图页，应退出 0。[看坐标与判读方法](../examples/native/README.md)。
 
@@ -394,6 +394,17 @@ python -B jlceda-design/scripts/native.py wire-groups local-tee-retry.esch2 --co
 python -B jlceda-design/scripts/native.py spacing jlceda-design/assets/selftest/via-near.epcb2 --min-clearance-mil 9
 python -B jlceda-design/scripts/native.py via-spacing jlceda-design/assets/selftest/via-near.epcb2 --min-via-clearance-mil 9
 python -B jlceda-design/scripts/native.py via-spacing jlceda-design/assets/selftest/via-limit.epcb2 --min-via-clearance-mil 9
+```
+
+**A57 网名特殊字符与拆网复查**　仅需 Python，依次退出 0、1、1、1、0、0。前两条比较同一份原理图网表，第三条读焊盘快照，第四条用独立引脚表确认拆网，最后两条复核修正后的逻辑网表。见[对照图](images/label-audit.svg)和[判读方法](../jlceda-design/references/checks.md#检查网名中的特殊字符)。
+
+```powershell
+python -B jlceda-design/scripts/check.py endpoints jlceda-design/assets/selftest/label-sch.json
+python -B jlceda-design/scripts/check.py endpoints jlceda-design/assets/selftest/label-sch.json --label-audit
+python -B jlceda-design/scripts/check.py endpoints jlceda-design/assets/selftest/label-pads.json --physical --label-audit
+python -B jlceda-design/scripts/check.py links jlceda-design/assets/selftest/label-links.csv jlceda-design/assets/selftest/label-sch.json --limit 0
+python -B jlceda-design/scripts/check.py endpoints jlceda-design/assets/selftest/label-fixed.json --label-audit
+python -B jlceda-design/scripts/check.py links jlceda-design/assets/selftest/label-links.csv jlceda-design/assets/selftest/label-fixed.json --limit 0
 ```
 
 A1–A3 使用独立构造的 .esch2 和 .epcb2 源文件。脚本仅在新文件里生成候选，不回写已打开的工程。电气连通、净距、温升和制造状态需进一步验证。

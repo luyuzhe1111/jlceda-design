@@ -1,5 +1,5 @@
 {
-  "started": "2026-12-30T06:14:49.061193+00:00",
+  "started": "2026-12-30T07:18:34.771743+00:00",
   "python": "3.13.9",
   "platform": "Windows",
   "cli": null,
@@ -881,7 +881,7 @@
         "status": "passed",
         "scope": "offline_samples_only",
         "package": {
-          "files": 136
+          "files": 140
         },
         "schematic": {
           "length": 36,
@@ -4524,6 +4524,319 @@
         "errors_count": 0,
         "crossings_without_junction_count": 0,
         "mode": "wires"
+      }
+    },
+    {
+      "case": "A57.base",
+      "command": [
+        "python",
+        "-B",
+        "jlceda-design/scripts/check.py",
+        "endpoints",
+        "jlceda-design/assets/selftest/label-sch.json"
+      ],
+      "expected_exit": 0,
+      "actual_exit": 0,
+      "passed": true,
+      "result": {
+        "logical_pins": 8,
+        "named_nets": 4,
+        "singletons_count": 0,
+        "case_variants_count": 0,
+        "blank_pins_count": 0,
+        "review_needed": false,
+        "mode": "endpoints"
+      }
+    },
+    {
+      "case": "A57.sch",
+      "command": [
+        "python",
+        "-B",
+        "jlceda-design/scripts/check.py",
+        "endpoints",
+        "jlceda-design/assets/selftest/label-sch.json",
+        "--label-audit"
+      ],
+      "expected_exit": 1,
+      "actual_exit": 1,
+      "passed": true,
+      "result": {
+        "logical_pins": 8,
+        "named_nets": 4,
+        "singletons_count": 0,
+        "case_variants_count": 0,
+        "blank_pins_count": 0,
+        "review_needed": true,
+        "label_flags_count": 2,
+        "label_flags_sample": [
+          {
+            "escaped": "'CAN\\uff3fH'",
+            "pins": 2,
+            "ref": "D1",
+            "pin": "2",
+            "changes": [
+              {
+                "position": 4,
+                "code": "U+FF3F",
+                "kind": "fullwidth",
+                "name": "FULLWIDTH LOW LINE",
+                "mapped": "_"
+              }
+            ],
+            "changes_count": 1
+          },
+          {
+            "escaped": "'VCC\\u200b_3V3'",
+            "pins": 2,
+            "ref": "C2",
+            "pin": "1",
+            "changes": [
+              {
+                "position": 4,
+                "code": "U+200B",
+                "kind": "control_or_format",
+                "name": "ZERO WIDTH SPACE",
+                "mapped": ""
+              }
+            ],
+            "changes_count": 1
+          }
+        ],
+        "label_groups_count": 2,
+        "label_groups_sample": [
+          {
+            "spellings": [
+              {
+                "escaped": "'CAN_H'",
+                "pins": 2,
+                "ref": "TP1",
+                "pin": "1"
+              },
+              {
+                "escaped": "'CAN\\uff3fH'",
+                "pins": 2,
+                "ref": "D1",
+                "pin": "2"
+              }
+            ],
+            "spellings_count": 2
+          },
+          {
+            "spellings": [
+              {
+                "escaped": "'VCC_3V3'",
+                "pins": 2,
+                "ref": "C1",
+                "pin": "1"
+              },
+              {
+                "escaped": "'VCC\\u200b_3V3'",
+                "pins": 2,
+                "ref": "C2",
+                "pin": "1"
+              }
+            ],
+            "spellings_count": 2
+          }
+        ],
+        "mode": "endpoints"
+      }
+    },
+    {
+      "case": "A57.pcb",
+      "command": [
+        "python",
+        "-B",
+        "jlceda-design/scripts/check.py",
+        "endpoints",
+        "jlceda-design/assets/selftest/label-pads.json",
+        "--physical",
+        "--label-audit"
+      ],
+      "expected_exit": 1,
+      "actual_exit": 1,
+      "passed": true,
+      "result": {
+        "logical_pins": 8,
+        "named_nets": 4,
+        "singletons_count": 0,
+        "case_variants_count": 0,
+        "blank_pins_count": 0,
+        "review_needed": true,
+        "label_flags_count": 2,
+        "label_flags_sample": [
+          {
+            "escaped": "'CAN\\uff3fH'",
+            "pins": 2,
+            "ref": "D1",
+            "pin": "2",
+            "pads": 1,
+            "changes": [
+              {
+                "position": 4,
+                "code": "U+FF3F",
+                "kind": "fullwidth",
+                "name": "FULLWIDTH LOW LINE",
+                "mapped": "_"
+              }
+            ],
+            "changes_count": 1
+          },
+          {
+            "escaped": "'VCC\\u200b_3V3'",
+            "pins": 2,
+            "ref": "C2",
+            "pin": "1",
+            "pads": 1,
+            "changes": [
+              {
+                "position": 4,
+                "code": "U+200B",
+                "kind": "control_or_format",
+                "name": "ZERO WIDTH SPACE",
+                "mapped": ""
+              }
+            ],
+            "changes_count": 1
+          }
+        ],
+        "label_groups_count": 2,
+        "label_groups_sample": [
+          {
+            "spellings": [
+              {
+                "escaped": "'CAN_H'",
+                "pins": 2,
+                "ref": "TP1",
+                "pin": "1",
+                "pads": 1
+              },
+              {
+                "escaped": "'CAN\\uff3fH'",
+                "pins": 2,
+                "ref": "D1",
+                "pin": "2",
+                "pads": 1
+              }
+            ],
+            "spellings_count": 2
+          },
+          {
+            "spellings": [
+              {
+                "escaped": "'VCC_3V3'",
+                "pins": 2,
+                "ref": "C1",
+                "pin": "1",
+                "pads": 1
+              },
+              {
+                "escaped": "'VCC\\u200b_3V3'",
+                "pins": 2,
+                "ref": "C2",
+                "pin": "1",
+                "pads": 1
+              }
+            ],
+            "spellings_count": 2
+          }
+        ],
+        "physical_pads": 9,
+        "mode": "endpoints"
+      }
+    },
+    {
+      "case": "A57.split",
+      "command": [
+        "python",
+        "-B",
+        "jlceda-design/scripts/check.py",
+        "links",
+        "jlceda-design/assets/selftest/label-links.csv",
+        "jlceda-design/assets/selftest/label-sch.json",
+        "--limit",
+        "0"
+      ],
+      "expected_exit": 1,
+      "actual_exit": 1,
+      "passed": true,
+      "result": {
+        "scope": "selected groups only, exact logical membership, not copper or net names",
+        "groups": 2,
+        "selected_pins": 8,
+        "comparable_pins": 8,
+        "outside_pins": 0,
+        "split_groups": 2,
+        "merged_nets": 0,
+        "unlisted_pins": 0,
+        "missing_pins": 0,
+        "blank_pins": 0,
+        "matched_groups_count": 0,
+        "differences_count": 2,
+        "lost_pairs": 8,
+        "gained_pairs": 0,
+        "match": false,
+        "mode": "links"
+      }
+    },
+    {
+      "case": "A57.fixed",
+      "command": [
+        "python",
+        "-B",
+        "jlceda-design/scripts/check.py",
+        "endpoints",
+        "jlceda-design/assets/selftest/label-fixed.json",
+        "--label-audit"
+      ],
+      "expected_exit": 0,
+      "actual_exit": 0,
+      "passed": true,
+      "result": {
+        "logical_pins": 8,
+        "named_nets": 2,
+        "singletons_count": 0,
+        "case_variants_count": 0,
+        "blank_pins_count": 0,
+        "review_needed": false,
+        "label_flags_count": 0,
+        "label_groups_count": 0,
+        "mode": "endpoints"
+      }
+    },
+    {
+      "case": "A57.links",
+      "command": [
+        "python",
+        "-B",
+        "jlceda-design/scripts/check.py",
+        "links",
+        "jlceda-design/assets/selftest/label-links.csv",
+        "jlceda-design/assets/selftest/label-fixed.json",
+        "--limit",
+        "0"
+      ],
+      "expected_exit": 0,
+      "actual_exit": 0,
+      "passed": true,
+      "result": {
+        "scope": "selected groups only, exact logical membership, not copper or net names",
+        "groups": 2,
+        "selected_pins": 8,
+        "comparable_pins": 8,
+        "outside_pins": 0,
+        "split_groups": 0,
+        "merged_nets": 0,
+        "unlisted_pins": 0,
+        "missing_pins": 0,
+        "blank_pins": 0,
+        "matched_groups_count": 2,
+        "differences_count": 0,
+        "lost_pairs": 0,
+        "gained_pairs": 0,
+        "match": true,
+        "mode": "links"
       }
     }
   ]

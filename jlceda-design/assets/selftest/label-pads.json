@@ -1,0 +1,102 @@
+{
+  "kind": "pads",
+  "version": 1,
+  "project": "label-demo",
+  "document": "pcb-label",
+  "padCount": 9,
+  "components": [
+    {
+      "id": "U1",
+      "ref": "U1",
+      "pads": [
+        {
+          "id": "U1-5",
+          "pin": "5",
+          "net": "VCC_3V3"
+        }
+      ]
+    },
+    {
+      "id": "C1",
+      "ref": "C1",
+      "pads": [
+        {
+          "id": "C1-1",
+          "pin": "1",
+          "net": "VCC_3V3"
+        }
+      ]
+    },
+    {
+      "id": "U2",
+      "ref": "U2",
+      "pads": [
+        {
+          "id": "U2-8",
+          "pin": "8",
+          "net": "VCC\u200b_3V3"
+        }
+      ]
+    },
+    {
+      "id": "C2",
+      "ref": "C2",
+      "pads": [
+        {
+          "id": "C2-1",
+          "pin": "1",
+          "net": "VCC\u200b_3V3"
+        }
+      ]
+    },
+    {
+      "id": "U3",
+      "ref": "U3",
+      "pads": [
+        {
+          "id": "U3-7",
+          "pin": "7",
+          "net": "CAN_H"
+        }
+      ]
+    },
+    {
+      "id": "TP1",
+      "ref": "TP1",
+      "pads": [
+        {
+          "id": "TP1-1",
+          "pin": "1",
+          "net": "CAN_H"
+        }
+      ]
+    },
+    {
+      "id": "J1",
+      "ref": "J1",
+      "pads": [
+        {
+          "id": "J1-1",
+          "pin": "1",
+          "net": "CAN\uff3fH"
+        },
+        {
+          "id": "J1-1b",
+          "pin": "1",
+          "net": "CAN\uff3fH"
+        }
+      ]
+    },
+    {
+      "id": "D1",
+      "ref": "D1",
+      "pads": [
+        {
+          "id": "D1-2",
+          "pin": "2",
+          "net": "CAN\uff3fH"
+        }
+      ]
+    }
+  ]
+}

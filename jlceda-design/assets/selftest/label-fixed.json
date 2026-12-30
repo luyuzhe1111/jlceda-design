@@ -1,0 +1,92 @@
+{
+  "components": {
+    "U1": {
+      "props": {
+        "Designator": "U1"
+      },
+      "pinInfoMap": {
+        "5": {
+          "number": "5",
+          "net": "VCC_3V3"
+        }
+      }
+    },
+    "C1": {
+      "props": {
+        "Designator": "C1"
+      },
+      "pinInfoMap": {
+        "1": {
+          "number": "1",
+          "net": "VCC_3V3"
+        }
+      }
+    },
+    "U2": {
+      "props": {
+        "Designator": "U2"
+      },
+      "pinInfoMap": {
+        "8": {
+          "number": "8",
+          "net": "VCC_3V3"
+        }
+      }
+    },
+    "C2": {
+      "props": {
+        "Designator": "C2"
+      },
+      "pinInfoMap": {
+        "1": {
+          "number": "1",
+          "net": "VCC_3V3"
+        }
+      }
+    },
+    "U3": {
+      "props": {
+        "Designator": "U3"
+      },
+      "pinInfoMap": {
+        "7": {
+          "number": "7",
+          "net": "CAN_H"
+        }
+      }
+    },
+    "TP1": {
+      "props": {
+        "Designator": "TP1"
+      },
+      "pinInfoMap": {
+        "1": {
+          "number": "1",
+          "net": "CAN_H"
+        }
+      }
+    },
+    "J1": {
+      "props": {
+        "Designator": "J1"
+      },
+      "pinInfoMap": {
+        "1": {
+          "number": "1",
+          "net": "CAN_H"
+        }
+      }
+    },
+    "D1": {
+      "props": {
+        "Designator": "D1"
+      },
+      "pinInfoMap": {
+        "2": {
+          "number": "2",
+          "net": "CAN_H"
+        }
+      }
+    }
+  }
+}

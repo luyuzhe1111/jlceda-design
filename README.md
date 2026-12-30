@@ -36,6 +36,7 @@ python jlceda-design/scripts/preview.py via examples/native/vias.epcb2 examples/
 
 | 工程问题 | 观察结果 | 复现 |
 |---|---|---|
+| 网名看起来一样，为什么还是断网？ | 每个网都有两个脚。定位零宽空格和全角下划线，再按独立引脚表复核两组拆网 | [对照图](docs/images/label-audit.svg) · [网名复查](jlceda-design/references/checks.md#检查网名中的特殊字符) |
 | 走线之间合格，过孔外环还差多少？ | 线对线检查通过后，另查顶层电源线到地过孔的净距。比较 8 和 9 mil，并排除只连内层的埋孔 | [同尺度对照](docs/images/via-spacing.svg) · [复验步骤](jlceda-design/references/layout.md#检查外层走线到过孔外环的净距) |
 | 测试点正对主线拐角，怎么接？ | 保持三个引脚和出线方向不变，比较备用主线，把拐角前移一格，留出垂直接入的直段 | [接线对照](docs/images/tee-retry.svg) · [复验步骤](jlceda-design/references/checks.md#比较三脚接线的备用主线) |
 | 密集引脚旁怎样留出一段直线再拐弯？ | 给 R1.2 和 D1.2 各留两个栅格，保留原端点并绕开已有地线，另存 .esch2 副本 | [直出距离对照](docs/images/pin-lead.svg) · [复验步骤](jlceda-design/references/checks.md#按引脚预留直出距离) |
@@ -77,13 +78,13 @@ python jlceda-design/scripts/preview.py via examples/native/vias.epcb2 examples/
 python -B verify.py --offline
 ```
 
-预期 **PASS 87/87**。验收器会核对每次退出码及关键字段。故障案例要准确报出预置问题才算通过。打开[离线日志](docs/offline.json)或[逐项复验命令](docs/commands.md)查看证据。
+预期 **PASS 93/93**。验收器会核对每次退出码及关键字段。故障案例要准确报出预置问题才算通过。打开[离线日志](docs/offline.json)或[逐项复验命令](docs/commands.md)查看证据。
 
 | 想验证什么 | 运行命令 | 预期结果 |
 |---|---|---|
 | 快速检查 4 个基础目标 | `python -B verify.py` | PASS 5/5 |
 | 复现原演示视频，含官方校验 | `python -B verify.py --cli` | PASS 10/10 |
-| 运行全部 56 个目标，含官方校验 | `python -B verify.py --extended` | PASS 149/149 |
+| 运行全部 57 个目标，含官方校验 | `python -B verify.py --extended` | PASS 155/155 |
 
 后两项需安装[嘉立创 EDA 专业版](https://pro.lceda.cn/)，将 `lceda-pro` 或 `easyeda-pro` 所在目录加入 PATH。用 `lceda-pro format validate --help` 检查支持情况。验收只用教学输入，无需打开私人项目。可追加 `--report local-review.json` 另存日志。
 

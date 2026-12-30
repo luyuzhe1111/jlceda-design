@@ -134,7 +134,7 @@ def verify(cli, log, extended=False):
              and all(r["differences_sample"][0][k] is None for k in ("expected", "schematic", "pcb")))
         case("A24.install", [S+"selftest.py", "--json"], 0,
              lambda r: r["status"] == "passed" and r["scope"] == "offline_samples_only"
-             and r["package"]["files"] >= 130
+             and r["package"]["files"] >= 133
              and r["schematic"] == dict(length=36, bends=4, crossings=0)
              and r["handoff"] == dict(ref="D1", pin="2", type="shared_deviation",
                                        expected="LED_A", schematic="GND", pcb="GND")
@@ -566,6 +566,20 @@ def verify(cli, log, extended=False):
             case("A54.blocked", [S+"route.py", data+"lead-blocked.json", str(blocked)], 1,
                  lambda r: r["status"] == "no_path" and not blocked.exists())
             log[-1]["command"][-1] = blocked.name
+            fail = Path(tmp) / "local-tee-corner.json"
+            out = Path(tmp) / "local-tee-retry.json"
+            case("A55.corner", [S+"route.py", "--tee", data+"tee-corner.json", str(fail)], 1,
+                 lambda r: r["status"] == "no_path" and not fail.exists())
+            log[-1]["command"][-1] = fail.name
+            case("A55.retry", [S+"route.py", "--tee", data+"tee-retry.json", str(out)], 0,
+                 lambda r: r["junction"] == [54, 44] and r["length"] == 30 and r["bends"] == 4
+                 and r["comparison"]["selected"] == "alternative" and r["comparison"]["initial_length"] is None
+                 and json.loads(out.read_bytes())["source_lines"][2] == [54,46,54,44])
+            log[-1]["command"][-1] = out.name
+            case("A55.check", [S+"check.py", "wires", str(out)], 0,
+                 lambda r: r["geometry_ok"] and r["terminal_count"] == 3 and r["orthogonal_segments"] == 7
+                 and not r["crossings_without_junction_count"] and not r["separate_groups_by_net_count"])
+            log[-1]["command"][-1] = out.name
     if not cli:
         print("SKIP native CLI cases (add --cli or --extended to run JLCEDA Pro)")
         return
@@ -698,6 +712,22 @@ def verify(cli, log, extended=False):
              lambda r: r["wire_groups"]["groups"] == 2 and r["contacts"]["segments"] == 10
              and r["contacts"]["crossing_count"] == r["contacts"]["review_count"] == 0)
         log[-1]["command"][-2] = tee_page.name
+        retry = Path(tmp) / "local-tee-retry.esch2"
+        retry_inputs = [data+"tee-neighbor.esch2", data+"tee-retry-order.json"]
+        retry_saved = [(ROOT / f).read_bytes() for f in retry_inputs]
+        for label, action in [("write", "reroute-wire"), ("audit", "audit-route")]:
+            case("A55."+label, tool+[action, *retry_inputs, str(retry), "--tee"], 0,
+                 lambda r: r["exact"] and r["candidate"]["ok"] and not r["candidate"]["warnings"]
+                 and r["reroute"]["comparison"]["selected"] == "alternative"
+                 and r["reroute"]["tee"]["at"] == [54, 44] and r["reroute"]["tee"]["degree"] == 3
+                 and r["candidate_groups"]["status"] == "connected"
+                 and retry.read_bytes().splitlines()[5:9] == retry_saved[0].splitlines()[5:9]
+                 and retry_saved == [(ROOT / f).read_bytes() for f in retry_inputs])
+            log[-1]["command"][-2] = retry.name
+        case("A55.contacts", tool+["wire-groups", str(retry), "--contacts"], 0,
+             lambda r: r["contacts"]["segments"] == 8 and r["contacts"]["review_count"] == 0
+             and r["contacts"]["crossing_count"] == 0)
+        log[-1]["command"][-2] = retry.name
         shifted = Path(tmp) / "local-tee-shift.esch2"
         shifted.write_bytes(tee_page.read_bytes().replace(b'"startY":60,', b'"startY":61,', 1))
         case("A31.shift", tool+["audit-route", tee_src, tee_order, str(shifted), "--tee"], 1,

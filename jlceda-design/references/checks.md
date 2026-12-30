@@ -95,8 +95,30 @@ python -B scripts/check.py wires local-tee.json
 
 1. 按电路意图选前两脚为主线两端，第三脚为支线起点。按真实引脚出线边规划。先避开第三脚和指定障碍求主线，再固定主线寻找最短可行支线，同长时优先少转弯。支线只允许垂直接入主线直段内部的栅格点，不能接到主线端点、转角或穿过主线。
 2. 查看 `junction`、`trunk_length`、`branch_length` 和 `bends`。T 点本身不算转弯。三条折线按第一脚到接点、接点到第二脚、第三脚到接点排序。`source_lines` 是三份独立的扁平坐标数组，不要拼成一条连续线。复核 `geometry_ok` 以及交叉、分组两项均为零。
-3. 工具只比较固定主线下的支线，不保证三脚全局最短。退出 1 时换窗口或复查端点次序，不能推断整页无解。最多 512 个直段。输入有误、超限或输出已占用时退出 2。仅在成功生成新文件后运行第二条命令。
+3. 默认固定一条主线，可选[比较备用主线](#比较三脚接线的备用主线)，不保证三脚全局最短。退出 1 时换窗口或复查端点次序，不能推断整页无解。最多 512 个直段。输入有误、超限或输出已占用时退出 2。仅在成功生成新文件后运行第二条命令。
 4. 输出是接线计划。有符合条件的图页时，用原始三脚输入构造[原生 T 接修订单](revision.md#在图页副本上增加-t-接)，不要把规划输出当作修订单。实际写图时按[客户端流程](cli.md)核对每条折线，回读接点处的三条直段是否真有相同端点，核对三脚实际网名、跨页作用域和 ERC。测试点新增时也要确认封装、板面空间和探针可达性，再按[转板三方核对](#转板三方核对)检查实体盘。
+
+## 比较三脚接线的备用主线
+
+第三脚沿实际方向引出时，第一步就碰到主线拐角怎么办？先确认三个端点、网名和 `side`。保持前两脚为主线两端，第三脚为支线。在 `--tee` 输入的顶层设置 `alternatives`，原生修订单则放在 `route` 内。只接受 0 至 8 的整数。省略或填 0 时只试原主线，输出不含比较字段。两脚模式不接受此项。
+
+在含 SKILL.md 的目录用空闲文件名运行。前三条仅用 Python，后三条需要嘉立创 EDA 专业版 CLI。
+
+```sh
+python -B scripts/route.py --tee assets/selftest/tee-corner.json local-tee-corner.json
+python -B scripts/route.py --tee assets/selftest/tee-retry.json local-tee-retry.json
+python -B scripts/check.py wires local-tee-retry.json
+python -B scripts/native.py reroute-wire assets/selftest/tee-neighbor.esch2 assets/selftest/tee-retry-order.json local-tee-retry.esch2 --tee
+python -B scripts/native.py audit-route assets/selftest/tee-neighbor.esch2 assets/selftest/tee-retry-order.json local-tee-retry.esch2 --tee
+python -B scripts/native.py wire-groups local-tee-retry.esch2 --contacts
+```
+
+1. [默认输入](../assets/selftest/tee-corner.json)的 TP1.1 从 (54, 46) 向下走一格，在 (54, 44) 碰到拐角。程序返回 `no_path`，退出 1，不写文件。
+2. [允许重试](../assets/selftest/tee-retry.json)后，主线从 x=52 开始绕过标签，(54, 44) 落在水平直段内部。接点拆成三个共端点的线段。主线长 28，支线长 2，合计 7 段、4 个转弯。长度单位沿用输入坐标。
+3. 看 `comparison`。本例允许重试 5 次，实际试了 4 次（`retries`）。含原主线共 3 条不同主线（`trunks`），其中 2 条可接入（`feasible`）。`initial_length` 为原方案含支线的总长，原方案接不上时为 `null`。`selected` 为 `initial` 或 `alternative`。
+4. [图页修订单](../assets/selftest/tee-retry-order.json)还会避开同页其他导线。用 `audit-route` 核对副本，确认 `reroute.tee.degree` 和 `leaves` 都是 3，再用 `wire-groups --contacts` 核对 GND。样例只含导线、网名和元数据，引脚位置来自输入。真实工程仍要核对符号、网表、ERC、探针空间与信号负载。
+
+**搜索范围**　按原主线各直段从长到短、同长按坐标排序，每段取中部一条栅格边，跳过紧邻主线端点的边。每次只在搜索主线时排除其中一条边，支线仍可使用。每条不同主线都按原有直出距离、避障和邻线要求独立接入支线。按总长、转弯数、支线长依次择优，完全相同时沿用先找到的方案。每次重试最多增加一次主线和一次支线搜索，建议先用小窗口。有限次重试无法保证全局最短或穷尽所有解。
 
 ## 接线几何
 

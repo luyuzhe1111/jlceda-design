@@ -30,7 +30,12 @@ def box(values):
 
 
 def parse(job, *, tee=False):
-    fields(job, "bounds grid margin y_axis pins avoid")
+    keys = "bounds grid margin y_axis pins avoid"
+    if tee and isinstance(job, dict) and "alternatives" in job:
+        keys += " alternatives"
+        count = job["alternatives"]
+        require(type(count) is int and 0 <= count <= 8, "alternatives 需要 0 至 8 的整数")
+    fields(job, keys)
     x0, y0, x1, y1 = box(job["bounds"])
     step, margin = job["grid"], job["margin"]
     require(type(step) is int and step > 0 and type(margin) is int and margin >= 0,
@@ -200,7 +205,11 @@ def checked(draft):
     return draft
 
 
-def plan_tee(job, *, edge_clear=None):
+class SegmentLimit(ValueError):
+    """An otherwise connected candidate exceeded the output format's segment budget."""
+
+
+def plan_tee(job, *, edge_clear=None, segment_limit=512):
     """Route pins 1 and 2 first, then split a straight span for pin 3."""
     pins, directions, blocks = parse(job, tee=True)
     a, b, c = (tuple(pin["at"]) for pin in pins)
@@ -216,6 +225,66 @@ def plan_tee(job, *, edge_clear=None):
                   leave=rules[0], enter=rules[1])
     if main is None:
         return None
+
+    limit = job.get("alternatives", 0)
+    oversized = False
+
+    def attach(candidate):
+        nonlocal oversized
+        try:
+            return connect_branch(job, candidate, pins, directions, blocks, rules, edge_clear,
+                                  min(512, segment_limit))
+        except SegmentLimit:
+            oversized = True
+            return None
+
+    first = attach(main)
+    if not limit:
+        require(not oversized, "T 接线段过多，请缩小规划范围")
+        return first
+
+    # Try one omitted grid edge per span, longest first. The branch can still use it.
+    points = main[0]
+    spans = []
+    for p, q in zip(points, points[1:]):
+        low, high = sorted((p, q))
+        axis = int(low[0] == high[0])
+        length = high[axis] - low[axis]
+        u = list(low)
+        u[axis] += (length // step // 2) * step
+        v = u.copy()
+        v[axis] += step
+        if a not in (tuple(u), tuple(v)) and b not in (tuple(u), tuple(v)):
+            spans.append((-length, tuple(u), tuple(v)))
+    candidates = [first] if first else []
+    seen = {tuple(points)}
+    tries = sorted(spans)[:limit]
+    for _, u, v in tries:
+        def allowed(low, high):
+            return (low, high) != (u, v) and (edge_clear is None or edge_clear(low, high))
+
+        other = search(bounds, step, blocks + [reserve], a, b, *directions[:2], edge_clear=allowed,
+                       leave=rules[0], enter=rules[1])
+        if other is None or tuple(other[0]) in seen:
+            continue
+        seen.add(tuple(other[0]))
+        result = attach(other)
+        if result:
+            candidates.append(result)
+    if not candidates:
+        require(not oversized, "T 接线段过多，请缩小规划范围")
+        return None
+    best = min(candidates, key=lambda d: (d["length"], d["bends"], d["branch_length"]))
+    best["comparison"] = dict(retries=len(tries), trunks=len(seen), feasible=len(candidates),
+                              initial_length=first["length"] if first else None,
+                              selected="initial" if best is first else "alternative")
+    return best
+
+
+def connect_branch(job, main, pins, directions, blocks, rules, edge_clear, segment_limit):
+    """Attach the third pin only to eligible straight spans of this specific trunk."""
+    c = tuple(pins[2]["at"])
+    bounds, step = job["bounds"], job["grid"]
     points, length, bends = main
     # A grid edge can meet another grid edge only at a grid node. Index all
     # occupied nodes so the branch cannot run through a bend or across the trunk.
@@ -233,10 +302,11 @@ def plan_tee(job, *, edge_clear=None):
     if branch is None:
         return None
     tail, extra, turns = branch
+    if bends + turns + 3 > segment_limit:
+        raise SegmentLimit
     junction = tail[-1]
     i, _ = trunk[junction]
     paths = (points[:i+1]+[junction], [junction]+points[i+1:], tail)
-    require(bends+turns+3 <= 512, "T 接线段过多，请缩小规划范围")
     used = {p["id"] for p in job["pins"] + job["avoid"]}
     wires = []
     for name, path in zip(("trunk-1", "trunk-2", "branch"), paths):
@@ -274,6 +344,8 @@ def main():
             out.write(encoded)
         summary = dict(status="planned", length=draft["length"], bends=draft["bends"],
                        segments=sum(len(w["points"])-1 for w in draft["wires"]), obstacles=draft["obstacles"])
+        if "comparison" in draft:
+            summary["comparison"] = draft["comparison"]
         if "leads" in draft:
             summary["leads"] = draft["leads"]
         if args.tee:

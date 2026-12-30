@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="520" viewBox="0 0 1200 520" role="img" aria-labelledby="title desc">
+<title id="title">A55 · 测试点正对主线转角时怎样接线</title>
+<desc id="desc">左图的测试点朝下正对转角，无法接入。右图在前一个栅格转弯，在直段上拆出三向接点。灰线表示同页原有地线。</desc>
+<defs><pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse" x="140" y="366"><circle r="2.5" fill="#c2d2df"/></pattern></defs>
+<rect width="1200" height="520" fill="#f1f5f9"/>
+<g font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" fill="#142e49">
+<text x="34" y="45" font-size="28" font-weight="700">测试点正对主线拐角时，提前一格转弯</text>
+<text x="1160" y="43" text-anchor="end" font-size="17" fill="#486483">A55　/　原理图 T 接　·　LED_A</text>
+<g transform="translate(0,0)">
+<rect x="32" y="71" width="556" height="386" rx="16" fill="white" stroke="#d7e1eb"/>
+<text x="57" y="109" font-size="21" font-weight="700" fill="#b33f28">01　默认主线的拐角挡住支线</text>
+<rect x="50" y="116" width="519" height="292" fill="url(#grid)"/>
+<path d="M236 126 V190" stroke="#62778c" stroke-width="4" stroke-linecap="round"/>
+<text x="252" y="165" fill="#4e667e" font-size="15">GND　原有邻线</text>
+<rect x="236" y="318" width="128" height="80" rx="5" fill="#fffaeb" stroke="#b57916" stroke-dasharray="5 4"/>
+<rect x="252" y="334" width="96" height="48" rx="3" fill="#fce6b4"/>
+<text x="300" y="364" text-anchor="middle" font-size="16" fill="#714812">标签</text>
+<path d="M140 366 H204 V302 H428 V366 H460" stroke="#1460a3" fill="none" stroke-width="5" stroke-linejoin="round"/>
+<g font-size="16" font-weight="600"><text x="128" y="372" text-anchor="end">R1.2 →</text><text x="472" y="372">← D1.2</text><text x="204" y="253" text-anchor="middle">TP1.1 ↓</text></g>
+<path d="M204 270 V302" stroke="#b33f28" stroke-width="5" stroke-dasharray="6 4"/>
+<g fill="white" stroke="#13385b" stroke-width="3"><circle cx="140" cy="366" r="5"/><circle cx="460" cy="366" r="5"/><circle cx="204" cy="270" r="5"/></g>
+<path d="M215 292 L239 268 H253" stroke="#b33f28" fill="none" stroke-width="1.8"/>
+<text x="262" y="273" fill="#b33f28" font-size="16" font-weight="600">(54, 44)　转角</text>
+<path d="M195 293 l18 18 M213 293 l-18 18" stroke="#b33f28" stroke-width="5" stroke-linecap="round"/>
+<text x="57" y="436" fill="#b33f28" font-weight="600" font-size="17">TP1.1 向下第一步碰到转角，未生成接线文件</text></g>
+<g transform="translate(580,0)">
+<rect x="32" y="71" width="556" height="386" rx="16" fill="white" stroke="#d7e1eb"/>
+<text x="57" y="109" font-size="21" font-weight="700" fill="#087664">02　备用主线在直段上拆出接点</text>
+<rect x="50" y="116" width="519" height="292" fill="url(#grid)"/>
+<path d="M236 126 V190" stroke="#62778c" stroke-width="4" stroke-linecap="round"/>
+<text x="252" y="165" fill="#4e667e" font-size="15">GND　原有邻线</text>
+<rect x="236" y="318" width="128" height="80" rx="5" fill="#fffaeb" stroke="#b57916" stroke-dasharray="5 4"/>
+<rect x="252" y="334" width="96" height="48" rx="3" fill="#fce6b4"/>
+<text x="300" y="364" text-anchor="middle" font-size="16" fill="#714812">标签</text>
+<path d="M140 366 H172 V302 H428 V366 H460" stroke="#1460a3" fill="none" stroke-width="5" stroke-linejoin="round"/>
+<g font-size="16" font-weight="600"><text x="128" y="372" text-anchor="end">R1.2 →</text><text x="472" y="372">← D1.2</text><text x="204" y="253" text-anchor="middle">TP1.1 ↓</text></g>
+<path d="M204 270 V302" stroke="#087664" stroke-width="5" stroke-dasharray="none"/>
+<g fill="white" stroke="#13385b" stroke-width="3"><circle cx="140" cy="366" r="5"/><circle cx="460" cy="366" r="5"/><circle cx="204" cy="270" r="5"/></g>
+<path d="M215 292 L239 268 H253" stroke="#087664" fill="none" stroke-width="1.8"/>
+<text x="262" y="273" fill="#087664" font-size="16" font-weight="600">(54, 44)　三向接点</text>
+<circle cx="204" cy="302" r="8" fill="#087664"/>
+<text x="57" y="436" fill="#087664" font-weight="600" font-size="17">主线长 28　＋　支线长 2　　 共 7 段，4 个转弯</text></g>
+<text x="36" y="494" fill="#435c76" font-size="16">栅格步长 2　·　虚框为标签外扩 1 的避障区　·　两图的引脚位置、出线方向和邻线相同</text>
+<text x="1164" y="494" text-anchor="end" fill="#435c76" font-size="16">教学示意　/　实际工程仍需 ERC</text></g></svg>

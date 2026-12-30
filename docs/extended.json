@@ -1,5 +1,5 @@
 {
-  "started": "2026-12-30T01:54:16.143421+00:00",
+  "started": "2026-12-30T05:14:02.736180+00:00",
   "python": "3.13.9",
   "platform": "Windows",
   "cli": "JLCEDA Pro 4.1.140.8cc86230",
@@ -881,7 +881,7 @@
         "status": "passed",
         "scope": "offline_samples_only",
         "package": {
-          "files": 130
+          "files": 133
         },
         "schematic": {
           "length": 36,
@@ -4453,6 +4453,80 @@
       }
     },
     {
+      "case": "A55.corner",
+      "command": [
+        "python",
+        "-B",
+        "jlceda-design/scripts/route.py",
+        "--tee",
+        "jlceda-design/assets/selftest/tee-corner.json",
+        "local-tee-corner.json"
+      ],
+      "expected_exit": 1,
+      "actual_exit": 1,
+      "passed": true,
+      "result": {
+        "status": "no_path",
+        "reason": "当前主线选择或窗口下未找到 T 接方案"
+      }
+    },
+    {
+      "case": "A55.retry",
+      "command": [
+        "python",
+        "-B",
+        "jlceda-design/scripts/route.py",
+        "--tee",
+        "jlceda-design/assets/selftest/tee-retry.json",
+        "local-tee-retry.json"
+      ],
+      "expected_exit": 0,
+      "actual_exit": 0,
+      "passed": true,
+      "result": {
+        "status": "planned",
+        "length": 30,
+        "bends": 4,
+        "segments": 7,
+        "obstacles": 1,
+        "comparison": {
+          "retries": 4,
+          "trunks": 3,
+          "feasible": 2,
+          "initial_length": null,
+          "selected": "alternative"
+        },
+        "junction": [
+          54,
+          44
+        ],
+        "trunk_length": 28,
+        "branch_length": 2
+      }
+    },
+    {
+      "case": "A55.check",
+      "command": [
+        "python",
+        "-B",
+        "jlceda-design/scripts/check.py",
+        "wires",
+        "local-tee-retry.json"
+      ],
+      "expected_exit": 0,
+      "actual_exit": 0,
+      "passed": true,
+      "result": {
+        "terminal_count": 3,
+        "orthogonal_segments": 7,
+        "separate_groups_by_net_count": 0,
+        "geometry_ok": true,
+        "errors_count": 0,
+        "crossings_without_junction_count": 0,
+        "mode": "wires"
+      }
+    },
+    {
       "case": "A1.bad",
       "command": [
         "python",
@@ -6072,6 +6146,411 @@
           "unit": "0.01 inch",
           "yAxisDirection": "up",
           "segments": 10,
+          "skipped_bus": 0,
+          "skipped_zero": 0,
+          "review_count": 0,
+          "review": [],
+          "crossing_count": 0,
+          "crossings": [],
+          "status": "clear"
+        }
+      }
+    },
+    {
+      "case": "A55.write",
+      "command": [
+        "python",
+        "-B",
+        "jlceda-design/scripts/native.py",
+        "reroute-wire",
+        "jlceda-design/assets/selftest/tee-neighbor.esch2",
+        "jlceda-design/assets/selftest/tee-retry-order.json",
+        "local-tee-retry.esch2",
+        "--tee"
+      ],
+      "expected_exit": 0,
+      "actual_exit": 0,
+      "passed": true,
+      "result": {
+        "mode": "reroute-wire",
+        "source": "tee-neighbor.esch2",
+        "baseline": {
+          "ok": true,
+          "records": 9,
+          "errors": 0,
+          "warnings": 0,
+          "info": 1,
+          "problems": [
+            {
+              "severity": "info",
+              "code": "REF_UNVERIFIABLE",
+              "fileLine": 2,
+              "field": "schematic",
+              "id": "META"
+            }
+          ]
+        },
+        "reroute": {
+          "document": "abcdef0123456789",
+          "group": "a000000000000001",
+          "id": "a000000000000003",
+          "net": "LED_A",
+          "fileLine": 5,
+          "segments": 7,
+          "length": 30,
+          "bends": 4,
+          "neighbors": 1,
+          "added": 6,
+          "endpoints": [
+            [
+              50,
+              40
+            ],
+            [
+              70,
+              40
+            ]
+          ],
+          "line_avoidance": {
+            "margin": 1,
+            "considered": 1,
+            "closest": {
+              "fileLine": 8,
+              "distance": 5.385164807134504
+            },
+            "paths": [
+              [
+                [
+                  50,
+                  40
+                ],
+                [
+                  52,
+                  40
+                ],
+                [
+                  52,
+                  44
+                ],
+                [
+                  54,
+                  44
+                ]
+              ],
+              [
+                [
+                  54,
+                  44
+                ],
+                [
+                  68,
+                  44
+                ],
+                [
+                  68,
+                  40
+                ],
+                [
+                  70,
+                  40
+                ]
+              ],
+              [
+                [
+                  54,
+                  46
+                ],
+                [
+                  54,
+                  44
+                ]
+              ]
+            ]
+          },
+          "comparison": {
+            "retries": 4,
+            "trunks": 3,
+            "feasible": 2,
+            "initial_length": null,
+            "selected": "alternative"
+          },
+          "tee": {
+            "at": [
+              54,
+              44
+            ],
+            "fileLines": [
+              11,
+              12,
+              15
+            ],
+            "degree": 3,
+            "leaves": 3,
+            "scope": "WIRE geometry only, pin locations supplied by request",
+            "third": {
+              "id": "TP1.1",
+              "net": "LED_A",
+              "at": [
+                54,
+                46
+              ]
+            },
+            "trunk_length": 28,
+            "branch_length": 2
+          }
+        },
+        "candidate": {
+          "ok": true,
+          "records": 15,
+          "errors": 0,
+          "warnings": 0,
+          "info": 1,
+          "problems": [
+            {
+              "severity": "info",
+              "code": "REF_UNVERIFIABLE",
+              "fileLine": 2,
+              "field": "schematic",
+              "id": "META"
+            }
+          ]
+        },
+        "candidate_groups": {
+          "scope": "explicit endpoints within each WIRE/BUS only",
+          "unit": "0.01 inch",
+          "yAxisDirection": "up",
+          "pages": 1,
+          "groups": 2,
+          "segments": 8,
+          "issues_count": 0,
+          "issues": [],
+          "status": "connected"
+        },
+        "exact": true,
+        "created": "local-tee-retry.esch2"
+      }
+    },
+    {
+      "case": "A55.audit",
+      "command": [
+        "python",
+        "-B",
+        "jlceda-design/scripts/native.py",
+        "audit-route",
+        "jlceda-design/assets/selftest/tee-neighbor.esch2",
+        "jlceda-design/assets/selftest/tee-retry-order.json",
+        "local-tee-retry.esch2",
+        "--tee"
+      ],
+      "expected_exit": 0,
+      "actual_exit": 0,
+      "passed": true,
+      "result": {
+        "mode": "audit-route",
+        "source": "tee-neighbor.esch2",
+        "baseline": {
+          "ok": true,
+          "records": 9,
+          "errors": 0,
+          "warnings": 0,
+          "info": 1,
+          "problems": [
+            {
+              "severity": "info",
+              "code": "REF_UNVERIFIABLE",
+              "fileLine": 2,
+              "field": "schematic",
+              "id": "META"
+            }
+          ]
+        },
+        "reroute": {
+          "document": "abcdef0123456789",
+          "group": "a000000000000001",
+          "id": "a000000000000003",
+          "net": "LED_A",
+          "fileLine": 5,
+          "segments": 7,
+          "length": 30,
+          "bends": 4,
+          "neighbors": 1,
+          "added": 6,
+          "endpoints": [
+            [
+              50,
+              40
+            ],
+            [
+              70,
+              40
+            ]
+          ],
+          "line_avoidance": {
+            "margin": 1,
+            "considered": 1,
+            "closest": {
+              "fileLine": 8,
+              "distance": 5.385164807134504
+            },
+            "paths": [
+              [
+                [
+                  50,
+                  40
+                ],
+                [
+                  52,
+                  40
+                ],
+                [
+                  52,
+                  44
+                ],
+                [
+                  54,
+                  44
+                ]
+              ],
+              [
+                [
+                  54,
+                  44
+                ],
+                [
+                  68,
+                  44
+                ],
+                [
+                  68,
+                  40
+                ],
+                [
+                  70,
+                  40
+                ]
+              ],
+              [
+                [
+                  54,
+                  46
+                ],
+                [
+                  54,
+                  44
+                ]
+              ]
+            ]
+          },
+          "comparison": {
+            "retries": 4,
+            "trunks": 3,
+            "feasible": 2,
+            "initial_length": null,
+            "selected": "alternative"
+          },
+          "tee": {
+            "at": [
+              54,
+              44
+            ],
+            "fileLines": [
+              11,
+              12,
+              15
+            ],
+            "degree": 3,
+            "leaves": 3,
+            "scope": "WIRE geometry only, pin locations supplied by request",
+            "third": {
+              "id": "TP1.1",
+              "net": "LED_A",
+              "at": [
+                54,
+                46
+              ]
+            },
+            "trunk_length": 28,
+            "branch_length": 2
+          }
+        },
+        "candidate": {
+          "ok": true,
+          "records": 15,
+          "errors": 0,
+          "warnings": 0,
+          "info": 1,
+          "problems": [
+            {
+              "severity": "info",
+              "code": "REF_UNVERIFIABLE",
+              "fileLine": 2,
+              "field": "schematic",
+              "id": "META"
+            }
+          ]
+        },
+        "candidate_groups": {
+          "scope": "explicit endpoints within each WIRE/BUS only",
+          "unit": "0.01 inch",
+          "yAxisDirection": "up",
+          "pages": 1,
+          "groups": 2,
+          "segments": 8,
+          "issues_count": 0,
+          "issues": [],
+          "status": "connected"
+        },
+        "exact": true
+      }
+    },
+    {
+      "case": "A55.contacts",
+      "command": [
+        "python",
+        "-B",
+        "jlceda-design/scripts/native.py",
+        "wire-groups",
+        "local-tee-retry.esch2",
+        "--contacts"
+      ],
+      "expected_exit": 0,
+      "actual_exit": 0,
+      "passed": true,
+      "result": {
+        "mode": "wire-groups",
+        "source": "local-tee-retry.esch2",
+        "baseline": {
+          "ok": true,
+          "records": 15,
+          "errors": 0,
+          "warnings": 0,
+          "info": 1,
+          "problems": [
+            {
+              "severity": "info",
+              "code": "REF_UNVERIFIABLE",
+              "fileLine": 2,
+              "field": "schematic",
+              "id": "META"
+            }
+          ]
+        },
+        "wire_groups": {
+          "scope": "explicit endpoints within each WIRE/BUS only",
+          "unit": "0.01 inch",
+          "yAxisDirection": "up",
+          "pages": 1,
+          "groups": 2,
+          "segments": 8,
+          "issues_count": 0,
+          "issues": [],
+          "status": "connected"
+        },
+        "contacts": {
+          "scope": "same-page WIRE geometry only; NET attributes are hints",
+          "unit": "0.01 inch",
+          "yAxisDirection": "up",
+          "segments": 8,
           "skipped_bus": 0,
           "skipped_zero": 0,
           "review_count": 0,

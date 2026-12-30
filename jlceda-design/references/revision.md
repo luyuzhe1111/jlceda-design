@@ -111,7 +111,7 @@ python -B scripts/native.py audit-route assets/selftest/tee-neighbor.esch2 asset
 python -B scripts/native.py wire-groups local-tee.esch2 --contacts
 ```
 
-- 生成和审核都要明确传 `--tee`。主线和支线自动避开同页其他 LINE，沿用 `--avoid-lines` 的严格留距规则。先定主线，再垂直接入直段中部。固定主线后找不到支线时不生成副本。原生版本限三条折线合计 256 个直段。
+- 生成和审核都要明确传 `--tee`。主线和支线自动避开同页其他 LINE，沿用 `--avoid-lines` 的严格留距规则。先定主线，再垂直接入直段中部。默认只试一条主线。可在修订单的 `route` 对象内指定 `"alternatives": 5` 来[比较备用主线](checks.md#比较三脚接线的备用主线)。回读时沿用同一修订单，核对 `reroute.comparison` 和实际拆段位置。所有候选均无法接入时不生成副本。原生版本限三条折线合计 256 个直段。
 - 复用原 WIRE、隐藏 NET 和首段 ID，其余直段追加为同组 LINE。根据回读的组内记录检查恰有三个末端、一个三路接点，其他接点均为两段相接。禁止斜线、重叠、未拆 T 和中部交叉。检查 `reroute.tee.at`、`fileLines`、`third` 与 `line_avoidance.paths`。接点由共端点表达。
 - `reroute` 描述依据修订单重建的预期副本。只有 `exact=true` 时，这些字段才能用于描述受检文件。若 `exact=false`，看 `unexpected` 和原始记录。组内仍连通也可能漏接真实引脚。最后复查全页 WIRE 的跨组接触与交叉。
 - 只写导线几何，不创建元件或测试点。引脚 ID 和位置由修订单提供，必须回到编辑器核对真实的三脚几何、网表与 ERC。涉及新器件时，按设计意图更新独立预期，再核对 PCB 同步与探针可达性。不能用图页格式校验代替这些检查。

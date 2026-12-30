@@ -1,5 +1,5 @@
 {
-  "started": "2026-12-30T01:54:09.739128+00:00",
+  "started": "2026-12-30T05:13:49.984846+00:00",
   "python": "3.13.9",
   "platform": "Windows",
   "cli": null,
@@ -881,7 +881,7 @@
         "status": "passed",
         "scope": "offline_samples_only",
         "package": {
-          "files": 130
+          "files": 133
         },
         "schematic": {
           "length": 36,
@@ -4450,6 +4450,80 @@
       "result": {
         "status": "no_path",
         "reason": "当前窗口、出线方向和避障条件下无路可走"
+      }
+    },
+    {
+      "case": "A55.corner",
+      "command": [
+        "python",
+        "-B",
+        "jlceda-design/scripts/route.py",
+        "--tee",
+        "jlceda-design/assets/selftest/tee-corner.json",
+        "local-tee-corner.json"
+      ],
+      "expected_exit": 1,
+      "actual_exit": 1,
+      "passed": true,
+      "result": {
+        "status": "no_path",
+        "reason": "当前主线选择或窗口下未找到 T 接方案"
+      }
+    },
+    {
+      "case": "A55.retry",
+      "command": [
+        "python",
+        "-B",
+        "jlceda-design/scripts/route.py",
+        "--tee",
+        "jlceda-design/assets/selftest/tee-retry.json",
+        "local-tee-retry.json"
+      ],
+      "expected_exit": 0,
+      "actual_exit": 0,
+      "passed": true,
+      "result": {
+        "status": "planned",
+        "length": 30,
+        "bends": 4,
+        "segments": 7,
+        "obstacles": 1,
+        "comparison": {
+          "retries": 4,
+          "trunks": 3,
+          "feasible": 2,
+          "initial_length": null,
+          "selected": "alternative"
+        },
+        "junction": [
+          54,
+          44
+        ],
+        "trunk_length": 28,
+        "branch_length": 2
+      }
+    },
+    {
+      "case": "A55.check",
+      "command": [
+        "python",
+        "-B",
+        "jlceda-design/scripts/check.py",
+        "wires",
+        "local-tee-retry.json"
+      ],
+      "expected_exit": 0,
+      "actual_exit": 0,
+      "passed": true,
+      "result": {
+        "terminal_count": 3,
+        "orthogonal_segments": 7,
+        "separate_groups_by_net_count": 0,
+        "geometry_ok": true,
+        "errors_count": 0,
+        "crossings_without_junction_count": 0,
+        "mode": "wires"
       }
     }
   ]

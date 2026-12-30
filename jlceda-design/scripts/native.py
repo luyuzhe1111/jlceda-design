@@ -402,8 +402,10 @@ def reroute_plan(data, request, *, avoid_lines=False, tee=False):
         step = job["grid"]
         nodes = ((x1-x0)//step+1)*((y1-y0)//step+1)
         require(nodes*len(nearby) <= 500000, "邻线与栅格组合过多，请缩小改线窗口")
-    planner = route.plan_tee if tee else route.plan
-    draft = planner(job, edge_clear=edge_clear if avoid_lines else None)
+    if tee:
+        draft = route.plan_tee(job, edge_clear=edge_clear, segment_limit=256)
+    else:
+        draft = route.plan(job, edge_clear=edge_clear if avoid_lines else None)
     require(draft is not None, "当前主线和窗口下无可行路径" if tee else "指定窗口无可行路径")
     paths = [wire["points"] for wire in draft["wires"]]
     require(len(paths) == (3 if tee else 1), "接线路径数量异常")
@@ -450,6 +452,8 @@ def reroute_plan(data, request, *, avoid_lines=False, tee=False):
     segments = [wire_groups.endpoints(b) for _, h, b in readback.values()
                 if h["type"] == "LINE" and b["lineGroup"] == group]
     require(segments == [(tuple(a), tuple(b)) for a, b in edges], "生成后的折点与计划不符")
+    if "comparison" in draft:
+        extra["comparison"] = draft["comparison"]
     if "leads" in draft:
         extra["leads"] = draft["leads"]
     if tee:

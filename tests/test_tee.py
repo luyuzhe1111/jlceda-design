@@ -19,6 +19,61 @@ def job():
 
 
 class TeeTests(unittest.TestCase):
+    def test_alternative_recovers_corner_with_same_pins(self):
+        req = json.loads((SKILL / "assets/selftest/tee-retry.json").read_bytes())
+        saved = copy.deepcopy(req)
+        self.assertIsNone(route.plan_tee(dict(req, alternatives=0)))
+        result = route.plan_tee(req)
+        self.assertEqual(req, saved)
+        self.assertEqual(result, route.plan_tee(req))
+        self.assertEqual(result["comparison"], dict(retries=4, trunks=3, feasible=2,
+                                                    initial_length=None, selected="alternative"))
+        self.assertEqual((result["junction"], result["length"], result["branch_length"]),
+                         ([54, 44], 30, 2))
+        self.assertEqual(result["wires"][2]["points"], [[54, 46], [54, 44]])
+        self.assertEqual(route.plan_tee(dict(req, alternatives=1))["comparison"]["retries"], 1)
+
+    def test_skip_only_oversized_candidates(self):
+        req = json.loads((SKILL / "assets/selftest/tee-retry.json").read_bytes())
+        capped = route.plan_tee(req, segment_limit=7)
+        self.assertEqual(capped["comparison"]["feasible"], 1)
+        self.assertEqual(capped["wires"], route.plan_tee(req)["wires"])
+        with self.assertRaisesRegex(ValueError, "线段过多"):
+            route.plan_tee(req, segment_limit=6)
+
+    def test_alternatives_keep_blockers_and_required_exits(self):
+        req = json.loads((SKILL / "assets/selftest/tee-retry.json").read_bytes())
+        def blocked(low, high):
+            return (low, high) != ((54, 44), (54, 46))
+        self.assertIsNone(route.plan_tee(req, edge_clear=blocked))
+        req["pins"][0]["lead"] = 4
+        result = route.plan_tee(req)
+        self.assertGreaterEqual(result["leads"][0]["actual"], 4)
+        req["avoid"].append(dict(id="stop", box=[54, 44, 54, 44]))
+        self.assertIsNone(route.plan_tee(req))
+
+    def test_compare_complete_lengths_and_preserve_initial(self):
+        req = job()
+        first = route.plan_tee(req)
+        self.assertEqual(first, route.plan_tee(dict(req, alternatives=0)))
+        self.assertNotIn("comparison", first)
+        best = route.plan_tee(dict(req, alternatives=8))
+        self.assertEqual(best.pop("comparison")["selected"], "initial")
+        self.assertEqual(best, first)
+        req = json.loads((SKILL / "assets/selftest/tee-retry.json").read_bytes())
+        req["pins"][2].update(x=52, y=34, side="right")
+        better = route.plan_tee(req)
+        self.assertEqual(better["comparison"]["initial_length"], 38)
+        self.assertEqual(better["length"], 34)
+        self.assertEqual(better["comparison"]["selected"], "alternative")
+
+    def test_alternatives_are_bounded_and_tee_only(self):
+        for value in (True, False, None, 1.0, "1", -1, 9):
+            with self.subTest(value=value), self.assertRaises(ValueError):
+                route.plan_tee(dict(job(), alternatives=value))
+        with self.assertRaises(ValueError):
+            route.plan(dict(job(), pins=job()["pins"][:2], alternatives=0))
+
     def test_real_split_no_unsplit_contact(self):
         request = job()
         saved = copy.deepcopy(request)

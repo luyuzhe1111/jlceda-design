@@ -134,7 +134,7 @@ def verify(cli, log, extended=False):
              and all(r["differences_sample"][0][k] is None for k in ("expected", "schematic", "pcb")))
         case("A24.install", [S+"selftest.py", "--json"], 0,
              lambda r: r["status"] == "passed" and r["scope"] == "offline_samples_only"
-             and r["package"]["files"] >= 140
+             and r["package"]["files"] >= 143
              and r["schematic"] == dict(length=36, bends=4, crossings=0)
              and r["handoff"] == dict(ref="D1", pin="2", type="shared_deviation",
                                        expected="LED_A", schematic="GND", pcb="GND")
@@ -605,6 +605,30 @@ def verify(cli, log, extended=False):
         case("A57.links", check_groups+[labels[2], "--limit", "0"], 0,
              lambda r: r["match"] and r["matched_groups_count"] == 2 and r["selected_pins"] == 8
              and label_saved == [(ROOT / f).read_bytes() for f in labels])
+        gap_inputs = [data+"gap-"+name+".json" for name in ("sheet", "board", "fixed")]
+        gap_saved = [(ROOT / path).read_bytes() for path in gap_inputs]
+        box_test = [S+"check.py", "bounds"]
+        clearances = ["--item-gap", "2", "--keepout-gap", "3", "--edge-gap", "2"]
+        case("A58.base", box_test+[gap_inputs[0]], 0,
+             lambda r: r["geometry_ok"] and "gaps_count" not in r)
+        case("A58.sheet", box_test+[gap_inputs[0], "--item-gap", "6"], 1,
+             lambda r: r["errors_count"] == 1 and r["unit"] == "10mil"
+             and r["errors_sample"][0]["code"] == "ITEM_GAP"
+             and r["errors_sample"][0]["objects"] == ["U1", "CLK_LABEL"]
+             and r["errors_sample"][0]["points"] == [["30", "30"], ["33", "34"]]
+             and r["errors_sample"][0]["squared"] == "25")
+        case("A58.diagonal", box_test+[gap_inputs[0], "--item-gap", "5"], 0,
+             lambda r: r["geometry_ok"] and r["gaps_sample"][0]["at_minimum"] == 1)
+        case("A58.edge", box_test+[gap_inputs[1]]+clearances, 1,
+             lambda r: r["errors_count"] == 1 and r["errors_sample"][0]["code"] == "EDGE_GAP"
+             and r["errors_sample"][0]["boundary"] == "xmin"
+             and r["errors_sample"][0]["objects"] == ["J1"]
+             and [s["compared"] for s in r["gaps_sample"]] == [1, 3, 3])
+        case("A58.fixed", box_test+[gap_inputs[2]]+clearances, 0,
+             lambda r: r["geometry_ok"] and r["unit"] == "mm" and r["gaps_count"] == 3
+             and all(s["at_minimum"] == 1 for s in r["gaps_sample"])
+             and [s["closest"]["squared"] for s in r["gaps_sample"]] == ["4", "9", "4"]
+             and gap_saved == [(ROOT / path).read_bytes() for path in gap_inputs])
     if not cli:
         print("SKIP native CLI cases (add --cli or --extended to run JLCEDA Pro)")
         return

@@ -21,10 +21,37 @@ python scripts/check.py bounds placement.json --report boxes.json
 ```
 
 - `kind=sch` 时所有对象省略 `side`。取旋转、镜像、文字排版后的可见范围。可把符号、位号和值合为一框，独立网标另列，避免重复计入。标题栏、装订区列入 `keepouts`。
-- `kind=pcb` 时每项写 `side`，可用 `top`、`bottom` 或 `both`。统一到同一板坐标系。双面占用的结构会与两面比较，穿板件按实际伸出范围建框。单面器件与另一面的器件不互查。需要装配间隙时先按项目依据扩框并记录余量，避免两边重复加整份间隙。
+- `kind=pcb` 时每项写 `side`，可用 `top`、`bottom` 或 `both`。统一到同一板坐标系。双面占用的结构会与两面比较，穿板件按实际伸出范围建框。单面器件与另一面的器件不互查。需要装配间隙时可按下节输入各类下限。若外框已包含该余量，勿重复计算。
 - `area` 是允许摆放的矩形，允许贴其边界。`items` 至少一项，`keepouts` 无禁区时写空数组。所有编号唯一。不要用器件原点或中心点替代外框。已有变换后的多边形时可先查本机 `SYS_Math.getBBox`，按返回的 minX、minY、maxX、maxY 整理。
 - `OUTSIDE` 给出越界物体全框，`COLLISION` 和 `KEEPOUT` 分别给出物体间或物体与禁区的交集。点接触、边接触也会提示，标为 `touch=true`。报告用字符串保留坐标精度。禁区之间不互查。
 - 结果仅覆盖输入矩形。对照原图核实异形外框造成的误报、遗漏对象和真实间隙。移动后重新读取外框，复查引线端点或焊盘网络。另核异形板框、开槽、铜与过孔、三维干涉和原生规则。
+
+## 测量外框间距与边距
+
+先按上节整理同一坐标系里的矩形外框。以下可选参数分别设定一次检查的统一下限。按设计要求选择参数，未指定的类别沿用原有碰撞、禁区和越界检查。数值使用正十进制数，不带单位或指数。每项均沿用文件的 `unit`。
+
+| 参数 | 比较范围 | 未达到下限时 |
+|---|---|---|
+| `--item-gap` | 两个物体的外框。不同单面不互查 | `ITEM_GAP` |
+| `--keepout-gap` | 物体与适用面的禁区，例如标题栏、工具空间 | `KEEPOUT_GAP` |
+| `--edge-gap` | 完全在 `area` 内的物体到最近边界。边界为 xmin、ymin、xmax 或 ymax | `EDGE_GAP` |
+
+同一组输入不要先把每个框都扩大一份间隙再设下限。若某接口必须贴边、外伸或另有插拔要求，先确认允许区域和结构例外，将它单列核查并保留与邻件的比较。不要把所有器件的规则统一放宽。
+
+**复验**　以下命令在含 SKILL.md 的目录运行。输入是两组教学矩形，程序只读，板图的前后位置由两份文件分别提供。
+
+```sh
+python -B scripts/check.py bounds assets/selftest/gap-sheet.json
+python -B scripts/check.py bounds assets/selftest/gap-sheet.json --item-gap 6
+python -B scripts/check.py bounds assets/selftest/gap-sheet.json --item-gap 5
+python -B scripts/check.py bounds assets/selftest/gap-board.json --item-gap 2 --keepout-gap 3 --edge-gap 2
+python -B scripts/check.py bounds assets/selftest/gap-fixed.json --item-gap 2 --keepout-gap 3 --edge-gap 2
+```
+
+1. [图页](../assets/selftest/gap-sheet.json)中 U1 和 CLK_LABEL 没有重叠。最近点为 (30, 30) 和 (33, 34)，横向相差 3，纵向相差 4，直线距离为 5 个坐标单位，即 50 mil。第一条默认检查退出 0。教学下限 6 时退出 1，第三条单独用 5 验证等于下限的处理。
+2. [PCB](../assets/selftest/gap-board.json) 的 J1 距左边界 1 mm，低于本例的 2 mm。只右移 J1 会压缩它与 U1 的间距。[调整例](../assets/selftest/gap-fixed.json)将两个顶面器件都右移 1 mm，器件间距 2 mm、U1 到工具禁区 3 mm、J1 左边距 2 mm。底面 C1 与顶面器件不互查，但仍核对双面禁区和边界。两条命令分别退出 1、0。
+3. 看 `gaps_sample` 中各项的比较数 `compared`、不足数 `below`、临界数 `at_minimum` 和最近一例 `closest`。按 `objects` 顺序在原图定位 `points`，边距的第二个点在区域边界上。`gap` 为显示距离，保留六位小数，判定使用未舍入的距离平方 `squared`。追加 `--report local-gaps.json` 可将全部问题和各类最近点写入新文件。
+4. 接触或重叠计作距离零，沿用原来的碰撞或禁区提示。越界物体报告 `OUTSIDE`，不再计算其边距。指定类别没有可比较的对象时提示 `NO_COMPARISON`，退出 1。检查间距时坐标整数部分最多 101 位、小数部分最多 100 位。实际工程需核实图形、开槽、连接器配合及三维装配，铜间距与电气安全距离另按适用规则检查。
 
 ## 两脚避障
 

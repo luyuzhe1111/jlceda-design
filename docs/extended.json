@@ -1,5 +1,5 @@
 {
-  "started": "2026-12-30T07:18:44.415161+00:00",
+  "started": "2026-12-30T08:18:02.120951+00:00",
   "python": "3.13.9",
   "platform": "Windows",
   "cli": "JLCEDA Pro 4.1.140.8cc86230",
@@ -881,7 +881,7 @@
         "status": "passed",
         "scope": "offline_samples_only",
         "package": {
-          "files": 140
+          "files": 143
         },
         "schematic": {
           "length": 36,
@@ -4837,6 +4837,388 @@
         "gained_pairs": 0,
         "match": true,
         "mode": "links"
+      }
+    },
+    {
+      "case": "A58.base",
+      "command": [
+        "python",
+        "-B",
+        "jlceda-design/scripts/check.py",
+        "bounds",
+        "jlceda-design/assets/selftest/gap-sheet.json"
+      ],
+      "expected_exit": 0,
+      "actual_exit": 0,
+      "passed": true,
+      "result": {
+        "kind": "sch",
+        "unit": "10mil",
+        "item_count": 2,
+        "keepout_count": 1,
+        "geometry_ok": true,
+        "errors_count": 0,
+        "mode": "bounds"
+      }
+    },
+    {
+      "case": "A58.sheet",
+      "command": [
+        "python",
+        "-B",
+        "jlceda-design/scripts/check.py",
+        "bounds",
+        "jlceda-design/assets/selftest/gap-sheet.json",
+        "--item-gap",
+        "6"
+      ],
+      "expected_exit": 1,
+      "actual_exit": 1,
+      "passed": true,
+      "result": {
+        "kind": "sch",
+        "unit": "10mil",
+        "item_count": 2,
+        "keepout_count": 1,
+        "geometry_ok": false,
+        "errors_count": 1,
+        "errors_sample": [
+          {
+            "code": "ITEM_GAP",
+            "minimum": "6",
+            "objects": [
+              "U1",
+              "CLK_LABEL"
+            ],
+            "points": [
+              [
+                "30",
+                "30"
+              ],
+              [
+                "33",
+                "34"
+              ]
+            ],
+            "gap": "5.000000",
+            "squared": "25"
+          }
+        ],
+        "gaps_count": 1,
+        "gaps_sample": [
+          {
+            "kind": "item",
+            "minimum": "6",
+            "compared": 1,
+            "below": 1,
+            "at_minimum": 0,
+            "closest": {
+              "objects": [
+                "U1",
+                "CLK_LABEL"
+              ],
+              "points": [
+                [
+                  "30",
+                  "30"
+                ],
+                [
+                  "33",
+                  "34"
+                ]
+              ],
+              "gap": "5.000000",
+              "squared": "25"
+            }
+          }
+        ],
+        "mode": "bounds"
+      }
+    },
+    {
+      "case": "A58.diagonal",
+      "command": [
+        "python",
+        "-B",
+        "jlceda-design/scripts/check.py",
+        "bounds",
+        "jlceda-design/assets/selftest/gap-sheet.json",
+        "--item-gap",
+        "5"
+      ],
+      "expected_exit": 0,
+      "actual_exit": 0,
+      "passed": true,
+      "result": {
+        "kind": "sch",
+        "unit": "10mil",
+        "item_count": 2,
+        "keepout_count": 1,
+        "geometry_ok": true,
+        "errors_count": 0,
+        "gaps_count": 1,
+        "gaps_sample": [
+          {
+            "kind": "item",
+            "minimum": "5",
+            "compared": 1,
+            "below": 0,
+            "at_minimum": 1,
+            "closest": {
+              "objects": [
+                "U1",
+                "CLK_LABEL"
+              ],
+              "points": [
+                [
+                  "30",
+                  "30"
+                ],
+                [
+                  "33",
+                  "34"
+                ]
+              ],
+              "gap": "5.000000",
+              "squared": "25"
+            }
+          }
+        ],
+        "mode": "bounds"
+      }
+    },
+    {
+      "case": "A58.edge",
+      "command": [
+        "python",
+        "-B",
+        "jlceda-design/scripts/check.py",
+        "bounds",
+        "jlceda-design/assets/selftest/gap-board.json",
+        "--item-gap",
+        "2",
+        "--keepout-gap",
+        "3",
+        "--edge-gap",
+        "2"
+      ],
+      "expected_exit": 1,
+      "actual_exit": 1,
+      "passed": true,
+      "result": {
+        "kind": "pcb",
+        "unit": "mm",
+        "item_count": 3,
+        "keepout_count": 1,
+        "geometry_ok": false,
+        "errors_count": 1,
+        "errors_sample": [
+          {
+            "code": "EDGE_GAP",
+            "minimum": "2",
+            "objects": [
+              "J1"
+            ],
+            "points": [
+              [
+                "1",
+                "8"
+              ],
+              [
+                "0",
+                "8"
+              ]
+            ],
+            "gap": "1.000000",
+            "squared": "1",
+            "boundary": "xmin"
+          }
+        ],
+        "gaps_count": 3,
+        "gaps_sample": [
+          {
+            "kind": "item",
+            "minimum": "2",
+            "compared": 1,
+            "below": 0,
+            "at_minimum": 1,
+            "closest": {
+              "objects": [
+                "J1",
+                "U1"
+              ],
+              "points": [
+                [
+                  "9",
+                  "8"
+                ],
+                [
+                  "11",
+                  "8"
+                ]
+              ],
+              "gap": "2.000000",
+              "squared": "4"
+            }
+          },
+          {
+            "kind": "keepout",
+            "minimum": "3",
+            "compared": 3,
+            "below": 0,
+            "at_minimum": 0,
+            "closest": {
+              "objects": [
+                "U1",
+                "H1_TOOL"
+              ],
+              "points": [
+                [
+                  "21",
+                  "8"
+                ],
+                [
+                  "25",
+                  "8"
+                ]
+              ],
+              "gap": "4.000000",
+              "squared": "16"
+            }
+          },
+          {
+            "kind": "edge",
+            "minimum": "2",
+            "compared": 3,
+            "below": 1,
+            "at_minimum": 0,
+            "closest": {
+              "objects": [
+                "J1"
+              ],
+              "points": [
+                [
+                  "1",
+                  "8"
+                ],
+                [
+                  "0",
+                  "8"
+                ]
+              ],
+              "gap": "1.000000",
+              "squared": "1",
+              "boundary": "xmin"
+            }
+          }
+        ],
+        "mode": "bounds"
+      }
+    },
+    {
+      "case": "A58.fixed",
+      "command": [
+        "python",
+        "-B",
+        "jlceda-design/scripts/check.py",
+        "bounds",
+        "jlceda-design/assets/selftest/gap-fixed.json",
+        "--item-gap",
+        "2",
+        "--keepout-gap",
+        "3",
+        "--edge-gap",
+        "2"
+      ],
+      "expected_exit": 0,
+      "actual_exit": 0,
+      "passed": true,
+      "result": {
+        "kind": "pcb",
+        "unit": "mm",
+        "item_count": 3,
+        "keepout_count": 1,
+        "geometry_ok": true,
+        "errors_count": 0,
+        "gaps_count": 3,
+        "gaps_sample": [
+          {
+            "kind": "item",
+            "minimum": "2",
+            "compared": 1,
+            "below": 0,
+            "at_minimum": 1,
+            "closest": {
+              "objects": [
+                "J1",
+                "U1"
+              ],
+              "points": [
+                [
+                  "10",
+                  "8"
+                ],
+                [
+                  "12",
+                  "8"
+                ]
+              ],
+              "gap": "2.000000",
+              "squared": "4"
+            }
+          },
+          {
+            "kind": "keepout",
+            "minimum": "3",
+            "compared": 3,
+            "below": 0,
+            "at_minimum": 1,
+            "closest": {
+              "objects": [
+                "U1",
+                "H1_TOOL"
+              ],
+              "points": [
+                [
+                  "22",
+                  "8"
+                ],
+                [
+                  "25",
+                  "8"
+                ]
+              ],
+              "gap": "3.000000",
+              "squared": "9"
+            }
+          },
+          {
+            "kind": "edge",
+            "minimum": "2",
+            "compared": 3,
+            "below": 0,
+            "at_minimum": 1,
+            "closest": {
+              "objects": [
+                "J1"
+              ],
+              "points": [
+                [
+                  "2",
+                  "8"
+                ],
+                [
+                  "0",
+                  "8"
+                ]
+              ],
+              "gap": "2.000000",
+              "squared": "4",
+              "boundary": "xmin"
+            }
+          }
+        ],
+        "mode": "bounds"
       }
     },
     {

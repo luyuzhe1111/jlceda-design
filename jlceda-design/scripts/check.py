@@ -441,7 +441,11 @@ def run(args):
         plan = json.loads(args.plan.read_text(encoding="utf-8-sig"),
                           object_pairs_hook=wires.unique, parse_float=Decimal,
                           parse_int=Decimal, parse_constant=Decimal)
-        report = bounds.analyze(plan) if args.mode == "bounds" else wires.analyze(plan)
+        if args.mode == "bounds":
+            report = bounds.analyze(plan, **{k: getattr(args, k, None)
+                                             for k in ("item_gap", "keepout_gap", "edge_gap")})
+        else:
+            report = wires.analyze(plan)
         failed = not report["geometry_ok"]
     else:
         if args.mode == "harness":
@@ -524,6 +528,9 @@ def main():
     wire.add_argument("plan", type=Path)
     boxes = sub.add_parser("bounds", parents=[options], help="原理图或 PCB 外框、越界与禁布预检")
     boxes.add_argument("plan", type=Path)
+    boxes.add_argument("--item-gap", help="物体之间的最小外框间距，正数，沿用输入单位")
+    boxes.add_argument("--keepout-gap", help="物体到禁区的最小外框间距，正数，沿用输入单位")
+    boxes.add_argument("--edge-gap", help="物体到允许区域边缘的最小距离，正数，沿用输入单位")
     pair = sub.add_parser("polarity", parents=[options], help="按独立脚序核对直连或串联差分对的图板极性")
     pair.add_argument("--series", type=Path, help="每条腿各一个两脚串联器件的独立脚号表 CSV/TSV")
     pair.add_argument("expected", type=Path, help="差分收发脚号与来源 CSV/TSV")

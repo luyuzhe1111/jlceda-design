@@ -34,6 +34,7 @@ def resources():
             + ["scripts/" + name + ".py" for name in MODULES]
             + ["references/" + name + ".md" for name in TOPICS]
             + ["assets/selftest/" + name for name in SAMPLES + UART + SPI + USB + HARNESS + CLOCK + PAIRS + SERIES + [
+                "gap-sheet.json", "gap-board.json", "gap-fixed.json",
                 "label-sch.json", "label-pads.json", "label-fixed.json", "label-links.csv",
                 "via-near.epcb2", "via-limit.epcb2",
                 "tee-corner.json", "tee-retry.json", "tee-retry-order.json",
